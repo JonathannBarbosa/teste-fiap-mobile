@@ -43,4 +43,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - Extra adiado: ícone para ver a senha (removido em 2026-12-17; implementação no commit b3bb8f4).
 - Pendente: validar no emulador Android; avaliar remoção de
   `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
-- Próximo: 002-cabecalho-rodape (`/speckit-clarify` → `/speckit-plan` → ...).
+- 002-cabecalho-rodape: clarify e plano feitos. P1 aprovado (ícones PNG com `tintColor`). P2 em
+  aberto: SVG do ícone de "SAIR" e fonte do título (limite do Figma MCP Starter). SVGs do rodapé
+  baixados em scratchpad, precisam ser baixados de novo (links do Figma expiram em 7 dias).
+- Próximo: `/speckit-tasks` da 002 → analyze → implement.
+- Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR).

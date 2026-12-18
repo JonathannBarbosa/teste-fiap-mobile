@@ -57,13 +57,12 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
-- **P1** (R2): ícones do rodapé como PNG rasterizado do SVG do Figma (@1x/@2x/@3x), coloridos
-  por `tintColor`. Alternativa: `react-native-svg`, que adiciona uma dependência nativa.
-- **P2** (R1, R7): o limite do Figma MCP (plano Starter) bloqueou a leitura do frame 3:908.
-  Faltam o ícone ao lado de "SAIR" (10×10) e o estilo exato do título "AGENDA"/"BOLETIM".
-  Proposta: o responsável do projeto exporta o ícone em SVG para `docs/figma/` e confirma a
-  fonte do título no Figma. Até lá o plano usa o que o PNG mostra (título turquesa, cerca de
-  20 pt, peso a confirmar).
+- **P1** (R2): aprovado em 2026-12-17. Ícones do rodapé como PNG rasterizado do SVG do Figma
+  (@1x/@2x/@3x), coloridos por `tintColor`.
+- **P2** (R1, R7): em aberto. O limite do Figma MCP (plano Starter) bloqueou o frame 3:908.
+  Faltam o ícone ao lado de "SAIR" (10×10) e o estilo exato do título. Até o responsável do
+  projeto exportar o ícone para `docs/figma/` e confirmar a fonte, "SAIR" aparece só com o texto
+  e o título usa Montserrat Bold 20 turquesa, leitura do PNG a confirmar na comparação final.
 
 ## Estrutura do Projeto
 

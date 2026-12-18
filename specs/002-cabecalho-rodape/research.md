@@ -19,7 +19,7 @@ Frame de referência: 414 × 736.
 | Linha do aluno | Montserrat Regular 16, branco, centro, topo 157 |
 
 **Conteúdo**: título "AGENDA" / "BOLETIM" centralizado, topo 241 (64 abaixo do cabeçalho),
-turquesa `#29F4D5` no PNG; fonte e peso a confirmar (P2).
+turquesa `#29F4D5` no PNG; provisoriamente Montserrat Bold 20, a confirmar (P2).
 
 **Rodapé (nó 3:180)**
 
@@ -46,7 +46,7 @@ o logo (17:2, usada fora da casca; não entra nesta feature).
 
 Os SVGs do Figma têm uma cor só (calendário `#29F4D5`, documento branco).
 
-- **Decisão (P1)**: rasterizar cada SVG do Figma para PNG @1x, @2x e @3x, sem alterar o
+- **Decisão (P1, aprovada em 2026-12-17)**: rasterizar cada SVG do Figma para PNG @1x, @2x e @3x, sem alterar o
   desenho, e colorir com `tintColor` pela aba ativa/inativa.
 - **Motivo**: sem dependência nativa nova (princípio VII); `tintColor` cobre os dois estados
   com um arquivo só; o build SPM fica como está.
