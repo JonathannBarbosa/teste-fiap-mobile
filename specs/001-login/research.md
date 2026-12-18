@@ -57,6 +57,15 @@ Observações do Figma:
 
 Já presente: `react-native-safe-area-context` (área segura do botão no rodapé).
 
+Documentação oficial seguida (constitution II):
+- Restyle 2.x: https://github.com/Shopify/restyle (README: instalação, `createTheme`, `createBox`, `createText`)
+- Reanimated 4: https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started
+  e testes: https://docs.swmansion.com/react-native-reanimated/docs/guides/testing
+- Worklets: https://docs.swmansion.com/react-native-worklets/docs/
+- AsyncStorage: https://react-native-async-storage.github.io/async-storage/ (instalação e mock do Jest)
+- Testing Library RN: https://callstack.github.io/react-native-testing-library/
+- Jest `setupFilesAfterEnv`: https://jestjs.io/docs/configuration
+
 - **Decisão**: instalar com `yarn add`, seguindo a doc oficial de cada pacote para a versão
   citada. Reanimated 4: plugin `react-native-worklets/plugin` no `babel.config.js`.
 - **Justificativa**: peers compatíveis com RN 0.89 (conferido com `npm view`: Reanimated
@@ -67,6 +76,7 @@ Já presente: `react-native-safe-area-context` (área segura do botão no rodap�
 
 ## R4. Suporte a Swift Package Manager no iOS
 
+- **Doc**: `README.md` gerado pelo `init` do RN 0.89 (seção iOS / Swift Package Manager).
 - **Decisão**: confiar no autolinking SPM do RN 0.89 (`ios/ReactNativeSPM/Scripts/sync-autolinking.sh`
   gera `build/generated/autolinking/Package.swift` a cada build). Após instalar, rodar
   `npx react-native spm update` e buildar no simulador.
@@ -79,7 +89,7 @@ Já presente: `react-native-safe-area-context` (área segura do botão no rodap�
 
 - **Decisão**: baixar Montserrat Regular e Medium (TTF, licença SIL OFL, Google Fonts) para
   `src/assets/fonts/`. Declarar em `react-native.config.js` (`assets`) e linkar com
-  `npx react-native-asset` (ferramenta, não dependência). O comando copia para
+  `npx react-native-asset` (ferramenta, não dependência; https://github.com/unimonkiez/react-native-asset). O comando copia para
   `android/app/src/main/assets/fonts` e adiciona ao target iOS e ao `UIAppFonts` do `Info.plist`.
 - **Justificativa**: o Figma usa Montserrat; nomes de família iguais nas duas plataformas
   evitam lógica por plataforma no tema.
@@ -90,10 +100,10 @@ Já presente: `react-native-safe-area-context` (área segura do botão no rodap�
 As telas de destino ainda não existem: aulas (003), seleção de aluno (005) e cabeçalho/rodapé
 com "SAIR" (002).
 
-- **Decisão**: tela provisória "área autenticada", fundo do tema, mostrando o nome do
+- **Decisão**: tela provisória, fundo do tema, mostrando o nome do
   responsável e um botão provisório "SAIR" que encerra a sessão. Ela some quando a 002/003
   entrar. Registro em ADR `docs/adr/0001-destino-provisorio-pos-login.md`.
-- **Justificativa**: permite validar FR-007 (chegar à área autenticada) e FR-009 (reabrir
+- **Justificativa**: permite validar FR-007 (chegar à tela provisória) e FR-009 (reabrir
   sem pedir login) no aparelho, e sair para testar de novo sem reinstalar o app.
 - **Alternativas**: implementar 003 junto (maior escopo, atrasa a validação); sem "SAIR"
   (obriga apagar dados do app a cada teste).
@@ -124,7 +134,8 @@ com "SAIR" (002).
   layout; `behavior="padding"` no iOS e `"height"` no Android. CPF com `keyboardType="number-pad"`
   e `returnKeyType="next"`; senha com `secureTextEntry`, `returnKeyType="go"` e `onSubmitEditing`
   chamando o mesmo handler do botão (sem efeito se desabilitado).
-- **Justificativa**: sem dependência nova; API oficial do RN.
+- **Justificativa**: sem dependência nova; API oficial do RN
+  (https://reactnative.dev/docs/keyboardavoidingview, https://reactnative.dev/docs/textinput).
 - **Risco**: no Android com edge-to-edge (padrão do RN 0.89) o redimensionamento pode não
   ocorrer. Validar no emulador; se falhar, ADR para `react-native-keyboard-controller`.
 - **Observação**: o `number-pad` do iOS não tem tecla "próximo". No iOS, o "próximo" do CPF
@@ -146,7 +157,8 @@ com "SAIR" (002).
 
 ## R10. Animações (FR-012)
 
-- **Decisão** (Reanimated 4, todas ≤ 400 ms, `ReduceMotion.System`):
+- **Decisão** (Reanimated 4, todas ≤ 400 ms; todo `withTiming` e toda animação de layout com
+  `reduceMotion: ReduceMotion.System` explícito):
   - Entrada: logo, campos e botão com `FadeInDown` escalonado (300 ms, atraso de 60 ms entre itens).
   - Botão habilitado/desabilitado: cor do texto interpolada (200 ms).
   - Carregando: texto some com fade (150 ms).

@@ -58,6 +58,6 @@ error   --toque/enter com podeEnviar--> loading
 |---|---|---|
 | `restoring` | lendo a sessão salva na abertura | fundo do tema, sem conteúdo |
 | `signedOut` | sem sessão válida | Login |
-| `signedIn(responsavel)` | sessão válida | área autenticada (provisória, R6) |
+| `signedIn(responsavel)` | sessão válida | tela provisória (R6) |
 
 Ações: `RESTORED(responsavel \| null)`, `SIGNED_IN(responsavel)`, `SIGNED_OUT`.

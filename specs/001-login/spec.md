@@ -20,6 +20,10 @@
   adiada pelo responsável do projeto.
 - Q: Com o teclado aberto, o botão "FAZER LOGIN" sobe acima dele? → A: sim; e no teclado,
   "próximo" no CPF leva à senha e "entrar" na senha faz o login quando o botão está habilitado.
+- Q: Como avançar do CPF para a senha, se o teclado numérico do iOS não tem "próximo"? → A: o
+  foco passa sozinho para a senha ao completar 11 dígitos, nas duas plataformas.
+- Q: A senha aparece com asteriscos, como no Figma, ou com os pontos nativos? → A: asteriscos
+  (`*`), um por caractere, como no Figma.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -110,7 +114,8 @@ aulas.
 - **FR-014**: O sistema DEVE validar os dígitos verificadores do CPF antes de consultar as
   credenciais; CPF com dígitos verificadores inválidos DEVE resultar na mesma mensagem de erro
   do FR-006.
-- **FR-003**: O sistema DEVE ocultar os caracteres digitados no campo senha.
+- **FR-003**: O sistema DEVE ocultar os caracteres digitados no campo senha, exibindo um `*`
+  por caractere, como no Figma.
 - **FR-004**: O sistema DEVE manter o botão "FAZER LOGIN" desabilitado até que o CPF tenha 11
   dígitos e a senha não esteja vazia, com o aspecto visual de cada estado conforme o Figma.
 - **FR-005**: QUANDO o responsável tocar em "FAZER LOGIN", o sistema DEVE exibir o estado de
@@ -135,7 +140,8 @@ aulas.
 - **FR-013**: A tela DEVE reproduzir o Figma (página "Login"), nos estados: inicial, CPF com
   máscara, senha preenchida e botão ativado, carregando e feedback de erro.
 - **FR-015**: Com o teclado aberto, o botão "FAZER LOGIN" DEVE ficar visível logo acima do
-  teclado. A tecla "próximo" no campo CPF DEVE levar o cursor ao campo senha, e a tecla "entrar"
+  teclado. Ao completar 11 dígitos no CPF, o cursor DEVE ir para o campo senha (e, onde o
+  teclado tiver a tecla "próximo", ela DEVE fazer o mesmo); a tecla "entrar"
   no campo senha DEVE iniciar o login quando o botão estiver habilitado (sem efeito quando
   desabilitado).
 
@@ -169,5 +175,9 @@ aulas.
 - A mensagem de erro some ao editar os campos; o Figma mostra apenas o estado com erro
   visível.
 - A sessão termina somente pelo botão "SAIR" (especificado na feature de cabeçalho).
+- Até as features 002, 003 e 005 existirem, o destino de FR-007, FR-009 e SC-003 é a tela
+  provisória com "SAIR" provisório (`docs/adr/0001-destino-provisorio-pos-login.md`, aprovado
+  em 2026-12-17). Esses requisitos são cumpridos por completo quando as telas de aulas e de
+  seleção de aluno entrarem.
 - Os CPFs do JSON passam na validação de dígitos verificadores (conferido); um CPF válido mas
   inexistente nos dados é tratado como credencial inválida.

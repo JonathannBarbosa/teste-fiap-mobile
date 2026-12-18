@@ -42,7 +42,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 
 **Objetivo**: tema, primitivas, dados, CPF e estado de autenticação.
 
-- [ ] T008 Criar tema Restyle em `src/theme/theme.ts` com os tokens do research R1: cores `background #000000`, `primary #29F4D5`, `textPrimary #FFFFFF`, `textOnPrimary #000000`, `textDisabled #777777`, `lineInactive #525252`; espaçamentos só do Figma (`m 32`, `l 40`, `xl 48`, `logoTop 100`); variantes de texto `label` (Montserrat-Regular 20), `inputValue` (Montserrat-Regular 32), `button` (Montserrat-Medium 20), `feedback` (Montserrat-Medium 16, centralizado); exportar o tipo `Theme`
+- [ ] T008 Criar tema Restyle em `src/theme/theme.ts` com os tokens do research R1: cores `background #000000`, `primary #29F4D5`, `textPrimary #FFFFFF`, `textOnPrimary #000000`, `textDisabled #777777`, `lineInactive #525252`; espaçamentos só do Figma (`m 32`, `l 40`, `xl 48`, `logoTop 100`); tamanhos do Figma num objeto `sizes` do tema (`fieldHeight 96`, `buttonHeight 60`, `logoWidth 306`, `logoHeight 49`, `hairline 1`), sem números de estilo fora de `src/theme/theme.ts`; variantes de texto `label` (Montserrat-Regular 20), `inputValue` (Montserrat-Regular 32), `button` (Montserrat-Medium 20), `feedback` (Montserrat-Medium 16, centralizado); exportar o tipo `Theme`
 - [ ] T009 [P] Criar primitivas `src/components/Box.ts` e `src/components/Text.ts` com `createBox<Theme>()` e `createText<Theme>()`
 - [ ] T010 [P] Teste unitário `__tests__/cpf.test.ts`: `onlyDigits` descarta não dígitos e corta em 11; `formatCpf` aplica a máscara progressiva (`969` → `969`, `9692` → `969.2`, 11 dígitos → `969.294.560-04`); `isValidCpf` aceita os CPFs do JSON e rejeita `11111111111`, DV errado e menos de 11 dígitos (FR-002, FR-014)
 - [ ] T011 [P] Implementar `src/features/auth/domain/cpf.ts` (`onlyDigits`, `formatCpf`, `isValidCpf`) conforme `contracts/auth-service.md` até T010 passar
@@ -58,7 +58,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 ## Fase 3: História de Usuário 1 - Entrar com CPF e senha (P1) 🎯 MVP
 
 **Objetivo**: login com máscara, senha em asteriscos, botão com estados, carregamento de ~1 s,
-teclado e chegada à área autenticada provisória.
+teclado e chegada à tela provisória.
 
 **Teste independente**: CPF `969.294.560-04` + senha do Gustavo, tocar "FAZER LOGIN" (ou
 "entrar" no teclado) mostra o carregamento e depois a tela provisória.
@@ -71,10 +71,10 @@ teclado e chegada à área autenticada provisória.
 ### Implementação da US1
 
 - [ ] T018 [US1] Implementar `src/features/auth/domain/authenticate.ts`: constante `SIMULATED_DELAY_MS = 1000`; `authenticate(cpfDigits, senha)` espera o atraso, valida DV com `isValidCpf`, busca por CPF, compara senha e retorna `AuthResult` de `contracts/auth-service.md`; nenhum log de CPF/senha; até T016 passar
-- [ ] T019 [P] [US1] Implementar `src/components/UnderlineField.tsx`: rótulo centralizado (`label`), `TextInput` centralizado (`inputValue`, cor `textPrimary`), linha de 1 px com largura do campo e cor animada de `lineInactive` para `textPrimary` quando há valor (Reanimated `interpolateColor`, 200 ms); altura 96; prop `masked` que deixa o texto do input transparente com `caretHidden` e sobrepõe um `Text` com `'*'.repeat(valor.length)` (research R9b); repassar `ref`, `testID`, `accessibilityLabel`, `keyboardType`, `returnKeyType`, `onSubmitEditing` e props de teclado
-- [ ] T020 [P] [US1] Implementar `src/components/PrimaryButton.tsx`: altura 60, largura total, fundo `primary`; texto `button` com cor animada `textDisabled` ↔ `textOnPrimary` (200 ms) conforme `disabled`; `loading` esconde o texto com fade de 150 ms e mantém o fundo (Figma 3:1232; visual final pendente, R2); sem ação quando `disabled` ou `loading`; `accessibilityRole="button"` e `accessibilityState={{ disabled, busy: loading }}`
+- [ ] T019 [P] [US1] Implementar `src/components/UnderlineField.tsx`: rótulo centralizado (`label`), `TextInput` centralizado (`inputValue`, cor `textPrimary`), linha com altura `sizes.hairline`, largura do campo e cor animada de `lineInactive` para `textPrimary` quando há valor (Reanimated `interpolateColor`, `withTiming` 200 ms com `reduceMotion: ReduceMotion.System`); altura `sizes.fieldHeight`; prop `masked` que deixa o texto do input transparente com `caretHidden` e sobrepõe um `Text` com `'*'.repeat(valor.length)` (research R9b); repassar `ref`, `testID`, `accessibilityLabel`, `keyboardType`, `returnKeyType`, `onSubmitEditing` e props de teclado
+- [ ] T020 [P] [US1] Implementar `src/components/PrimaryButton.tsx`: altura `sizes.buttonHeight`, largura total, fundo `primary`; texto `button` com cor animada `textDisabled` ↔ `textOnPrimary` (`withTiming` 200 ms, `reduceMotion: ReduceMotion.System`) conforme `disabled`; `loading` esconde o texto com fade de 150 ms (mesma regra de `reduceMotion`) e mantém o fundo (Figma 3:1232; visual final pendente, R2); sem ação quando `disabled` ou `loading`; `accessibilityRole="button"` e `accessibilityState={{ disabled, busy: loading }}`
 - [ ] T021 [P] [US1] Implementar `src/features/provisional/AuthenticatedPlaceholderScreen.tsx` (D1, ADR 0001): fundo `background`, texto com `primeiroNome sobrenome` do responsável e botão provisório "SAIR" que chama `signOut()` do `useAuth()`
-- [ ] T022 [US1] Implementar `src/features/auth/screens/LoginScreen.tsx` conforme `contracts/login-screen-ui.md`: `KeyboardAvoidingView` (`padding` no iOS, `height` no Android) com logo (`src/assets/images/logo.png`, 306×49, topo 100), campo CPF (`number-pad`, `returnKeyType="next"`, máscara via `onlyDigits`/`formatCpf`, foco para a senha ao completar 11 dígitos), campo senha (`masked`, `autoCorrect={false}`, `autoCapitalize="none"`, `spellCheck={false}`, `keyboardType="visible-password"` no Android, `textContentType="password"` no iOS, `returnKeyType="go"`, `onSubmitEditing` = handler do botão), intervalo 40 entre campos, margem lateral 48, e `PrimaryButton` "FAZER LOGIN" no fim, acima da área segura; estado `idle | loading | error` e `podeEnviar` de `data-model.md`; ref de envio em andamento para bloquear toque duplo; no sucesso, limpar a senha e chamar `signIn`; testIDs `login-cpf`, `login-senha`, `login-submit`; até T017 passar
+- [ ] T022 [US1] Implementar `src/features/auth/screens/LoginScreen.tsx` conforme `contracts/login-screen-ui.md`: `KeyboardAvoidingView` (`padding` no iOS, `height` no Android) com logo (`src/assets/images/logo.png`, `sizes.logoWidth`×`sizes.logoHeight`, topo `logoTop`), campo CPF (`number-pad`, `returnKeyType="next"`, máscara via `onlyDigits`/`formatCpf`, foco para a senha ao completar 11 dígitos), campo senha (`masked`, `autoCorrect={false}`, `autoCapitalize="none"`, `spellCheck={false}`, `keyboardType="visible-password"` no Android, `textContentType="password"` no iOS, `returnKeyType="go"`, `onSubmitEditing` = handler do botão), intervalo `l` entre campos, margem lateral `xl`, todos os valores vindos do tema, e `PrimaryButton` "FAZER LOGIN" no fim, acima da área segura; estado `idle | loading | error` e `podeEnviar` de `data-model.md`; ref de envio em andamento para bloquear toque duplo; no sucesso, limpar a senha e chamar `signIn`; testIDs `login-cpf`, `login-senha`, `login-submit`; até T017 passar
 - [ ] T023 [US1] Animação de entrada em `src/features/auth/screens/LoginScreen.tsx`: logo, CPF, senha e botão com `FadeInDown.duration(300).delay(i * 60)` e `reduceMotion(ReduceMotion.System)` (FR-012, research R10)
 - [ ] T024 [US1] Ligar `LoginScreen` e `AuthenticatedPlaceholderScreen` em `App.tsx`, removendo os stubs de T015
 
@@ -97,7 +97,7 @@ novamente?" e mantém a tela de login.
 
 ### Implementação da US2
 
-- [ ] T027 [US2] Em `src/features/auth/screens/LoginScreen.tsx`: no resultado `invalid_credentials`, ir para `error` e exibir a mensagem (`testID="login-error"`, variante `feedback`, cor `primary`, duas linhas como no Figma, 32 abaixo da linha da senha) com `FadeIn`/`FadeOut` de 200 ms; editar qualquer campo volta a `idle`; `accessibilityLiveRegion="polite"` e `AccessibilityInfo.announceForAccessibility` no iOS; até T025 e T026 passarem
+- [ ] T027 [US2] Em `src/features/auth/screens/LoginScreen.tsx`: no resultado `invalid_credentials`, ir para `error` e exibir a mensagem (`testID="login-error"`, variante `feedback`, cor `primary`, duas linhas como no Figma, espaçamento `m` abaixo da linha da senha) com `FadeIn`/`FadeOut` de 200 ms e `reduceMotion(ReduceMotion.System)`; editar qualquer campo volta a `idle`; `accessibilityLiveRegion="polite"` e `AccessibilityInfo.announceForAccessibility` no iOS; até T025 e T026 passarem
 
 **Checkpoint**: quickstart passos 5–8.
 
@@ -127,7 +127,7 @@ provisória.
 ## Fase 6: Polimento e verificação
 
 - [ ] T032 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test` sem erros nem avisos; corrigir o que aparecer (constitution V)
-- [ ] T033 Executar o roteiro completo de `specs/001-login/quickstart.md` no simulador iOS e no emulador Android; se o botão não subir com o teclado no Android (research R9), parar e registrar ADR para `react-native-keyboard-controller` antes de mudar
+- [ ] T033 Executar o roteiro completo de `specs/001-login/quickstart.md` no simulador iOS e no emulador Android, incluindo o passo 13 (tela pronta para digitação em até 1 s, SC-004); se o botão não subir com o teclado no Android (research R9), parar e registrar ADR para `react-native-keyboard-controller` antes de mudar
 - [ ] T034 Comparar os 5 estados lado a lado com os frames do Figma (2:6, 3:1216, 3:1246, 3:1232, 3:1262) via `get_screenshot`, anotando diferenças e corrigindo as que estão no escopo (FR-013, SC-005)
 - [ ] T035 [P] Atualizar `README.md`: instalação, execução em iOS e Android, dependências e motivo de cada uma (research R3), link para ADR 0001 e o processo SDD (constitution, seção Fluxo)
 - [ ] T036 Atualizar a seção "Estado atual" de `CLAUDE.md` com o login implementado e as pendências restantes
