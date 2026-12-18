@@ -1,0 +1,38 @@
+# FIAP School Mobile
+
+App React Native para responsáveis acompanharem aulas e boletim dos alunos. Desenvolvido com
+Spec-Driven Development (GitHub Spec Kit).
+
+## Fontes de verdade
+
+1. Figma (base principal, seguir à risca): https://www.figma.com/design/3L8mikUcF8hTq2Q1Eb36Gi
+   Páginas: Login, Aulas, Boletim, Mudança de Aluno. Imagens de referência em `docs/figma/`.
+2. Requisitos do teste: `docs/requisitos.md`.
+3. Dados: `docs/responsaveis.json`.
+
+Princípios do projeto: `.specify/memory/constitution.md`. Nada é implementado sem spec aprovada;
+o que as fontes não definem é perguntado, nunca inventado.
+
+## Stack
+
+- React Native CLI 0.89, TypeScript strict, `@shopify/restyle`, yarn.
+- iOS: Swift Package Manager (padrão do RN 0.89). Android: JDK Zulu 17, SDK em
+  `~/Library/Android/sdk`.
+- Seguir sempre a documentação oficial da versão em uso.
+
+## Fluxo
+
+`/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` →
+`/speckit-analyze` → `/speckit-implement`. Specs em `specs/<nnn-nome>/`, em português.
+Commits Conventional Commits citando a spec, ex.: `feat(login): ... [001-login FR-002]`.
+Desenvolvimento em branch própria; commits só locais até a entrega.
+
+## Estado atual (2026-12-17)
+
+- Feito: constitution v1.1.0; specs aprovadas 001-login, 002-cabecalho-rodape, 003-agenda,
+  004-boletim; scaffold RN 0.89 com SPM; ambiente iOS e Android instalado.
+- Em revisão: 005-selecionar-aluno. Pendente: comportamento de "FECHAR" quando a seleção abre
+  logo após o login (opções: esconder; ir para a agenda com o primeiro aluno; voltar ao login).
+- Pendente: validar o template no emulador Android e no simulador iOS; avaliar remoção de
+  `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
+- Próximo: `/speckit-clarify` e `/speckit-plan` (tokens do Figma, suporte SPM de cada lib).
