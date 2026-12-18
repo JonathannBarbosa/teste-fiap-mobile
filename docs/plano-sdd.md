@@ -55,7 +55,7 @@ Formato de cada spec de feature: Contexto, Requisitos (com origem), Estados do F
 
 ### Fase 0 - Ambiente
 - Xcode: apontar `xcode-select` para `/Applications/Xcode.app`, aceitar licença.
-- Instalar: yarn, CocoaPods, watchman.
+- Instalar: yarn, watchman, JDK Zulu 17. iOS usa Swift Package Manager (padrão do RN 0.89), sem CocoaPods.
 - Android: instalar Android Studio, SDK e um emulador; definir `ANDROID_HOME`.
 - Saída: `yarn ios` e `yarn android` rodam o template.
 
