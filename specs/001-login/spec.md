@@ -26,8 +26,8 @@ tocar em "FAZER LOGIN" leva à tela de aulas.
 1. **Dado** que estou na tela de login, **Quando** digito `96929456004` no campo CPF, **Então**
    o campo exibe `969.294.560-04` (FR-002).
 2. **Dado** que preenchi um CPF e uma senha válidos, **Quando** toco em "FAZER LOGIN", **Então**
-   o botão entra em estado de carregamento e, em seguida, vejo a tela de aulas (FR-001, FR-005,
-   FR-007).
+   o botão entra em estado de carregamento e, em seguida, vejo a tela de aulas, ou a seleção de
+   aluno se eu tiver mais de um (FR-001, FR-005, FR-007).
 3. **Dado** que preenchi apenas o CPF, **Quando** observo o botão "FAZER LOGIN", **Então** ele
    está desabilitado (FR-004).
 4. **Dado** que digito a senha, **Quando** observo o campo, **Então** os caracteres aparecem
@@ -102,7 +102,9 @@ aulas.
   carregamento no botão e ignorar novos toques até a conclusão.
 - **FR-006**: QUANDO as credenciais forem inválidas, o sistema DEVE exibir exatamente
   "Usuário ou senha inválida. Pode tentar novamente?", sem indicar qual campo está incorreto.
-- **FR-007**: QUANDO as credenciais forem válidas, o sistema DEVE abrir a tela de aulas.
+- **FR-007**: QUANDO as credenciais forem válidas, o sistema DEVE abrir a tela de aulas; se o
+  responsável tiver mais de um aluno, DEVE abrir antes a tela de seleção de aluno (feature 002,
+  FR-009).
 - **FR-008**: QUANDO o responsável alterar o CPF ou a senha, o sistema DEVE ocultar a
   mensagem de erro.
 - **FR-009**: O sistema DEVE manter o responsável autenticado ao fechar e reabrir o app e,
