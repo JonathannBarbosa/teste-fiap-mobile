@@ -1,0 +1,92 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+} from 'react';
+import type { ResponsavelPublico } from '../data/responsaveis';
+import {
+  clearSession,
+  restoreSession,
+  saveSession,
+} from '../session/sessionStorage';
+
+export type AuthState =
+  | { status: 'restoring' }
+  | { status: 'signedOut' }
+  | { status: 'signedIn'; responsavel: ResponsavelPublico };
+
+export type AuthAction =
+  | { type: 'RESTORED'; responsavel: ResponsavelPublico | null }
+  | { type: 'SIGNED_IN'; responsavel: ResponsavelPublico }
+  | { type: 'SIGNED_OUT' };
+
+export const initialAuthState: AuthState = { status: 'restoring' };
+
+export function authReducer(state: AuthState, action: AuthAction): AuthState {
+  switch (action.type) {
+    case 'RESTORED':
+      return action.responsavel
+        ? { status: 'signedIn', responsavel: action.responsavel }
+        : { status: 'signedOut' };
+    case 'SIGNED_IN':
+      return { status: 'signedIn', responsavel: action.responsavel };
+    case 'SIGNED_OUT':
+      return { status: 'signedOut' };
+    default:
+      return state;
+  }
+}
+
+type AuthContextValue = {
+  state: AuthState;
+  signIn: (responsavel: ResponsavelPublico) => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [state, dispatch] = useReducer(authReducer, initialAuthState);
+
+  useEffect(() => {
+    let active = true;
+    restoreSession()
+      .catch(() => null)
+      .then(responsavel => {
+        if (active) {
+          dispatch({ type: 'RESTORED', responsavel });
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const signIn = useCallback(async (responsavel: ResponsavelPublico) => {
+    await saveSession(responsavel.id);
+    dispatch({ type: 'SIGNED_IN', responsavel });
+  }, []);
+
+  const signOut = useCallback(async () => {
+    await clearSession();
+    dispatch({ type: 'SIGNED_OUT' });
+  }, []);
+
+  const value = useMemo(
+    () => ({ state, signIn, signOut }),
+    [state, signIn, signOut],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth(): AuthContextValue {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth precisa estar dentro de AuthProvider');
+  }
+  return context;
+}
