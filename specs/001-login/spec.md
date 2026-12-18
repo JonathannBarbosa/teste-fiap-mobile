@@ -16,9 +16,8 @@
 
 - Q: Por quanto tempo o estado "carregando" deve aparecer, já que os dados são locais? → A: atraso
   simulado de cerca de 1 segundo, aplicado só na camada de dados.
-- Q: No estado "carregando", o botão mostra um indicador ou fica vazio? → A: mostra o mesmo
-  indicador de carregamento usado no site da FIAP (fiap.com.br), no lugar do texto
-  "FAZER LOGIN".
+- Q: No estado "carregando", o botão mostra um indicador ou fica vazio? → A: pendente; decisão
+  adiada pelo responsável do projeto.
 - Q: Com o teclado aberto, o botão "FAZER LOGIN" sobe acima dele? → A: sim; e no teclado,
   "próximo" no CPF leva à senha e "entrar" na senha faz o login quando o botão está habilitado.
 
@@ -117,8 +116,8 @@ aulas.
 - **FR-005**: QUANDO o responsável tocar em "FAZER LOGIN", o sistema DEVE exibir o estado de
   carregamento no botão e ignorar novos toques até a conclusão. A verificação das credenciais
   DEVE levar cerca de 1 segundo (atraso simulado na camada de dados), para que o estado de
-  carregamento seja visível. O indicador de carregamento DEVE ser o mesmo usado no site da FIAP
-  (fiap.com.br), exibido no botão no lugar do texto "FAZER LOGIN".
+  carregamento seja visível. O visual do carregamento no botão (indicador ou botão vazio, como
+  no Figma) está pendente de decisão.
 - **FR-006**: QUANDO as credenciais forem inválidas, o sistema DEVE exibir exatamente
   "Usuário ou senha inválida. Pode tentar novamente?", sem indicar qual campo está incorreto.
 - **FR-007**: QUANDO as credenciais forem válidas, o sistema DEVE abrir a tela de aulas; se o
