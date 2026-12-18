@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-- Version change: template (unversioned) -> 1.0.0
+- Version change: 1.0.0 -> 1.0.1 (PATCH: redação; removidas duas frases redundantes)
 - Modified principles: all placeholders replaced (initial ratification)
 - Added principles:
   I. Fontes de Verdade (NÃO NEGOCIÁVEL)
@@ -140,4 +140,4 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Toda spec, plano e revisão de código MUST verificar conformidade com estes princípios;
   qualquer exceção MUST ser justificada em ADR.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.0.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
