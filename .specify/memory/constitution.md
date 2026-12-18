@@ -1,17 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.1 -> 1.0.2 (PATCH: padrão de requisitos alinhado ao template nativo do
-  Spec Kit)
-- Modified principles: all placeholders replaced (initial ratification)
-- Added principles:
-  I. Fontes de Verdade (NÃO NEGOCIÁVEL)
-  II. Stack Obrigatória e Documentação Oficial
-  III. Fidelidade ao Design
-  IV. Performance e Animação
-  V. Qualidade Verificável
-  VI. Segurança e Privacidade
-  VII. Simplicidade e Dependências Mínimas
-- Added sections: Padrões de Documentação; Fluxo de Desenvolvimento e Quality Gates
+- Version change: 1.0.2 -> 1.1.0 (MINOR: precedência das fontes redefinida e regra de SPM)
+- Modified principles:
+  I. Fontes de Verdade: Figma passa a ser a base principal; documento do teste cobre o que o
+     Figma não desenha
+  II. Stack Obrigatória e Documentação Oficial: dependências iOS via Swift Package Manager
+- Added sections: none
 - Removed sections: none
 - Templates requiring updates: none (spec, plan and tasks templates read this file at runtime)
 - Deferred TODOs: none
@@ -23,10 +17,12 @@ Sync Impact Report
 
 ### I. Fontes de Verdade (NÃO NEGOCIÁVEL)
 
-O produto é definido exclusivamente por três fontes, nesta ordem de precedência:
+O produto é definido exclusivamente por três fontes:
 
-1. `docs/requisitos.md`: transcrição do documento do teste técnico.
-2. Figma do projeto (imagens de referência em `docs/figma/`).
+1. **Figma do projeto (base principal)**: telas, estados, textos, layout e visual. Imagens de
+   referência em `docs/figma/`. O que o Figma desenha MUST ser seguido à risca.
+2. `docs/requisitos.md`: transcrição do documento do teste técnico, para os requisitos que o
+   Figma não desenha (ex.: sessão persistente, logout, validação de credenciais).
 3. `docs/responsaveis.json`: dados dos responsáveis e alunos.
 
 - Toda funcionalidade, tela, estado e texto MUST ser rastreável a pelo menos uma fonte.
@@ -42,6 +38,8 @@ Rationale: o teste avalia aderência a requisitos; tudo o que for inventado é r
 
 - A base MUST ser React Native CLI, TypeScript em modo `strict` e `@shopify/restyle`,
   conforme exigido pelo teste.
+- As dependências nativas do iOS MUST ser gerenciadas por Swift Package Manager, padrão do
+  React Native na versão adotada.
 - O gerenciador de pacotes MUST ser yarn.
 - Toda instalação, configuração e uso de biblioteca MUST seguir a documentação oficial da
   versão adotada, citada na spec, no plano ou no ADR correspondente.
@@ -141,4 +139,4 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Toda spec, plano e revisão de código MUST verificar conformidade com estes princípios;
   qualquer exceção MUST ser justificada em ADR.
 
-**Version**: 1.0.2 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
