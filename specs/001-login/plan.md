@@ -11,7 +11,7 @@ contra `docs/responsaveis.json` com atraso simulado de cerca de 1 s. Sessão per
 AsyncStorage só com o id do responsável. A feature também monta a base do app: tema Restyle
 com tokens do Figma, fonte Montserrat, Reanimated e o estado de autenticação (Context +
 `useReducer`). Enquanto as features 002, 003 e 005 não existem, o login leva a uma área
-autenticada provisória (pendência D1).
+autenticada provisória (D1, aprovada).
 
 ## Contexto Técnico
 
@@ -45,7 +45,7 @@ movimento; sem valores literais de estilo em componentes.
 
 | Princípio | Situação |
 |---|---|
-| I. Fontes de verdade | OK. Tudo rastreia a Figma/requisitos/JSON. Exceções registradas como pendências: D1 (tela provisória), P3 (foco no iOS). |
+| I. Fontes de verdade | OK. Tudo rastreia a Figma/requisitos/JSON. D1 (tela provisória) aprovada; P3 (foco no iOS) pendente. |
 | II. Stack | OK. RN CLI, TS strict, Restyle, yarn, SPM (risco R4 com plano de ADR). |
 | III. Design | OK. Tokens extraídos do Figma (R1); estados do contrato de UI. Logo em baixa resolução (P2). |
 | IV. Performance e animação | OK. Reanimated 4, ≤ 400 ms, `ReduceMotion.System` (R10). |
@@ -57,7 +57,8 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
-- **D1** (R6): destino provisório após o login, com "SAIR" provisório. Gera ADR 0001.
+- **D1** (R6): aprovado em 2026-12-17. Tela provisória com "SAIR" provisório; gera ADR 0001.
+- **P4**: senha com asteriscos como no Figma ou pontos nativos (`secureTextEntry`).
 - **P2** (R1): logo do Figma é PNG 250×40; pedir @2x/@3x ou aceitar.
 - **P3** (R9): no iOS, o teclado numérico não tem "próximo". Recomendado: foco vai sozinho para
   a senha ao completar 11 dígitos.

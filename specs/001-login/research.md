@@ -24,7 +24,8 @@ O arquivo não define variáveis (`get_variable_defs` vazio); os valores abaixo 
 | `feedback` | Montserrat Medium 16, centralizado, 2 linhas | mensagem de erro |
 | layout | frame 414×736; logo 306×49 no topo y=100; campos 318 de largura, margem lateral 48, altura 96, intervalo 40; botão 60 de altura, largura total, preso ao rodapé; erro 32 abaixo da linha da senha | |
 
-- **Decisão**: tema Restyle com esses tokens (cores, variantes de texto, espaçamentos 8/16/24/32/40/48).
+- **Decisão**: tema Restyle com esses tokens (cores, variantes de texto). Espaçamentos só com os
+  valores que o Figma usa: 32, 40, 48 e 100 (topo do logo).
 - **Justificativa**: constitution III proíbe valores literais em componentes.
 - **Alternativas**: `StyleSheet` com constantes (rejeitada: `@shopify/restyle` é exigido).
 
@@ -84,12 +85,12 @@ Já presente: `react-native-safe-area-context` (área segura do botão no rodap�
   evitam lógica por plataforma no tema.
 - **Alternativas**: `expo-font` (rejeitada: dependência extra, projeto não é Expo).
 
-## R6. Destino após o login (pendente de aprovação, D1)
+## R6. Destino após o login (D1, aprovado em 2026-12-17)
 
 As telas de destino ainda não existem: aulas (003), seleção de aluno (005) e cabeçalho/rodapé
 com "SAIR" (002).
 
-- **Proposta**: tela provisória "área autenticada", fundo do tema, mostrando o nome do
+- **Decisão**: tela provisória "área autenticada", fundo do tema, mostrando o nome do
   responsável e um botão provisório "SAIR" que encerra a sessão. Ela some quando a 002/003
   entrar. Registro em ADR `docs/adr/0001-destino-provisorio-pos-login.md`.
 - **Justificativa**: permite validar FR-007 (chegar à área autenticada) e FR-009 (reabrir
