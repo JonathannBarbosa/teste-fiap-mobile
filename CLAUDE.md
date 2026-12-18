@@ -31,12 +31,16 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 
 - Feito: constitution v1.1.0; specs aprovadas 001-login, 002-cabecalho-rodape, 003-agenda,
   004-boletim; scaffold RN 0.89 com SPM; ambiente iOS e Android instalado.
+- 001-login implementado e validado no simulador iPhone 17 (2026-12-17): tema Restyle, Montserrat,
+  Reanimated 4.8, AsyncStorage 3 (banco `fiap-school`, chave `session`), tela provisória pós-login
+  (ADR 0001). Pendentes: T033 (roteiro no emulador Android) e T034 (comparação com o Figma).
+- Jest: Reanimated 4.8.1 exige mock do inicializador (ver `jest.setup.ts`).
 - Em revisão: 005-selecionar-aluno. Pendente: comportamento de "FECHAR" quando a seleção abre
   logo após o login (opções: esconder; ir para a agenda com o primeiro aluno; voltar ao login).
   Recomendação em análise: esconder "FECHAR" nesse caso e o voltar do sistema (Android) levar ao
   login. Ainda não aprovada; spec segue com a premissa "agenda do primeiro aluno".
 - Pendente em 001-login: visual do carregamento no botão (indicador ou botão vazio do Figma).
 - Extra adiado: ícone para ver a senha (removido em 2026-12-17; implementação no commit b3bb8f4).
-- Pendente: validar o template no emulador Android e no simulador iOS; avaliar remoção de
+- Pendente: validar no emulador Android; avaliar remoção de
   `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
-- Próximo: `/speckit-clarify` e `/speckit-plan` (tokens do Figma, suporte SPM de cada lib).
+- Próximo: 002-cabecalho-rodape (`/speckit-clarify` → `/speckit-plan` → ...).
