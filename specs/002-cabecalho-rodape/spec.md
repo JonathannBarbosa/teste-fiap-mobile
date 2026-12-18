@@ -115,7 +115,7 @@ O responsável encerra a sessão pelo cabeçalho.
   automaticamente.
 - **FR-009**: QUANDO o responsável tiver mais de um aluno e nenhum estiver selecionado, o sistema
   DEVE exibir a tela de seleção de aluno antes das telas de aulas e boletim (fluxo detalhado na
-  feature 003).
+  feature de seleção de aluno).
 - **FR-011**: O sistema DEVE lembrar o último aluno selecionado por responsável e, ao reabrir o
   app com sessão válida, exibir as telas autenticadas com esse aluno.
 - **FR-012**: QUANDO o responsável sair (FR-004), o sistema DEVE apagar a seleção de aluno
