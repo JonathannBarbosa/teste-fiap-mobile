@@ -37,12 +37,6 @@ const theme = createTheme({
     logoWidth: 306,
     logoHeight: 49,
     hairline: 1,
-    // Ícone de visualizar senha (extra, docs/adr/0002-visualizar-senha.md).
-    icon: 24,
-    iconEyeHeight: 14,
-    iconPupil: 8,
-    iconStroke: 2,
-    touchTarget: 44,
   },
   fonts,
   breakpoints: {},

@@ -132,23 +132,6 @@ describe('LoginScreen - US1', () => {
     expect(mockedAuthenticate).toHaveBeenCalledTimes(1);
   });
 
-  it('o olho alterna entre ver e ocultar a senha (FR-016)', async () => {
-    await renderLogin();
-    await fireEvent.changeText(senhaInput(), '123456');
-    const toggle = () => screen.getByTestId('login-senha-toggle');
-
-    expect(screen.getByText('******')).toBeTruthy();
-    expect(toggle()).toHaveAccessibleName('Mostrar senha');
-
-    await fireEvent.press(toggle());
-    expect(screen.queryByText('******')).toBeNull();
-    expect(senhaInput().props.value).toBe('123456');
-    expect(toggle()).toHaveAccessibleName('Ocultar senha');
-
-    await fireEvent.press(toggle());
-    expect(screen.getByText('******')).toBeTruthy();
-  });
-
   it('não tem links de recuperação ou cadastro (FR-011)', async () => {
     await renderLogin();
     expect(screen.queryByText(/esqueci|recuperar|cadastr/i)).toBeNull();

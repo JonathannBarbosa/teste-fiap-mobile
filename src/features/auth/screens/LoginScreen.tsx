@@ -5,7 +5,6 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -18,7 +17,6 @@ import Animated, {
   ReduceMotion,
 } from 'react-native-reanimated';
 import Box from '../../../components/Box';
-import EyeIcon from '../../../components/EyeIcon';
 import PrimaryButton from '../../../components/PrimaryButton';
 import Text from '../../../components/Text';
 import UnderlineField from '../../../components/UnderlineField';
@@ -51,7 +49,6 @@ export default function LoginScreen() {
   const [cpf, setCpf] = useState('');
   const [senha, setSenha] = useState('');
   const [status, setStatus] = useState<Status>('idle');
-  const [senhaVisivel, setSenhaVisivel] = useState(false);
   const senhaRef = useRef<ComponentRef<typeof TextInput>>(null);
   const submitting = useRef(false);
 
@@ -160,26 +157,7 @@ export default function LoginScreen() {
                 accessibilityLabel="Senha"
                 label="SENHA"
                 value={senha}
-                masked={!senhaVisivel}
-                trailing={
-                  <Pressable
-                    testID="login-senha-toggle"
-                    onPress={() => setSenhaVisivel(v => !v)}
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'
-                    }
-                    style={[
-                      styles.center,
-                      {
-                        width: theme.sizes.touchTarget,
-                        height: theme.sizes.touchTarget,
-                      },
-                    ]}
-                  >
-                    <EyeIcon open={senhaVisivel} />
-                  </Pressable>
-                }
+                masked
                 onChangeText={onChangeSenha}
                 autoCorrect={false}
                 autoCapitalize="none"
@@ -233,5 +211,5 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  center: { alignItems: 'center', justifyContent: 'center' },
+  center: { alignItems: 'center' },
 });

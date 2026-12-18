@@ -21,13 +21,11 @@ type Props = Omit<TextInputProps, 'style' | 'secureTextEntry'> & {
   value: string;
   /** Exibe `*` por caractere, como no Figma (research R9b). */
   masked?: boolean;
-  /** Elemento à direita do valor, sem deslocar o texto centralizado (ex.: olho da senha). */
-  trailing?: React.ReactNode;
 };
 
 /** Campo do Figma: rótulo centralizado, valor centralizado e linha embaixo. */
 const UnderlineField = forwardRef<ComponentRef<typeof TextInput>, Props>(
-  ({ label, value, masked = false, trailing, ...inputProps }, ref) => {
+  ({ label, value, masked = false, ...inputProps }, ref) => {
     const theme = useTheme<Theme>();
     const filled = useSharedValue(value.length > 0 ? 1 : 0);
 
@@ -76,19 +74,6 @@ const UnderlineField = forwardRef<ComponentRef<typeof TextInput>, Props>(
               <Text variant="inputValue" importantForAccessibility="no">
                 {'*'.repeat(value.length)}
               </Text>
-            </Box>
-          ) : null}
-          {trailing ? (
-            <Box
-              position="absolute"
-              style={{
-                right: theme.spacing.none,
-                top: theme.spacing.none,
-                bottom: theme.spacing.none,
-              }}
-              justifyContent="center"
-            >
-              {trailing}
             </Box>
           ) : null}
         </Box>

@@ -24,9 +24,6 @@
   foco passa sozinho para a senha ao completar 11 dígitos, nas duas plataformas.
 - Q: A senha aparece com asteriscos, como no Figma, ou com os pontos nativos? → A: asteriscos
   (`*`), um por caractere, como no Figma.
-- Q: O campo senha tem a opção de ver a senha digitada? → A: sim, com um ícone de olho à direita
-  do campo; extra fora do Figma e do documento do teste, aprovado pelo responsável do projeto em
-  2026-12-17 (`docs/adr/0002-visualizar-senha.md`).
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -50,11 +47,9 @@ tocar em "FAZER LOGIN" leva à tela de aulas.
    está desabilitado (FR-004).
 4. **Dado** que digito a senha, **Quando** observo o campo, **Então** os caracteres aparecem
    ocultos (FR-003).
-5. **Dado** que digitei a senha, **Quando** toco no ícone de olho, **Então** vejo a senha em
-   texto; **Quando** toco de novo, **Então** ela volta a aparecer como asteriscos (FR-016).
-6. **Dado** que o teclado está aberto, **Quando** observo a tela, **Então** o botão "FAZER LOGIN"
+5. **Dado** que o teclado está aberto, **Quando** observo a tela, **Então** o botão "FAZER LOGIN"
    aparece logo acima do teclado (FR-015).
-7. **Dado** que preenchi CPF e senha válidos, **Quando** toco em "entrar" no teclado com o
+6. **Dado** que preenchi CPF e senha válidos, **Quando** toco em "entrar" no teclado com o
    cursor na senha, **Então** o login começa como se eu tivesse tocado no botão (FR-015).
 
 ---
@@ -149,10 +144,6 @@ aulas.
   teclado tiver a tecla "próximo", ela DEVE fazer o mesmo); a tecla "entrar"
   no campo senha DEVE iniciar o login quando o botão estiver habilitado (sem efeito quando
   desabilitado).
-- **FR-016**: O campo senha DEVE ter, à direita, um ícone de olho que alterna entre exibir a
-  senha em texto e ocultá-la com asteriscos. A senha DEVE começar oculta sempre que a tela de
-  login for aberta. O ícone DEVE informar o estado à acessibilidade ("Mostrar senha" /
-  "Ocultar senha").
 
 ### Entidades Principais
 
