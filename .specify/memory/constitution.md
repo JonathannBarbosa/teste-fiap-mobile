@@ -1,6 +1,7 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 -> 1.0.1 (PATCH: redação; removidas duas frases redundantes)
+- Version change: 1.0.1 -> 1.0.2 (PATCH: padrão de requisitos alinhado ao template nativo do
+  Spec Kit; removidos EARS e IDs REQ-*)
 - Modified principles: all placeholders replaced (initial ratification)
 - Added principles:
   I. Fontes de Verdade (NÃO NEGOCIÁVEL)
@@ -74,7 +75,7 @@ Rationale: o teste pede app fluido, com efeitos que não prejudiquem a performan
 
 ### V. Qualidade Verificável
 
-- Todo requisito MUST ter critério de aceite testável (Gherkin) na spec.
+- Todo requisito MUST ter cenário de aceite testável (Dado / Quando / Então) na spec.
 - Regras de negócio e utilitários (autenticação, máscara de CPF, formatação de datas, notas e
   horários, seleção de aluno, sessão) MUST ter testes unitários com Jest.
 - Componentes com lógica de estado MUST ter testes com `@testing-library/react-native`.
@@ -108,11 +109,11 @@ Rationale: o teste pede apenas as dependências necessárias.
 
 ## Padrões de Documentação
 
-- Requisitos MUST seguir a sintaxe EARS ("QUANDO <evento>, O SISTEMA DEVE <resposta>") e os
-  atributos de qualidade da ISO/IEC/IEEE 29148 (necessário, não ambíguo, verificável,
-  rastreável).
-- Cada requisito MUST ter ID único no formato `REQ-<FEATURE>-<NN>` (ex.: `REQ-LOGIN-01`).
-- Critérios de aceite MUST usar Gherkin (Dado / Quando / Então) e referenciar o ID do requisito.
+- Specs MUST seguir o template oficial do Spec Kit (`.specify/templates/spec-template.md`).
+- Requisitos MUST ser necessários, não ambíguos, verificáveis e rastreáveis.
+- Requisitos funcionais MUST usar o ID do template (`FR-001`) no formato "O sistema DEVE ...".
+- Cenários de aceite MUST usar Dado / Quando / Então, como no template do Spec Kit, e
+  referenciar o ID do requisito.
 - Decisões de arquitetura ou de interpretação MUST ser registradas como ADR em `docs/adr/`
   (contexto, decisão, consequências).
 - O plano MUST manter uma matriz de rastreabilidade: requisito -> spec -> task -> teste.
@@ -124,7 +125,7 @@ Rationale: o teste pede apenas as dependências necessárias.
   -> `/speckit-tasks` -> `/speckit-analyze` -> `/speckit-implement`.
 - Trabalho MUST ocorrer em branch própria; `main` MUST receber apenas código revisado.
 - Commits MUST seguir Conventional Commits e citar a spec ou task (ex.:
-  `feat(login): aplica máscara de CPF [REQ-LOGIN-02]`).
+  `feat(login): aplica máscara de CPF [001-login FR-002]`).
 - Gates antes do merge: specs aprovadas pelo responsável do projeto; testes, tipos e lint
   passando; comparação com o Figma feita; app executado em iOS e Android.
 - O `README.md` MUST conter instalação, execução em iOS e Android, dependências e motivo de
@@ -140,4 +141,4 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Toda spec, plano e revisão de código MUST verificar conformidade com estes princípios;
   qualquer exceção MUST ser justificada em ADR.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.0.2 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
