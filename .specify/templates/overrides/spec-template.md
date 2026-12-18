@@ -91,7 +91,7 @@
 
 ## Premissas
 
-- [Assumption about target users, e.g., "Users have stable internet connectivity"]
+- [Premissa sobre os usuários]
 - [Premissa sobre limites de escopo]
-- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
+- [Premissa sobre dados ou ambiente]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
