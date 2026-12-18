@@ -31,7 +31,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 - [X] T003 Configurar Jest em `jest.config.js` e criar `jest.setup.ts` com o mock oficial do AsyncStorage (`@react-native-async-storage/async-storage/jest/async-storage-mock`) e o setup de teste oficial do Reanimated (`setUpTests()`), registrando o setup em `setupFilesAfterEnv` conforme a doc
 - [X] T004 [P] Baixar Montserrat Regular e Medium (TTF, SIL OFL, Google Fonts) para `src/assets/fonts/Montserrat-Regular.ttf` e `src/assets/fonts/Montserrat-Medium.ttf`; criar `react-native.config.js` com `assets: ['./src/assets/fonts']`; rodar `npx react-native-asset` e conferir a cópia em `android/app/src/main/assets/fonts/` e o `UIAppFonts` em `ios/FiapSchool/Info.plist`
 - [X] T005 [P] Salvar o logo do Figma (node 3:1197, `https://www.figma.com/api/mcp/asset/90a38a28-b96e-44a6-adff-3894b7000241/662f1c423129c39b.png`, PNG 250×40) em `src/assets/images/logo.png` com `curl -L`; se o link tiver expirado, exportar de novo pelo Figma MCP (`get_design_context` no node 3:1216)
-- [ ] T006 Rodar `npx react-native spm update`, depois `yarn ios` e `yarn android` com o app do template, confirmando que Reanimated, Worklets e AsyncStorage compilam via SPM e Gradle (research R4). Se falhar, parar e registrar ADR antes de seguir
+- [X] T006 Rodar `npx react-native spm update`, depois `yarn ios` e `yarn android` com o app do template, confirmando que Reanimated, Worklets e AsyncStorage compilam via SPM e Gradle (research R4). Se falhar, parar e registrar ADR antes de seguir
 - [X] T007 [P] Escrever `docs/adr/0001-destino-provisorio-pos-login.md` (contexto, decisão D1 aprovada em 2026-12-17, consequências: removida quando 002/003 entrarem)
 
 **Checkpoint**: app do template roda em iOS e Android com as libs novas; `yarn test` roda.
@@ -129,7 +129,7 @@ provisória.
 - [X] T032 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test` sem erros nem avisos; corrigir o que aparecer (constitution V)
 - [ ] T033 Executar o roteiro completo de `specs/001-login/quickstart.md` no simulador iOS e no emulador Android, incluindo o passo 13 (tela pronta para digitação em até 1 s, SC-004); se o botão não subir com o teclado no Android (research R9), parar e registrar ADR para `react-native-keyboard-controller` antes de mudar
 - [ ] T034 Comparar os 5 estados lado a lado com os frames do Figma (2:6, 3:1216, 3:1246, 3:1232, 3:1262) via `get_screenshot`, anotando diferenças e corrigindo as que estão no escopo (FR-013, SC-005)
-- [ ] T035 [P] Atualizar `README.md`: instalação, execução em iOS e Android, dependências e motivo de cada uma (research R3), link para ADR 0001 e o processo SDD (constitution, seção Fluxo)
+- [X] T035 [P] Atualizar `README.md`: instalação, execução em iOS e Android, dependências e motivo de cada uma (research R3), link para ADR 0001 e o processo SDD (constitution, seção Fluxo)
 - [ ] T036 Atualizar a seção "Estado atual" de `CLAUDE.md` com o login implementado e as pendências restantes
 
 ---
