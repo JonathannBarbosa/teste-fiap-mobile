@@ -10,6 +10,16 @@
 autenticadas > Requisitos gerais"), Figma (frames "Cabeçalho", "Ações" e "Rodapé" nas páginas
 "Aulas" e "Boletim") e dados de `docs/responsaveis.json`.
 
+## Clarifications
+
+### Session 2026-12-17
+
+- Q: O que as telas de aulas e boletim mostram entre o cabeçalho e o rodapé enquanto as features
+  003 e 004 não existem? → A: só o título ("AGENDA" / "BOLETIM") com o meio vazio; a tela
+  provisória do login (ADR 0001) deixa de ser usada.
+- Q: Com mais de um aluno, qual aluno o cabeçalho mostra enquanto a feature 005 não existe? → A:
+  provisório: o primeiro aluno da lista; "TROCAR PERFIL" aparece, mas ainda não abre nada.
+
 ## Cenários de Usuário e Testes *(obrigatório)*
 
 ### História de Usuário 1 - Saber quem está sendo acompanhado (Prioridade: P1)
@@ -115,11 +125,15 @@ O responsável encerra a sessão pelo cabeçalho.
   automaticamente.
 - **FR-009**: QUANDO o responsável tiver mais de um aluno e nenhum estiver selecionado, o sistema
   DEVE exibir a tela de seleção de aluno antes das telas de aulas e boletim (fluxo detalhado na
-  feature de seleção de aluno).
+  feature de seleção de aluno). Até a feature 005 existir, o sistema DEVE selecionar
+  provisoriamente o primeiro aluno da lista, e "TROCAR PERFIL" (FR-003) DEVE aparecer sem ação.
 - **FR-011**: O sistema DEVE lembrar o último aluno selecionado por responsável e, ao reabrir o
   app com sessão válida, exibir as telas autenticadas com esse aluno.
 - **FR-012**: QUANDO o responsável sair (FR-004), o sistema DEVE apagar a seleção de aluno
   lembrada.
+- **FR-013**: Até as features 003 e 004 serem implementadas, as telas de aulas e boletim DEVEM
+  exibir apenas o título ("AGENDA" e "BOLETIM", conforme o Figma) entre o cabeçalho e o rodapé.
+  Esta feature substitui a tela provisória pós-login (`docs/adr/0001-destino-provisorio-pos-login.md`).
 - **FR-010**: A troca de aba no rodapé e a atualização dos dados do aluno no cabeçalho DEVEM
   ser animadas.
 
