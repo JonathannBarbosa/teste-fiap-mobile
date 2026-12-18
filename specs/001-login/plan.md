@@ -123,21 +123,21 @@ já coloca os dele.
 
 | Requisito | Spec | Contrato | Teste | Task |
 |---|---|---|---|---|
-| FR-001 | US1 | auth-service `authenticate` | authenticate.test | tasks.md |
-| FR-002 | US1-1 | `onlyDigits`, `formatCpf` | cpf.test, LoginScreen.test | tasks.md |
-| FR-003 | US1-4 | UI senha | LoginScreen.test | tasks.md |
-| FR-004 | US1-3 | `podeEnviar` | LoginScreen.test | tasks.md |
-| FR-005 | US1-2 | atraso 1 s, bloqueio | authenticate.test, LoginScreen.test | tasks.md |
-| FR-006 | US2-1/2 | `invalid_credentials` | authenticate.test, LoginScreen.test | tasks.md |
-| FR-007 | US1-2 | `quantidadeAlunos` | authReducer.test, quickstart #9 | tasks.md |
-| FR-008 | US2-3 | transição error→idle | LoginScreen.test | tasks.md |
-| FR-009 | US3 | `restoreSession` | sessionStorage.test, quickstart #10 | tasks.md |
-| FR-010 | — | sessão só com id | sessionStorage.test | tasks.md |
-| FR-011 | — | UI sem links | LoginScreen.test | tasks.md |
-| FR-012 | — | R10 | quickstart #1, #3 | tasks.md |
-| FR-013 | — | login-screen-ui | quickstart #12 | tasks.md |
-| FR-014 | Bordas | `isValidCpf` | cpf.test, authenticate.test | tasks.md |
-| FR-015 | US1-5/6 | UI teclado | LoginScreen.test, quickstart #4 | tasks.md |
+| FR-001 | US1 | auth-service `authenticate` | authenticate.test | ver tasks.md |
+| FR-002 | US1-1 | `onlyDigits`, `formatCpf` | cpf.test, LoginScreen.test | ver tasks.md |
+| FR-003 | US1-4 | UI senha | LoginScreen.test | ver tasks.md |
+| FR-004 | US1-3 | `podeEnviar` | LoginScreen.test | ver tasks.md |
+| FR-005 | US1-2 | atraso 1 s, bloqueio | authenticate.test, LoginScreen.test | ver tasks.md |
+| FR-006 | US2-1/2 | `invalid_credentials` | authenticate.test, LoginScreen.test | ver tasks.md |
+| FR-007 | US1-2 | `quantidadeAlunos` | authReducer.test, quickstart #9 | ver tasks.md |
+| FR-008 | US2-3 | transição error→idle | LoginScreen.test | ver tasks.md |
+| FR-009 | US3 | `restoreSession` | sessionStorage.test, quickstart #10 | ver tasks.md |
+| FR-010 | — | sessão só com id | sessionStorage.test | ver tasks.md |
+| FR-011 | — | UI sem links | LoginScreen.test | ver tasks.md |
+| FR-012 | — | R10 | quickstart #1, #3 | ver tasks.md |
+| FR-013 | — | login-screen-ui | quickstart #12 | ver tasks.md |
+| FR-014 | Bordas | `isValidCpf` | cpf.test, authenticate.test | ver tasks.md |
+| FR-015 | US1-5/6 | UI teclado | LoginScreen.test, quickstart #4 | ver tasks.md |
 
 ## Complexity Tracking
 
