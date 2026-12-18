@@ -36,6 +36,7 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   Recomendação em análise: esconder "FECHAR" nesse caso e o voltar do sistema (Android) levar ao
   login. Ainda não aprovada; spec segue com a premissa "agenda do primeiro aluno".
 - Pendente em 001-login: visual do carregamento no botão (indicador ou botão vazio do Figma).
+- Extra adiado: ícone para ver a senha (removido em 2026-12-17; implementação no commit b3bb8f4).
 - Pendente: validar o template no emulador Android e no simulador iOS; avaliar remoção de
   `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
 - Próximo: `/speckit-clarify` e `/speckit-plan` (tokens do Figma, suporte SPM de cada lib).
