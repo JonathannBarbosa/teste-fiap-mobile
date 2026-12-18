@@ -129,8 +129,20 @@ com "SAIR" (002).
   ocorrer. Validar no emulador; se falhar, ADR para `react-native-keyboard-controller`.
 - **Observação**: o `number-pad` do iOS não tem tecla "próximo". No iOS, o "próximo" do CPF
   vai numa barra acima do teclado (`InputAccessoryView` do RN) ou o foco passa sozinho para a
-  senha ao completar 11 dígitos. **Pendência P3**: escolher um dos dois na revisão do plano.
-  Recomendado: passar o foco sozinho ao completar 11 dígitos.
+  senha ao completar 11 dígitos. Decisão P3 (2026-12-17): o foco passa sozinho para a senha ao
+  completar 11 dígitos, nas duas plataformas; no Android o "próximo" do teclado também funciona.
+
+## R9b. Senha exibida com asteriscos (P4, aprovado em 2026-12-17)
+
+- **Decisão**: exibir a senha como `*` (um por caractere), igual ao Figma. O `TextInput` real
+  fica com texto transparente e `caretHidden`, e um `Text` sobreposto mostra os asteriscos
+  centralizados. Sem `secureTextEntry`; para evitar sugestões e aprendizado do teclado:
+  `autoCorrect={false}`, `autoCapitalize="none"`, `spellCheck={false}`,
+  `keyboardType="visible-password"` no Android e `textContentType="password"` no iOS.
+- **Justificativa**: o Figma mostra `*********`; os campos nativos mostram `•`.
+- **Consequência**: o preenchimento automático de senha do sistema pode não funcionar.
+  O valor nunca aparece em texto visível nem em log (constitution VI).
+- **Alternativas**: `secureTextEntry` nativo (rejeitada: diverge do Figma).
 
 ## R10. Animações (FR-012)
 

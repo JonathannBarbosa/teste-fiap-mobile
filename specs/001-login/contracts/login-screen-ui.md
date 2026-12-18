@@ -15,7 +15,8 @@ Textos exatos: "CPF", "SENHA", "FAZER LOGIN", "Usuário ou senha inválida. Pode
 
 Interações:
 - Teclado aberto: botão logo acima do teclado (FR-015).
-- CPF: teclado numérico; "próximo" ou foco automático para a senha (pendência P3).
+- CPF: teclado numérico; ao completar 11 dígitos o foco vai para a senha (P3).
+- Senha: cada caractere exibido como `*`, centralizado, Montserrat Regular 32 (P4, R9b).
 - Senha: "entrar" no teclado = tocar no botão (FR-015).
 - Sem links de recuperação ou cadastro (FR-011).
 
