@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
 - Version change: 1.0.1 -> 1.0.2 (PATCH: padrão de requisitos alinhado ao template nativo do
-  Spec Kit; removidos EARS e IDs REQ-*)
+  Spec Kit)
 - Modified principles: all placeholders replaced (initial ratification)
 - Added principles:
   I. Fontes de Verdade (NÃO NEGOCIÁVEL)
