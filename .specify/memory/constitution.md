@@ -1,50 +1,143 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template (unversioned) -> 1.0.0
+- Modified principles: all placeholders replaced (initial ratification)
+- Added principles:
+  I. Fontes de Verdade (NÃO NEGOCIÁVEL)
+  II. Stack Obrigatória e Documentação Oficial
+  III. Fidelidade ao Design
+  IV. Performance e Animação
+  V. Qualidade Verificável
+  VI. Segurança e Privacidade
+  VII. Simplicidade e Dependências Mínimas
+- Added sections: Padrões de Documentação; Fluxo de Desenvolvimento e Quality Gates
+- Removed sections: none
+- Templates requiring updates: none (spec, plan and tasks templates read this file at runtime)
+- Deferred TODOs: none
+-->
+
+# FIAP School Mobile Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Fontes de Verdade (NÃO NEGOCIÁVEL)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+O produto é definido exclusivamente por três fontes, nesta ordem de precedência:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+1. `docs/requisitos.md`: transcrição do documento do teste técnico.
+2. Figma do projeto (imagens de referência em `docs/figma/`).
+3. `docs/responsaveis.json`: dados dos responsáveis e alunos.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- Toda funcionalidade, tela, estado e texto MUST ser rastreável a pelo menos uma fonte.
+- Nenhum código MUST ser escrito sem uma spec aprovada que o descreva.
+- Quando as fontes forem omissas ou conflitantes, a lacuna MUST ser registrada e resolvida
+  via `/speckit-clarify` ou ADR antes da implementação. Suposições silenciosas são proibidas.
+- Funcionalidades extras (sugestões opcionais do teste) MUST NOT ser implementadas sem
+  decisão registrada.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Rationale: o teste avalia aderência a requisitos; tudo o que for inventado é risco, não valor.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. Stack Obrigatória e Documentação Oficial
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- A base MUST ser React Native CLI, TypeScript em modo `strict` e `@shopify/restyle`,
+  conforme exigido pelo teste.
+- O gerenciador de pacotes MUST ser yarn.
+- Toda instalação, configuração e uso de biblioteca MUST seguir a documentação oficial da
+  versão adotada, citada na spec, no plano ou no ADR correspondente.
+- `any`, `@ts-ignore` e `eslint-disable` MUST NOT ser usados sem justificativa escrita no
+  próprio código e no ADR.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: a stack é requisito do avaliador; a doc oficial evita configuração improvisada.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Fidelidade ao Design
+
+- Cada tela MUST reproduzir o Figma: layout, cores, tipografia, espaçamentos, textos e todos
+  os estados desenhados (ex.: inicial, preenchido, carregando, erro, vazio, aberto/fechado).
+- Cores, fontes, tamanhos e espaçamentos MUST vir de tokens do tema Restyle extraídos do Figma.
+  Valores literais de estilo em componentes MUST NOT ser usados.
+- Textos visíveis MUST ser idênticos aos do Figma ou do documento do teste.
+- Cada tela concluída MUST ser comparada lado a lado com o frame do Figma antes do merge.
+
+Rationale: o teste exige seguir o design à risca.
+
+### IV. Performance e Animação
+
+- Todas as telas MUST conter animações, conforme o teste.
+- Animações MUST rodar na UI thread (`react-native-reanimated`), sem bloquear a JS thread.
+- Animações MUST ser curtas (até 400 ms), com propósito de feedback ou orientação, e MUST
+  respeitar a configuração de redução de movimento do sistema.
+- Listas MUST usar componentes virtualizados quando o volume justificar; re-renderizações
+  desnecessárias MUST ser evitadas (memoização onde houver ganho medido ou evidente).
+- Nenhuma operação síncrona pesada MUST ocorrer durante a renderização.
+
+Rationale: o teste pede app fluido, com efeitos que não prejudiquem a performance.
+
+### V. Qualidade Verificável
+
+- Todo requisito MUST ter critério de aceite testável (Gherkin) na spec.
+- Regras de negócio e utilitários (autenticação, máscara de CPF, formatação de datas, notas e
+  horários, seleção de aluno, sessão) MUST ter testes unitários com Jest.
+- Componentes com lógica de estado MUST ter testes com `@testing-library/react-native`.
+- Testes MUST ser escritos a partir dos critérios de aceite, antes ou junto da implementação.
+- `yarn tsc --noEmit`, `yarn lint` e `yarn test` MUST passar sem erros nem avisos antes de
+  cada merge.
+- O app MUST funcionar em iOS e Android.
+
+Rationale: qualidade comprovada por teste, não por afirmação.
+
+### VI. Segurança e Privacidade
+
+- Senhas MUST NOT ser persistidas, registradas em log ou mantidas em estado após a autenticação.
+- A sessão persistida MUST conter apenas o identificador mínimo necessário para restaurá-la.
+- CPF, senha e dados pessoais MUST NOT aparecer em logs, mensagens de erro ou analytics.
+- Mensagens de erro de autenticação MUST NOT revelar qual credencial está incorreta.
+- Segredos e chaves MUST NOT ser versionados.
+- Dados de entrada MUST ser validados e tipados na fronteira (JSON e formulários).
+
+Rationale: o app lida com dados de responsáveis e menores de idade.
+
+### VII. Simplicidade e Dependências Mínimas
+
+- Uma dependência só MUST ser adicionada se resolver necessidade de uma spec que não seja
+  razoável resolver com a plataforma; a justificativa MUST constar no plano ou ADR.
+- Utilitários simples (máscara, formatação) MUST ser implementados no projeto.
+- Estado global MUST usar React Context e `useReducer`, salvo ADR em contrário.
+- YAGNI: abstrações MUST existir apenas quando uma spec as exigir.
+
+Rationale: o teste pede apenas as dependências necessárias.
+
+## Padrões de Documentação
+
+- Requisitos MUST seguir a sintaxe EARS ("QUANDO <evento>, O SISTEMA DEVE <resposta>") e os
+  atributos de qualidade da ISO/IEC/IEEE 29148 (necessário, não ambíguo, verificável,
+  rastreável).
+- Cada requisito MUST ter ID único no formato `REQ-<FEATURE>-<NN>` (ex.: `REQ-LOGIN-01`).
+- Critérios de aceite MUST usar Gherkin (Dado / Quando / Então) e referenciar o ID do requisito.
+- Decisões de arquitetura ou de interpretação MUST ser registradas como ADR em `docs/adr/`
+  (contexto, decisão, consequências).
+- O plano MUST manter uma matriz de rastreabilidade: requisito -> spec -> task -> teste.
+- Specs, planos e ADRs MUST ser escritos em português do Brasil.
+
+## Fluxo de Desenvolvimento e Quality Gates
+
+- Fluxo obrigatório por feature: `/speckit-specify` -> `/speckit-clarify` -> `/speckit-plan`
+  -> `/speckit-tasks` -> `/speckit-analyze` -> `/speckit-implement`.
+- Trabalho MUST ocorrer em branch própria; `main` MUST receber apenas código revisado.
+- Commits MUST seguir Conventional Commits e citar a spec ou task (ex.:
+  `feat(login): aplica máscara de CPF [REQ-LOGIN-02]`).
+- Gates antes do merge: specs aprovadas pelo responsável do projeto; testes, tipos e lint
+  passando; comparação com o Figma feita; app executado em iOS e Android.
+- O `README.md` MUST conter instalação, execução em iOS e Android, dependências e motivo de
+  cada uma, decisões (ADRs) e o processo SDD usado.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constitution prevalece sobre qualquer outra prática ou preferência no projeto.
+- Emendas MUST ser propostas por escrito, aprovadas pelo responsável do projeto e registradas
+  com nova versão e Sync Impact Report.
+- Versionamento semântico: MAJOR para remoção ou redefinição de princípio; MINOR para novo
+  princípio ou seção; PATCH para esclarecimentos de redação.
+- Toda spec, plano e revisão de código MUST verificar conformidade com estes princípios;
+  qualquer exceção MUST ser justificada em ADR.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
