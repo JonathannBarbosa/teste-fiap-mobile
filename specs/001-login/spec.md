@@ -10,6 +10,18 @@
 (`docs/requisitos.md`, seção "Telas não autenticadas"), o Figma (página "Login") e os dados de
 `docs/responsaveis.json`.
 
+## Clarifications
+
+### Session 2026-12-17
+
+- Q: Por quanto tempo o estado "carregando" deve aparecer, já que os dados são locais? → A: atraso
+  simulado de cerca de 1 segundo, aplicado só na camada de dados.
+- Q: No estado "carregando", o botão mostra um indicador ou fica vazio? → A: mostra o mesmo
+  indicador de carregamento usado no site da FIAP (fiap.com.br), no lugar do texto
+  "FAZER LOGIN".
+- Q: Com o teclado aberto, o botão "FAZER LOGIN" sobe acima dele? → A: sim; e no teclado,
+  "próximo" no CPF leva à senha e "entrar" na senha faz o login quando o botão está habilitado.
+
 ## Cenários de Usuário e Testes *(obrigatório)*
 
 ### História de Usuário 1 - Entrar com CPF e senha (Prioridade: P1)
@@ -32,6 +44,10 @@ tocar em "FAZER LOGIN" leva à tela de aulas.
    está desabilitado (FR-004).
 4. **Dado** que digito a senha, **Quando** observo o campo, **Então** os caracteres aparecem
    ocultos (FR-003).
+5. **Dado** que o teclado está aberto, **Quando** observo a tela, **Então** o botão "FAZER LOGIN"
+   aparece logo acima do teclado (FR-015).
+6. **Dado** que preenchi CPF e senha válidos, **Quando** toco em "entrar" no teclado com o
+   cursor na senha, **Então** o login começa como se eu tivesse tocado no botão (FR-015).
 
 ---
 
@@ -99,7 +115,10 @@ aulas.
 - **FR-004**: O sistema DEVE manter o botão "FAZER LOGIN" desabilitado até que o CPF tenha 11
   dígitos e a senha não esteja vazia, com o aspecto visual de cada estado conforme o Figma.
 - **FR-005**: QUANDO o responsável tocar em "FAZER LOGIN", o sistema DEVE exibir o estado de
-  carregamento no botão e ignorar novos toques até a conclusão.
+  carregamento no botão e ignorar novos toques até a conclusão. A verificação das credenciais
+  DEVE levar cerca de 1 segundo (atraso simulado na camada de dados), para que o estado de
+  carregamento seja visível. O indicador de carregamento DEVE ser o mesmo usado no site da FIAP
+  (fiap.com.br), exibido no botão no lugar do texto "FAZER LOGIN".
 - **FR-006**: QUANDO as credenciais forem inválidas, o sistema DEVE exibir exatamente
   "Usuário ou senha inválida. Pode tentar novamente?", sem indicar qual campo está incorreto.
 - **FR-007**: QUANDO as credenciais forem válidas, o sistema DEVE abrir a tela de aulas; se o
@@ -116,6 +135,10 @@ aulas.
   (botão habilitado, carregamento e mensagem de erro).
 - **FR-013**: A tela DEVE reproduzir o Figma (página "Login"), nos estados: inicial, CPF com
   máscara, senha preenchida e botão ativado, carregando e feedback de erro.
+- **FR-015**: Com o teclado aberto, o botão "FAZER LOGIN" DEVE ficar visível logo acima do
+  teclado. A tecla "próximo" no campo CPF DEVE levar o cursor ao campo senha, e a tecla "entrar"
+  no campo senha DEVE iniciar o login quando o botão estiver habilitado (sem efeito quando
+  desabilitado).
 
 ### Entidades Principais
 

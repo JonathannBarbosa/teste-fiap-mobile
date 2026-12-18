@@ -33,6 +33,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   004-boletim; scaffold RN 0.89 com SPM; ambiente iOS e Android instalado.
 - Em revisão: 005-selecionar-aluno. Pendente: comportamento de "FECHAR" quando a seleção abre
   logo após o login (opções: esconder; ir para a agenda com o primeiro aluno; voltar ao login).
+  Recomendação em análise: esconder "FECHAR" nesse caso e o voltar do sistema (Android) levar ao
+  login. Ainda não aprovada; spec segue com a premissa "agenda do primeiro aluno".
 - Pendente: validar o template no emulador Android e no simulador iOS; avaliar remoção de
   `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
 - Próximo: `/speckit-clarify` e `/speckit-plan` (tokens do Figma, suporte SPM de cada lib).
