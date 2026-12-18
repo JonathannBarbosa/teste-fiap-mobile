@@ -35,7 +35,7 @@ Observações do Figma:
 - O frame "Login - carregando" (3:1232) tem o botão sem texto e sem indicador.
 - O campo é centralizado: rótulo em cima, valor centralizado, linha embaixo.
 - O logo do Figma é um PNG de 250×40 exibido em 306×49. Ele ficará sem nitidez em telas 2x e 3x.
-  Pedir export em @2x e @3x ao dono do arquivo, ou aceitar o asset atual (pendência P2).
+  Decisão (2026-12-17): usar o asset atual por enquanto; trocar por @2x/@3x quando houver export.
 
 ## R2. Visual do estado "carregando" (pendente)
 
