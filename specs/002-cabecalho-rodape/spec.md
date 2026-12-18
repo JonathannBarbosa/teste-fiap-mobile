@@ -1,28 +1,28 @@
-# Feature Specification: Cabeçalho e rodapé das telas autenticadas
+# Especificação da Funcionalidade: Cabeçalho e rodapé das telas autenticadas
 
-**Feature Branch**: `feat/sdd-specs`
+**Branch**: `feat/sdd-specs`
 
-**Created**: 2026-12-17
+**Criada em**: 2026-12-17
 
-**Status**: Approved
+**Status**: Aprovada
 
-**Input**: Requisitos gerais das telas autenticadas (`docs/requisitos.md`, seção "Telas
+**Entrada**: Requisitos gerais das telas autenticadas (`docs/requisitos.md`, seção "Telas
 autenticadas > Requisitos gerais"), Figma (frames "Cabeçalho", "Ações" e "Rodapé" nas páginas
 "Aulas" e "Boletim") e dados de `docs/responsaveis.json`.
 
-## User Scenarios & Testing *(mandatory)*
+## Cenários de Usuário e Testes *(obrigatório)*
 
-### User Story 1 - Saber quem está sendo acompanhado (Priority: P1)
+### História de Usuário 1 - Saber quem está sendo acompanhado (Prioridade: P1)
 
 Em qualquer tela autenticada, o responsável vê o próprio primeiro nome e os dados do aluno
 selecionado.
 
-**Why this priority**: exigido em todas as telas autenticadas; dá contexto a aulas e boletim.
+**Por que esta prioridade**: exigido em todas as telas autenticadas; dá contexto a aulas e boletim.
 
-**Independent Test**: entrar como Gustavo mostra "Olá, GUSTAVO", "RAFAEL" e
+**Teste Independente**: entrar como Gustavo mostra "Olá, GUSTAVO", "RAFAEL" e
 "7EF - RM 12567 - Matutino" no topo da tela de aulas e da tela de boletim.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que entrei como Gustavo com Rafael selecionado, **Quando** vejo a tela de aulas,
    **Então** o cabeçalho mostra "Olá, GUSTAVO", "RAFAEL" e "7EF - RM 12567 - Matutino"
@@ -32,16 +32,16 @@ selecionado.
 
 ---
 
-### User Story 2 - Alternar entre aulas e boletim (Priority: P1)
+### História de Usuário 2 - Alternar entre aulas e boletim (Prioridade: P1)
 
 O responsável alterna entre as telas de aulas e boletim pelo rodapé.
 
-**Why this priority**: é a navegação principal do app.
+**Por que esta prioridade**: é a navegação principal do app.
 
-**Independent Test**: tocar em "BOLETIM" no rodapé abre o boletim; tocar em "AGENDA" volta às
+**Teste Independente**: tocar em "BOLETIM" no rodapé abre o boletim; tocar em "AGENDA" volta às
 aulas, com a aba ativa destacada.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que estou na tela de aulas, **Quando** toco em "BOLETIM" no rodapé, **Então** vejo a
    tela de boletim e "BOLETIM" fica destacado (FR-005, FR-006).
@@ -50,15 +50,15 @@ aulas, com a aba ativa destacada.
 
 ---
 
-### User Story 3 - Trocar de aluno (Priority: P2)
+### História de Usuário 3 - Trocar de aluno (Prioridade: P2)
 
 O responsável com mais de um aluno acessa a tela de seleção pelo cabeçalho.
 
-**Why this priority**: exigido pelo teste; só se aplica a quem tem mais de um aluno.
+**Por que esta prioridade**: exigido pelo teste; só se aplica a quem tem mais de um aluno.
 
-**Independent Test**: Gustavo (2 alunos) vê "TROCAR PERFIL"; Adelaide (1 aluna) não vê.
+**Teste Independente**: Gustavo (2 alunos) vê "TROCAR PERFIL"; Adelaide (1 aluna) não vê.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que entrei como Gustavo, **Quando** vejo o cabeçalho, **Então** existe o botão
    "TROCAR PERFIL" (FR-003).
@@ -69,15 +69,15 @@ O responsável com mais de um aluno acessa a tela de seleção pelo cabeçalho.
 
 ---
 
-### User Story 4 - Sair do app (Priority: P2)
+### História de Usuário 4 - Sair do app (Prioridade: P2)
 
 O responsável encerra a sessão pelo cabeçalho.
 
-**Why this priority**: exigido pelo teste, já que a tela de login é implementada.
+**Por que esta prioridade**: exigido pelo teste, já que a tela de login é implementada.
 
-**Independent Test**: tocar em "SAIR" leva à tela de login; reabrir o app mostra o login.
+**Teste Independente**: tocar em "SAIR" leva à tela de login; reabrir o app mostra o login.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que estou autenticado, **Quando** toco em "SAIR", **Então** vejo a tela de login
    (FR-004).
@@ -85,7 +85,7 @@ O responsável encerra a sessão pelo cabeçalho.
 
 ---
 
-### Edge Cases
+### Casos de Borda
 
 - Responsável com um único aluno: esse aluno fica selecionado automaticamente e "TROCAR
   PERFIL" não aparece (FR-003, FR-008).
@@ -93,9 +93,9 @@ O responsável encerra a sessão pelo cabeçalho.
   exibe a linha do aluno.
 - Nomes longos: o texto não sobrepõe os botões do cabeçalho (FR-007).
 
-## Requirements *(mandatory)*
+## Requisitos *(obrigatório)*
 
-### Functional Requirements
+### Requisitos Funcionais
 
 - **FR-001**: O sistema DEVE exibir o cabeçalho em todas as telas autenticadas que fazem parte
   da navegação do rodapé (aulas e boletim).
@@ -123,15 +123,15 @@ O responsável encerra a sessão pelo cabeçalho.
 - **FR-010**: A troca de aba no rodapé e a atualização dos dados do aluno no cabeçalho DEVEM
   ser animadas.
 
-### Key Entities
+### Entidades Principais
 
 - **Responsável**: primeiro nome, alunos vinculados.
 - **Aluno**: primeiro nome, sobrenome, RM, turma, período.
 - **Aluno selecionado**: o aluno cujas informações as telas autenticadas exibem.
 
-## Success Criteria *(mandatory)*
+## Critérios de Sucesso *(obrigatório)*
 
-### Measurable Outcomes
+### Resultados Mensuráveis
 
 - **SC-001**: O cabeçalho mostra dados corretos para 100% dos responsáveis e alunos do JSON.
 - **SC-002**: "TROCAR PERFIL" aparece para 100% dos responsáveis com mais de um aluno e para
@@ -140,7 +140,7 @@ O responsável encerra a sessão pelo cabeçalho.
 - **SC-004**: A troca entre aulas e boletim é percebida como imediata (resposta visual ao toque
   em até 100 ms).
 
-## Assumptions
+## Premissas
 
 - O Figma desenha o botão "SAIR" em frames separados de "Ações"; ele aparece ao lado de
   "TROCAR PERFIL" (ou sozinho, com um aluno), conforme esses frames.

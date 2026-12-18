@@ -1,29 +1,29 @@
-# Feature Specification: Agenda de aulas do aluno
+# Especificação da Funcionalidade: Agenda de aulas do aluno
 
-**Feature Branch**: `feat/sdd-specs`
+**Branch**: `feat/sdd-specs`
 
-**Created**: 2026-12-17
+**Criada em**: 2026-12-17
 
-**Status**: Approved
+**Status**: Aprovada
 
-**Input**: Tela de visualização das aulas (`docs/requisitos.md`, "Telas autenticadas > 1. Tela de
+**Entrada**: Tela de visualização das aulas (`docs/requisitos.md`, "Telas autenticadas > 1. Tela de
 Visualização das aulas dos alunos"), Figma (página "Aulas": "Aulas - Sem aulas",
 "Aulas - Dropdown com dias", "Aulas - Lista de aulas") e campo `agenda` de cada aluno em
 `docs/responsaveis.json`.
 
-## User Scenarios & Testing *(mandatory)*
+## Cenários de Usuário e Testes *(obrigatório)*
 
-### User Story 1 - Ver as aulas de um dia (Priority: P1)
+### História de Usuário 1 - Ver as aulas de um dia (Prioridade: P1)
 
 O responsável abre a agenda e vê as aulas do aluno selecionado em um dia, com horário e
 disciplina.
 
-**Why this priority**: é o objetivo principal da tela, exigido pelo teste.
+**Por que esta prioridade**: é o objetivo principal da tela, exigido pelo teste.
 
-**Independent Test**: com Rafael selecionado e o dia 17 de março escolhido, a lista mostra as 6
+**Teste Independente**: com Rafael selecionado e o dia 17 de março escolhido, a lista mostra as 6
 aulas do dia, começando por "07:15 - 08:00" e "Matemática I".
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que Rafael está selecionado e o dia "17 de março, segunda-feira" está escolhido,
    **Quando** vejo a agenda, **Então** cada aula mostra o horário de início e término (ex.:
@@ -33,16 +33,16 @@ aulas do dia, começando por "07:15 - 08:00" e "Matemática I".
 
 ---
 
-### User Story 2 - Navegar entre os dias da semana (Priority: P1)
+### História de Usuário 2 - Navegar entre os dias da semana (Prioridade: P1)
 
 O responsável escolhe outro dia da semana para ver as aulas daquele dia.
 
-**Why this priority**: exigido pelo teste.
+**Por que esta prioridade**: exigido pelo teste.
 
-**Independent Test**: abrir o seletor de dias, escolher "18 de março, terça-feira" e ver as
+**Teste Independente**: abrir o seletor de dias, escolher "18 de março, terça-feira" e ver as
 aulas desse dia.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que estou na agenda, **Quando** toco no seletor de dias, **Então** ele abre a lista
    dos 7 dias da semana no formato "16 de março, domingo" e a seta muda de direção (FR-004,
@@ -54,31 +54,31 @@ aulas desse dia.
 
 ---
 
-### User Story 3 - Dia sem aulas (Priority: P2)
+### História de Usuário 3 - Dia sem aulas (Prioridade: P2)
 
 O responsável escolhe um dia sem aulas e recebe uma indicação clara.
 
-**Why this priority**: estado desenhado no Figma; domingo e sábado não têm aulas nos dados.
+**Por que esta prioridade**: estado desenhado no Figma; domingo e sábado não têm aulas nos dados.
 
-**Independent Test**: escolher "16 de março, domingo" mostra a ilustração e "Sem aulas neste
+**Teste Independente**: escolher "16 de março, domingo" mostra a ilustração e "Sem aulas neste
 dia".
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que escolhi um dia sem aulas, **Quando** vejo a agenda, **Então** vejo a ilustração
    e o texto "Sem aulas neste dia" (FR-007).
 
 ---
 
-### Edge Cases
+### Casos de Borda
 
 - Troca de aluno no cabeçalho: a agenda passa a mostrar as aulas do novo aluno, a partir do dia
   inicial (FR-008).
 - Lista de aulas maior que a tela: a lista rola sem cortar conteúdo (FR-009).
 
-## Requirements *(mandatory)*
+## Requisitos *(obrigatório)*
 
-### Functional Requirements
+### Requisitos Funcionais
 
 - **FR-001**: A tela DEVE exibir o cabeçalho e o rodapé (feature 002) e o título "AGENDA".
 - **FR-002**: O sistema DEVE exibir as aulas do aluno selecionado para o dia escolhido.
@@ -100,14 +100,14 @@ dia".
 - **FR-011**: A tela DEVE reproduzir o Figma (página "Aulas") nos três estados: sem aulas, seletor
   aberto e lista de aulas.
 
-### Key Entities
+### Entidades Principais
 
 - **Dia da agenda**: data (ano, mês, dia) e lista de aulas.
 - **Aula**: horário (início e término) e disciplina.
 
-## Success Criteria *(mandatory)*
+## Critérios de Sucesso *(obrigatório)*
 
-### Measurable Outcomes
+### Resultados Mensuráveis
 
 - **SC-001**: Para 100% dos dias de todos os alunos do JSON, a tela mostra exatamente as aulas
   dos dados, ou o estado sem aulas.
@@ -115,7 +115,7 @@ dia".
 - **SC-003**: 100% das datas aparecem no formato do Figma, em português.
 - **SC-004**: A lista de aulas aparece em até 300 ms após a escolha do dia.
 
-## Assumptions
+## Premissas
 
 - Dia inicial: "16 de março, domingo", o primeiro dia da agenda nos dados, exatamente como no
   frame "Aulas - Sem aulas" do Figma (aprovado em 2026-12-17).

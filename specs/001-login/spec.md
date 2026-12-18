@@ -1,27 +1,27 @@
-# Feature Specification: Login do responsável
+# Especificação da Funcionalidade: Login do responsável
 
-**Feature Branch**: `feat/sdd-specs`
+**Branch**: `feat/sdd-specs`
 
-**Created**: 2026-12-17
+**Criada em**: 2026-12-17
 
-**Status**: Approved
+**Status**: Aprovada
 
-**Input**: Tela de autenticação do responsável com CPF e senha, conforme o documento do teste
+**Entrada**: Tela de autenticação do responsável com CPF e senha, conforme o documento do teste
 (`docs/requisitos.md`, seção "Telas não autenticadas"), o Figma (página "Login") e os dados de
 `docs/responsaveis.json`.
 
-## User Scenarios & Testing *(mandatory)*
+## Cenários de Usuário e Testes *(obrigatório)*
 
-### User Story 1 - Entrar com CPF e senha (Priority: P1)
+### História de Usuário 1 - Entrar com CPF e senha (Prioridade: P1)
 
 O responsável informa o CPF e a senha cadastrados e acessa o app. Ao entrar, vê a tela de aulas.
 
-**Why this priority**: sem autenticação nenhuma outra tela é acessível.
+**Por que esta prioridade**: sem autenticação nenhuma outra tela é acessível.
 
-**Independent Test**: com o CPF `969.294.560-04` e a senha do responsável Gustavo no JSON,
+**Teste Independente**: com o CPF `969.294.560-04` e a senha do responsável Gustavo no JSON,
 tocar em "FAZER LOGIN" leva à tela de aulas.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que estou na tela de login, **Quando** digito `96929456004` no campo CPF, **Então**
    o campo exibe `969.294.560-04` (FR-002).
@@ -35,16 +35,16 @@ tocar em "FAZER LOGIN" leva à tela de aulas.
 
 ---
 
-### User Story 2 - Credenciais inválidas (Priority: P1)
+### História de Usuário 2 - Credenciais inválidas (Prioridade: P1)
 
 O responsável erra o CPF ou a senha e recebe uma mensagem clara para tentar de novo.
 
-**Why this priority**: exigido pelo documento do teste e essencial para a segurança do acesso.
+**Por que esta prioridade**: exigido pelo documento do teste e essencial para a segurança do acesso.
 
-**Independent Test**: tocar em "FAZER LOGIN" com uma senha errada exibe a mensagem de erro e
+**Teste Independente**: tocar em "FAZER LOGIN" com uma senha errada exibe a mensagem de erro e
 mantém a tela de login.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** um CPF cadastrado e uma senha incorreta, **Quando** toco em "FAZER LOGIN",
    **Então** vejo "Usuário ou senha inválida. Pode tentar novamente?" e continuo na tela de
@@ -56,16 +56,16 @@ mantém a tela de login.
 
 ---
 
-### User Story 3 - Manter o acesso ao reabrir o app (Priority: P2)
+### História de Usuário 3 - Manter o acesso ao reabrir o app (Prioridade: P2)
 
 O responsável que já entrou não precisa digitar as credenciais de novo ao reabrir o app.
 
-**Why this priority**: exigido pelo documento do teste; depende da User Story 1.
+**Por que esta prioridade**: exigido pelo documento do teste; depende da História de Usuário 1.
 
-**Independent Test**: entrar, fechar o app por completo e abri-lo de novo leva direto à tela de
+**Teste Independente**: entrar, fechar o app por completo e abri-lo de novo leva direto à tela de
 aulas.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que entrei no app, **Quando** fecho e reabro o app, **Então** vejo a tela de aulas
    em vez da tela de login (FR-009).
@@ -74,7 +74,7 @@ aulas.
 
 ---
 
-### Edge Cases
+### Casos de Borda
 
 - CPF com menos de 11 dígitos: o botão permanece desabilitado (FR-004).
 - CPF com 11 dígitos e dígitos verificadores inválidos (ex.: `111.111.111-11`): exibe a mensagem
@@ -84,9 +84,9 @@ aulas.
 - Sessão salva que aponta para um responsável que não existe mais nos dados: a sessão é
   descartada e a tela de login é exibida (FR-009).
 
-## Requirements *(mandatory)*
+## Requisitos *(obrigatório)*
 
-### Functional Requirements
+### Requisitos Funcionais
 
 - **FR-001**: O sistema DEVE autenticar o responsável pela combinação de CPF e senha
   presentes nos dados fornecidos.
@@ -117,16 +117,16 @@ aulas.
 - **FR-013**: A tela DEVE reproduzir o Figma (página "Login"), nos estados: inicial, CPF com
   máscara, senha preenchida e botão ativado, carregando e feedback de erro.
 
-### Key Entities
+### Entidades Principais
 
 - **Responsável**: pessoa que acessa o app. Atributos usados: CPF (11 dígitos), senha,
   primeiro nome, sobrenome, alunos vinculados.
 - **Sessão**: registro de que um responsável está autenticado. Contém apenas a identificação
   do responsável, nunca a senha.
 
-## Success Criteria *(mandatory)*
+## Critérios de Sucesso *(obrigatório)*
 
-### Measurable Outcomes
+### Resultados Mensuráveis
 
 - **SC-001**: 100% dos responsáveis do JSON conseguem entrar com o próprio CPF e senha.
 - **SC-002**: 100% das tentativas com CPF ou senha incorretos exibem a mensagem de erro e
@@ -138,7 +138,7 @@ aulas.
 - **SC-005**: Todos os 5 estados do Figma podem ser reproduzidos e conferidos lado a lado com
   os frames correspondentes.
 
-## Assumptions
+## Premissas
 
 - Os dados de responsáveis vêm de `docs/responsaveis.json`; o CPF é comparado apenas pelos
   dígitos.

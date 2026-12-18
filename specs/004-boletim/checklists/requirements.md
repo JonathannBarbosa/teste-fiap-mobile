@@ -1,34 +1,34 @@
-# Specification Quality Checklist: Boletim do aluno
+# Checklist de Qualidade da Especificação: Boletim do aluno
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-17
-**Feature**: [spec.md](../spec.md)
+**Objetivo**: Validar completude e qualidade da especificação antes do planejamento
+**Criada em**: 2026-12-17
+**Funcionalidade**: [spec.md](../spec.md)
 
-## Content Quality
+## Qualidade do Conteúdo
 
-- [x] No implementation details (languages, frameworks, APIs)
-- [x] Focused on user value and business needs
-- [x] Written for non-technical stakeholders
-- [x] All mandatory sections completed
+- [x] Sem detalhes de implementação (linguagens, frameworks, APIs)
+- [x] Focada no valor para o usuário e nas necessidades do negócio
+- [x] Escrita para pessoas não técnicas
+- [x] Todas as seções obrigatórias preenchidas
 
-## Requirement Completeness
+## Completude dos Requisitos
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
-- [x] Success criteria are measurable
-- [x] Success criteria are technology-agnostic (no implementation details)
-- [x] All acceptance scenarios are defined
-- [x] Edge cases are identified
-- [x] Scope is clearly bounded
-- [x] Dependencies and assumptions identified
+- [x] Nenhum marcador [NEEDS CLARIFICATION] restante
+- [x] Requisitos testáveis e sem ambiguidade
+- [x] Critérios de sucesso mensuráveis
+- [x] Critérios de sucesso independentes de tecnologia
+- [x] Todos os cenários de aceite definidos
+- [x] Casos de borda identificados
+- [x] Escopo claramente delimitado
+- [x] Dependências e premissas identificadas
 
-## Feature Readiness
+## Prontidão da Funcionalidade
 
-- [x] All functional requirements have clear acceptance criteria
-- [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
-- [x] No implementation details leak into specification
+- [x] Todos os requisitos funcionais têm critério de aceite claro
+- [x] Cenários de usuário cobrem os fluxos principais
+- [x] A funcionalidade atende aos resultados mensuráveis definidos
+- [x] Nenhum detalhe de implementação vaza para a especificação
 
-## Notes
+## Notas
 
 - Premissas aprovadas em 2026-12-17; abertura simultanea de trimestres/disciplinas a refinar na validacao em emulador.

@@ -1,45 +1,45 @@
-# Feature Specification: Boletim do aluno
+# Especificação da Funcionalidade: Boletim do aluno
 
-**Feature Branch**: `feat/sdd-specs`
+**Branch**: `feat/sdd-specs`
 
-**Created**: 2026-12-17
+**Criada em**: 2026-12-17
 
-**Status**: Approved
+**Status**: Aprovada
 
-**Input**: Tela de visualização do boletim (`docs/requisitos.md`, "Telas autenticadas > 2. Tela de
+**Entrada**: Tela de visualização do boletim (`docs/requisitos.md`, "Telas autenticadas > 2. Tela de
 Visualização do boletim dos alunos"), Figma (página "Boletim": "Boletim - Dropdown de ano
 fechado", "Boletim - Dropdown de ano aberto", "Boletim - Dropdown de trimestre aberto",
 "Boletim - Detalhes das notas e faltas") e campo `boletim` de cada aluno em
 `docs/responsaveis.json`.
 
-## User Scenarios & Testing *(mandatory)*
+## Cenários de Usuário e Testes *(obrigatório)*
 
-### User Story 1 - Ver o boletim do ano (Priority: P1)
+### História de Usuário 1 - Ver o boletim do ano (Prioridade: P1)
 
 O responsável abre o boletim e vê o ano, a turma e os trimestres do aluno selecionado.
 
-**Why this priority**: é o objetivo da tela, exigido pelo teste.
+**Por que esta prioridade**: é o objetivo da tela, exigido pelo teste.
 
-**Independent Test**: com Rafael selecionado, a tela mostra "7EF - 2025" e os blocos
+**Teste Independente**: com Rafael selecionado, a tela mostra "7EF - 2025" e os blocos
 "1º TRIMESTRE", "2º TRIMESTRE" e "3º TRIMESTRE", todos fechados.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que Rafael está selecionado, **Quando** abro o boletim, **Então** vejo o título
    "BOLETIM", o seletor "7EF - 2025" e os três trimestres fechados (FR-001, FR-002, FR-003).
 
 ---
 
-### User Story 2 - Ver notas e faltas por disciplina (Priority: P1)
+### História de Usuário 2 - Ver notas e faltas por disciplina (Prioridade: P1)
 
 O responsável abre um trimestre, vê as disciplinas e abre uma disciplina para ver nota e faltas.
 
-**Why this priority**: notas e faltas são o conteúdo exigido pelo teste.
+**Por que esta prioridade**: notas e faltas são o conteúdo exigido pelo teste.
 
-**Independent Test**: abrir "1º TRIMESTRE" e depois "LÍNGUA PORTUGUESA" mostra "Nota: 9,5" e
+**Teste Independente**: abrir "1º TRIMESTRE" e depois "LÍNGUA PORTUGUESA" mostra "Nota: 9,5" e
 "Faltas: 0".
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que vejo os trimestres, **Quando** toco em "1º TRIMESTRE", **Então** o trimestre abre
    e lista as disciplinas em maiúsculas, cada uma fechada, e a seta do trimestre inverte
@@ -55,16 +55,16 @@ O responsável abre um trimestre, vê as disciplinas e abre uma disciplina para 
 
 ---
 
-### User Story 3 - Ver anos anteriores (Priority: P3, bônus do teste)
+### História de Usuário 3 - Ver anos anteriores (Prioridade: P3, bônus do teste)
 
 O responsável escolhe outro ano no seletor, quando houver dados.
 
-**Why this priority**: marcado como bônus no documento do teste.
+**Por que esta prioridade**: marcado como bônus no documento do teste.
 
-**Independent Test**: com Rafael, abrir o seletor mostra "7EF - 2025" e "6EF - 2024"; escolher
+**Teste Independente**: com Rafael, abrir o seletor mostra "7EF - 2025" e "6EF - 2024"; escolher
 2024 mostra os trimestres de 2024.
 
-**Acceptance Scenarios**:
+**Cenários de Aceite**:
 
 1. **Dado** que Rafael está selecionado, **Quando** toco no seletor de ano, **Então** vejo
    "7EF - 2025" e "6EF - 2024" (FR-008).
@@ -75,7 +75,7 @@ O responsável escolhe outro ano no seletor, quando houver dados.
 
 ---
 
-### Edge Cases
+### Casos de Borda
 
 - Trimestre com número de disciplinas diferente dos outros (ex.: Bianca tem 11 no 1º trimestre e
   12 nos demais): cada trimestre lista exatamente as disciplinas dos seus dados (FR-004).
@@ -84,9 +84,9 @@ O responsável escolhe outro ano no seletor, quando houver dados.
   trimestres fechados (FR-009).
 - Conteúdo maior que a tela: a tela rola sem cortar conteúdo (FR-010).
 
-## Requirements *(mandatory)*
+## Requisitos *(obrigatório)*
 
-### Functional Requirements
+### Requisitos Funcionais
 
 - **FR-001**: A tela DEVE exibir o cabeçalho e o rodapé (feature 002) e o título "BOLETIM".
 - **FR-002**: Ao abrir, o sistema DEVE exibir o boletim de 2025 do aluno selecionado, com o
@@ -112,15 +112,15 @@ O responsável escolhe outro ano no seletor, quando houver dados.
   animados.
 - **FR-012**: A tela DEVE reproduzir o Figma (página "Boletim") nos quatro estados desenhados.
 
-### Key Entities
+### Entidades Principais
 
 - **Boletim anual**: ano, turma e trimestres.
 - **Trimestre**: número (1 a 3) e disciplinas.
 - **Resultado da disciplina**: nome, nota (pode não existir) e faltas (podem não existir).
 
-## Success Criteria *(mandatory)*
+## Critérios de Sucesso *(obrigatório)*
 
-### Measurable Outcomes
+### Resultados Mensuráveis
 
 - **SC-001**: Para 100% das disciplinas de todos os alunos do JSON, nota e faltas exibidas
   correspondem aos dados, ou a "-" quando ausentes.
@@ -129,7 +129,7 @@ O responsável escolhe outro ano no seletor, quando houver dados.
 - **SC-003**: Rafael consegue ver o boletim de 2024 (bônus) em no máximo 2 toques.
 - **SC-004**: Abrir e fechar trimestres e disciplinas responde ao toque em até 100 ms.
 
-## Assumptions
+## Premissas
 
 - "Considerar apenas o 1º trimestre como avaliado" é atendido pelos próprios dados: em 2025, o
   2º e o 3º trimestres não têm notas nem faltas e são exibidos com "-", como no Figma.
