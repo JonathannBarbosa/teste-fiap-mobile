@@ -134,6 +134,14 @@ provisória.
 
 ---
 
+## Fase 7: Extra - Visualizar senha (FR-016, ADR 0002)
+
+- [X] T037 [US1] Teste em `__tests__/LoginScreen.test.tsx`: senha começa como asteriscos; tocar em `login-senha-toggle` mostra o texto e muda o rótulo para "Ocultar senha"; tocar de novo volta aos asteriscos (FR-016)
+- [X] T038 [P] [US1] Criar `src/components/EyeIcon.tsx`: olho desenhado com `View` (contorno elíptico + pupila; traço diagonal quando oculto), tamanho `sizes.icon` (24) e cores do tema; adicionar `icon: 24` e `touchTarget: 44` a `sizes` em `src/theme/theme.ts`
+- [X] T039 [US1] Em `src/components/UnderlineField.tsx`: prop opcional `trailing` posicionada à direita do valor, sem deslocar o texto centralizado; em `src/features/auth/screens/LoginScreen.tsx`: estado `senhaVisivel` (inicial `false`), `masked={!senhaVisivel}` e botão `login-senha-toggle` com `EyeIcon`, até T037 passar
+
+---
+
 ## Dependências e ordem de execução
 
 ### Fases
