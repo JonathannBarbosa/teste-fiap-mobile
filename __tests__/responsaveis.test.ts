@@ -1,4 +1,10 @@
-import { findById, toPublico } from '../src/features/auth/data/responsaveis';
+import {
+  carregar,
+  dadosDisponiveis,
+  findById,
+  toPublico,
+} from '../src/features/auth/data/responsaveis';
+import data from '../docs/responsaveis.json';
 import { adelaide, bianca, gustavo, joana, rafael } from '../test/fixtures';
 
 describe('toPublico com alunos (data-model 002 e 003)', () => {
@@ -79,5 +85,27 @@ describe('boletim do aluno (004-boletim data-model)', () => {
     expect(bianca.boletim[0].trimestres.map(t => t.disciplinas.length)).toEqual(
       [11, 12, 12],
     );
+  });
+});
+
+describe('carga dos dados (007 FR-005, FR-006)', () => {
+  it('o JSON do teste carrega', () => {
+    expect(dadosDisponiveis()).toBe(true);
+  });
+
+  it('JSON fora do formato devolve null', () => {
+    expect(carregar({ nao: 'lista' })).toBeNull();
+    expect(carregar([{ id: 1 }])).toBeNull();
+  });
+
+  it('aluno sem agenda ou boletim vira lista vazia', () => {
+    const copia = JSON.parse(JSON.stringify(data));
+    delete copia[1].alunos[0].agenda;
+    delete copia[1].alunos[0].boletim;
+    const lista = carregar(copia);
+    expect(lista).not.toBeNull();
+    const publico = toPublico(lista![1]);
+    expect(publico.alunos[0].agenda).toEqual([]);
+    expect(publico.alunos[0].boletim).toEqual([]);
   });
 });

@@ -39,6 +39,7 @@ export default function AuthenticatedShell({
   const [estadoBoletim, setEstadoBoletim] = useState<EstadoBoletim>(null);
   const { state, select } = useSelectedStudent();
   const aluno = state.status === 'ready' ? state.aluno : null;
+  const semAlunos = state.status === 'ready' && state.aluno === null;
   const dia = diaEfetivo(escolhido, aluno);
   const boletim = boletimEfetivo(estadoBoletim, aluno);
   // Seleção por "TROCAR PERFIL" num Modal sobre a casca, que fica montada (005 research R3).
@@ -122,6 +123,7 @@ export default function AuthenticatedShell({
         {aba === 'agenda' ? (
           <AgendaScreen
             aluno={aluno}
+            semAlunos={semAlunos}
             dia={dia}
             onChangeDia={novo => {
               if (aluno) {
@@ -132,6 +134,7 @@ export default function AuthenticatedShell({
         ) : (
           <BoletimScreen
             aluno={aluno}
+            semAlunos={semAlunos}
             estado={boletim}
             onChangeAno={ano => {
               if (aluno) {

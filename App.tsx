@@ -10,6 +10,8 @@ import BootSplash from 'react-native-bootsplash';
 import { ThemeProvider } from '@shopify/restyle';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Box from './src/components/Box';
+import { dadosDisponiveis } from './src/features/auth/data/responsaveis';
+import DataErrorScreen from './src/features/auth/screens/DataErrorScreen';
 import LoginScreen from './src/features/auth/screens/LoginScreen';
 import { AuthProvider, useAuth } from './src/features/auth/state/AuthContext';
 import AuthenticatedShell from './src/features/shell/AuthenticatedShell';
@@ -35,6 +37,9 @@ function Root() {
 
   if (restoring) {
     return <Box flex={1} backgroundColor="background" />;
+  }
+  if (!dadosDisponiveis()) {
+    return <DataErrorScreen />;
   }
   if (state.status === 'signedOut') {
     return <LoginScreen />;

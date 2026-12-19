@@ -137,10 +137,11 @@ function isAluno(value: unknown): boolean {
     isNonEmptyString(a.sobrenome) &&
     isNonEmptyString(a.turma) &&
     isNonEmptyString(a.periodo) &&
-    Array.isArray(a.agenda) &&
-    a.agenda.every(isDiaAgenda) &&
-    Array.isArray(a.boletim) &&
-    a.boletim.every(isBoletimAnual)
+    // agenda e boletim ausentes valem como listas vazias (007 FR-005).
+    (a.agenda === undefined ||
+      (Array.isArray(a.agenda) && a.agenda.every(isDiaAgenda))) &&
+    (a.boletim === undefined ||
+      (Array.isArray(a.boletim) && a.boletim.every(isBoletimAnual)))
   );
 }
 
@@ -161,21 +162,29 @@ function isResponsavel(value: unknown): value is Responsavel {
   );
 }
 
-function load(raw: unknown): Responsavel[] {
+/**
+ * Valida os dados; fora do formato devolve null em vez de lançar erro, e o app mostra a tela de
+ * dados indisponíveis (specs/007-cenarios-de-erro/plan.md D1).
+ */
+export function carregar(raw: unknown): Responsavel[] | null {
   if (!Array.isArray(raw) || !raw.every(isResponsavel)) {
-    throw new Error('docs/responsaveis.json fora do formato esperado');
+    return null;
   }
   return raw;
 }
 
-const responsaveis = load(data);
+const responsaveis = carregar(data);
+
+export function dadosDisponiveis(): boolean {
+  return responsaveis !== null;
+}
 
 export function findByCpf(cpfDigits: string): Responsavel | undefined {
-  return responsaveis.find(r => r.cpf === cpfDigits);
+  return responsaveis?.find(r => r.cpf === cpfDigits);
 }
 
 export function findById(id: number): Responsavel | undefined {
-  return responsaveis.find(r => r.id === id);
+  return responsaveis?.find(r => r.id === id);
 }
 
 export function toPublico(r: Responsavel): ResponsavelPublico {
@@ -189,14 +198,14 @@ export function toPublico(r: Responsavel): ResponsavelPublico {
       sobrenome: a.sobrenome,
       turma: a.turma,
       periodo: a.periodo,
-      agenda: a.agenda.map(d => ({
+      agenda: (a.agenda ?? []).map(d => ({
         dia: d.dia,
         aulas: d.aulas.map(aula => ({
           horario: aula.horario,
           disciplina: aula.disciplina,
         })),
       })),
-      boletim: a.boletim.map(b => ({
+      boletim: (a.boletim ?? []).map(b => ({
         ano: b.ano,
         turma: b.turma,
         trimestres: b.trimestres.map(t => ({

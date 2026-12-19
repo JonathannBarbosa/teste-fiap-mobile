@@ -1,5 +1,6 @@
 import React from 'react';
 import Box from '../../components/Box';
+import EmptyMessage from '../../components/EmptyMessage';
 import type { AlunoPublico } from '../auth/data/responsaveis';
 import PageTitle from '../shell/PageTitle';
 import { anosDoAluno } from './format';
@@ -9,6 +10,8 @@ import YearSelector from './YearSelector';
 
 type Props = {
   aluno: AlunoPublico | null;
+  /** Responsável sem alunos (specs/007-cenarios-de-erro FR-001). */
+  semAlunos?: boolean;
   /** Estado efetivo calculado pela casca (specs/004-boletim/research.md R4). */
   estado: BoletimEfetivo | null;
   onChangeAno: (ano: string) => void;
@@ -18,6 +21,7 @@ type Props = {
 /** Aba BOLETIM: título, seletor de ano e trimestres (004-boletim). */
 export default function BoletimScreen({
   aluno,
+  semAlunos = false,
   estado,
   onChangeAno,
   onToggle,
@@ -39,6 +43,10 @@ export default function BoletimScreen({
             />
           ))}
         </>
+      ) : aluno ? (
+        <EmptyMessage>Boletim indisponível.</EmptyMessage>
+      ) : semAlunos ? (
+        <EmptyMessage>Nenhum aluno vinculado a este responsável.</EmptyMessage>
       ) : null}
     </Box>
   );

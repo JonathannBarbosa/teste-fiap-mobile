@@ -53,6 +53,11 @@ Os dados vêm de `docs/responsaveis.json`.
 - **Seleção do aluno**: "Escolha o perfil que você quer visualizar" com um cartão por aluno.
   Abre logo após o login para quem tem mais de um aluno e nenhum lembrado (sem "FECHAR"; o voltar
   do Android encerra a sessão) e por "TROCAR PERFIL" (com "FECHAR" e o aluno atual destacado).
+- **Splash screen**: logo "FIAP" da capa do Figma no fundo preto, nativa (iOS e Android), some com
+  fade quando a sessão termina de ser lida.
+- **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
+  formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste
+  não tem esses casos).
 
 ## Android 17 (API 37) em modo de desenvolvimento
 
@@ -98,4 +103,6 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 | 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
 | 003-agenda | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
 | 004-boletim | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
+| 006-splash-screen | implementada (validação nos aparelhos e logo exportado do Figma pendentes) |
+| 007-cenarios-de-erro | implementada, coberta por testes |
 | 005-selecionar-aluno | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
