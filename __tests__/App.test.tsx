@@ -3,7 +3,8 @@
  */
 
 import React from 'react';
-import { BackHandler } from 'react-native';
+import { AccessibilityInfo, BackHandler } from 'react-native';
+import BootSplash from 'react-native-bootsplash';
 import {
   act,
   fireEvent,
@@ -324,6 +325,30 @@ describe('App: seleção do aluno (005)', () => {
     expect(screen.getByTestId('page-title')).toHaveTextContent('AGENDA');
     expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
       '16 de março, domingo',
+    );
+  });
+});
+
+describe('App: splash screen (006)', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('esconde a splash com fade uma vez, depois de ler a sessão (FR-003, FR-004, FR-005)', async () => {
+    jest.mocked(BootSplash.hide).mockClear();
+    await render(<App />);
+    expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+    await waitFor(() => expect(BootSplash.hide).toHaveBeenCalledTimes(1));
+    expect(BootSplash.hide).toHaveBeenCalledWith({ fade: true });
+  });
+
+  it('com Reduzir movimento, esconde sem fade (FR-005)', async () => {
+    jest.mocked(BootSplash.hide).mockClear();
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(true);
+    await render(<App />);
+    await screen.findByTestId('login-cpf');
+    await waitFor(() =>
+      expect(BootSplash.hide).toHaveBeenCalledWith({ fade: false }),
     );
   });
 });

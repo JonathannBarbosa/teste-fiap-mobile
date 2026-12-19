@@ -15,3 +15,10 @@ jest.mock('react-native-reanimated', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest'),
 );
+
+// Mock da documentação do react-native-bootsplash (specs/006-splash-screen/research.md R5).
+jest.mock('react-native-bootsplash', () => ({
+  hide: jest.fn().mockResolvedValue(undefined),
+  isVisible: jest.fn(),
+  useHideAnimation: jest.fn(),
+}));

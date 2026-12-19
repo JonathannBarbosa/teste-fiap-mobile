@@ -78,5 +78,5 @@ preto, sem tela branca, e depois o login (ou a casca, com sessão).
 
 - O logo vem do Figma em SVG ou PNG 4x (pendência: export do frame "Capa"); o PNG atual do logo
   (250 × 40, com "SCHOOL") não serve.
-- Tamanho do logo: o mesmo do "FIAP" no login (cerca de 184 × 49), até o export da "Capa"
+- Tamanho do logo: o mesmo do "FIAP" no login (182 × 49), até o export da "Capa"
   confirmar.

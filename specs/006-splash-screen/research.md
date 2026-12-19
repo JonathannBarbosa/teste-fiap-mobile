@@ -13,7 +13,7 @@
 ## R2. Visual (frame "Capa")
 
 - **Decisão**: fundo `#000000`, logo "FIAP" sem "SCHOOL", centralizado. Largura do logo
-  provisória: 184 dp, a largura do "FIAP" no login (`docs/figma/login.png`, x 53–236).
+  provisória: 182 dp, a largura do "FIAP" no login (`docs/figma/login.png`, x 54–235).
 - **Pendência P1**: export do logo "FIAP" da "Capa" em SVG (ou PNG 4x) para
   `docs/figma/logo-fiap.svg`. Até lá, recorte do "FIAP" do `docs/figma/login.png` (1x), que fica
   serrilhado em @2x/@3x. Pendência P2: tamanho exato do logo na "Capa".
@@ -22,7 +22,7 @@
 ## R3. Geração dos assets
 
 - **Decisão**: `yarn react-native-bootsplash generate <logo> --platforms=android,ios
-  --background=000000 --logo-width=184 --assets-output=src/assets/bootsplash`. Gera o
+  --background=000000 --logo-width=182 --assets-output=src/assets/bootsplash`. Gera o
   `BootSplash.storyboard` e as imagens do iOS, o tema `BootTheme` e as imagens do Android. Sem
   chave de licença (só logo, sem marca nem modo escuro).
 - **Integração nativa**: `RNBootSplash.initWithStoryboard("BootSplash", rootView:)` no

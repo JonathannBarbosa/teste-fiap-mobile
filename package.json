@@ -15,6 +15,7 @@
     "@shopify/restyle": "2.4.5",
     "react": "19.3.0",
     "react-native": "0.89.1",
+    "react-native-bootsplash": "7.4.1",
     "react-native-reanimated": "4.8.1",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-worklets": "~0.14.2"

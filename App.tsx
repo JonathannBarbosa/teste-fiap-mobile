@@ -4,8 +4,9 @@
  * @format
  */
 
-import React from 'react';
-import { StatusBar } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { AccessibilityInfo, StatusBar } from 'react-native';
+import BootSplash from 'react-native-bootsplash';
 import { ThemeProvider } from '@shopify/restyle';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Box from './src/components/Box';
@@ -17,7 +18,22 @@ import theme from './src/theme/theme';
 
 function Root() {
   const { state } = useAuth();
-  if (state.status === 'restoring') {
+  const restoring = state.status === 'restoring';
+  // A splash some na primeira saída de restoring, com fade nativo; sem fade com
+  // "Reduzir movimento" (specs/006-splash-screen/research.md R4).
+  const splashEscondida = useRef(false);
+  useEffect(() => {
+    if (restoring || splashEscondida.current) {
+      return;
+    }
+    splashEscondida.current = true;
+    AccessibilityInfo.isReduceMotionEnabled()
+      .catch(() => false)
+      .then(reduzir => BootSplash.hide({ fade: !reduzir }))
+      .catch(() => {});
+  }, [restoring]);
+
+  if (restoring) {
     return <Box flex={1} backgroundColor="background" />;
   }
   if (state.status === 'signedOut') {

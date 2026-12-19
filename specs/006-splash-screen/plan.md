@@ -36,7 +36,7 @@ com fade quando a sessão termina de ser lida.
 ## Pendências para aprovação
 
 - **P1** (R2): exportar o logo "FIAP" da "Capa" em SVG para `docs/figma/logo-fiap.svg`.
-- **P2** (R2): tamanho do logo na "Capa" (provisório 184 dp).
+- **P2** (R2): tamanho do logo na "Capa" (provisório 182 dp).
 
 ## Estrutura
 
