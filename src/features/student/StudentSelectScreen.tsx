@@ -51,36 +51,6 @@ export default function StudentSelectScreen({
       exiting={FadeOut.duration(FADE_MS).reduceMotion(ReduceMotion.System)}
     >
       <Box flex={1} style={{ paddingTop: insets.top }}>
-        {modo === 'trocar' ? (
-          <Box
-            position="absolute"
-            right={spacing.closeInset}
-            flexDirection="row"
-            alignItems="center"
-            style={{ top: insets.top + spacing.closeTop }}
-          >
-            <Pressable
-              testID="student-select-close"
-              accessibilityRole="button"
-              accessibilityLabel="Fechar"
-              hitSlop={hitSlop}
-              onPress={onFechar}
-              style={styles.row}
-            >
-              <Text variant="closeLabel">FECHAR</Text>
-              <Image
-                source={closeIcon}
-                accessibilityIgnoresInvertColors
-                style={{
-                  width: sizes.closeIcon,
-                  height: sizes.closeIcon,
-                  marginLeft: spacing.closeIconGap,
-                  tintColor: colors.primary,
-                }}
-              />
-            </Pressable>
-          </Box>
-        ) : null}
         <Animated.View
           entering={FadeInDown.duration(ENTRADA_MS).reduceMotion(
             ReduceMotion.System,
@@ -132,6 +102,37 @@ export default function StudentSelectScreen({
             );
           })}
         </Box>
+        {/* Por último: fica por cima do título, que começa no topo (paddingTop). */}
+        {modo === 'trocar' ? (
+          <Box
+            position="absolute"
+            right={spacing.closeInset}
+            flexDirection="row"
+            alignItems="center"
+            style={{ top: insets.top + spacing.closeTop }}
+          >
+            <Pressable
+              testID="student-select-close"
+              accessibilityRole="button"
+              accessibilityLabel="Fechar"
+              hitSlop={hitSlop}
+              onPress={onFechar}
+              style={styles.row}
+            >
+              <Text variant="closeLabel">FECHAR</Text>
+              <Image
+                source={closeIcon}
+                accessibilityIgnoresInvertColors
+                style={{
+                  width: sizes.closeIcon,
+                  height: sizes.closeIcon,
+                  marginLeft: spacing.closeIconGap,
+                  tintColor: colors.primary,
+                }}
+              />
+            </Pressable>
+          </Box>
+        ) : null}
       </Box>
     </Animated.View>
   );
