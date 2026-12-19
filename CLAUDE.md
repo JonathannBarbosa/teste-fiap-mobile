@@ -52,6 +52,10 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   lista de dias aberta), P1 (exportar ilustração "Sem aulas" e seta do seletor), P2 (fontes
   estimadas) e P3 (recuo 40 e lista sobre as aulas). Restyle não resolve tokens de `sizes` em
   `width`/`height`: usar `useTheme().sizes`.
-- Próximo: `/speckit-clarify` da 004-boletim.
+- 004-boletim implementada (2026-12-19): ano, trimestres, notas e faltas; a tela inteira rola
+  (cabeçalho incluso), só o rodapé fixo. Medidas do PNG 1:1 (research R1/R8 da 004). Pendentes:
+  T023 (validação no iPhone 17), T024 (Android), T025 (comparação com o Figma, glifo "°"),
+  P1 (exportar seta) e P2 (fontes e raios estimados).
+- Próximo: validar 004 no iPhone 17; depois decidir "FECHAR" da 005 e seguir o fluxo dela.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.
