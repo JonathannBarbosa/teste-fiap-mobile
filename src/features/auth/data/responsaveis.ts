@@ -173,6 +173,22 @@ export function carregar(raw: unknown): Responsavel[] | null {
   return raw;
 }
 
+/**
+ * Valida um documento do Firestore: mesmo formato do JSON sem `cpf` e `senha`
+ * (specs/008-firebase research R4). Fora do formato devolve null.
+ */
+export function carregarRemoto(raw: unknown): ResponsavelPublico | null {
+  if (typeof raw !== 'object' || raw === null) {
+    return null;
+  }
+  const doc = {
+    ...(raw as Record<string, unknown>),
+    cpf: '00000000000',
+    senha: '-',
+  };
+  return isResponsavel(doc) ? toPublico(doc) : null;
+}
+
 const responsaveis = carregar(data);
 
 export function dadosDisponiveis(): boolean {

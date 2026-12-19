@@ -1,0 +1,9 @@
+// Variáveis do .env (specs/008-firebase research R3).
+declare module '@env' {
+  export const FIREBASE_API_KEY: string | undefined;
+  export const FIREBASE_AUTH_DOMAIN: string | undefined;
+  export const FIREBASE_PROJECT_ID: string | undefined;
+  export const FIREBASE_STORAGE_BUCKET: string | undefined;
+  export const FIREBASE_MESSAGING_SENDER_ID: string | undefined;
+  export const FIREBASE_APP_ID: string | undefined;
+}

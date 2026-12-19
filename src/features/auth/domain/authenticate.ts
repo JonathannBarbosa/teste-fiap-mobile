@@ -7,7 +7,7 @@ export const SIMULATED_DELAY_MS = 1000;
 
 export type AuthResult =
   | { ok: true; responsavel: ResponsavelPublico }
-  | { ok: false; reason: 'invalid_credentials' };
+  | { ok: false; reason: 'invalid_credentials' | 'network' };
 
 const wait = (ms: number) =>
   new Promise<void>(resolve => setTimeout(resolve, ms));

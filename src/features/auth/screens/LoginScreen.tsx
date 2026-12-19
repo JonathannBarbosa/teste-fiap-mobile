@@ -21,7 +21,8 @@ import PrimaryButton from '../../../components/PrimaryButton';
 import Text from '../../../components/Text';
 import UnderlineField from '../../../components/UnderlineField';
 import type { Theme } from '../../../theme/theme';
-import { authenticate } from '../domain/authenticate';
+import { entrar, modoDados } from '../data/dataSource';
+import { isValidEmail } from '../domain/email';
 import { formatCpf, onlyDigits } from '../domain/cpf';
 import { useAuth } from '../state/AuthContext';
 
@@ -30,6 +31,7 @@ const logo = require('../../../assets/images/logo.png');
 const CPF_LENGTH = 11;
 const CPF_MASKED_LENGTH = 14;
 const ERROR_MESSAGE = 'Usuário ou senha inválida.\nPode tentar novamente?';
+const NETWORK_MESSAGE = 'Sem conexão. Tente novamente.';
 
 // Animações (FR-012, research R10): até 400 ms, respeitando redução de movimento.
 const ENTER_MS = 300;
@@ -41,31 +43,38 @@ const enter = (index: number) =>
     .delay(index * ENTER_STAGGER_MS)
     .reduceMotion(ReduceMotion.System);
 
-type Status = 'idle' | 'loading' | 'error';
+type Status = 'idle' | 'loading' | 'error' | 'network';
 
 export default function LoginScreen() {
   const theme = useTheme<Theme>();
   const { signIn } = useAuth();
+  // Modo firebase: login por e-mail (008 FR-004); modo json: CPF (001).
+  const porEmail = modoDados() === 'firebase';
   const [cpf, setCpf] = useState('');
+  const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const senhaRef = useRef<ComponentRef<typeof TextInput>>(null);
   const submitting = useRef(false);
 
-  const canSubmit =
-    cpf.length === CPF_LENGTH && senha.length > 0 && status !== 'loading';
+  const identificadorOk = porEmail
+    ? isValidEmail(email)
+    : cpf.length === CPF_LENGTH;
+  const canSubmit = identificadorOk && senha.length > 0 && status !== 'loading';
+  const temErro = status === 'error' || status === 'network';
+  const mensagemErro = status === 'network' ? NETWORK_MESSAGE : ERROR_MESSAGE;
 
   useEffect(() => {
-    if (status === 'error' && Platform.OS === 'ios') {
-      AccessibilityInfo.announceForAccessibility(ERROR_MESSAGE);
+    if (temErro && Platform.OS === 'ios') {
+      AccessibilityInfo.announceForAccessibility(mensagemErro);
     }
-  }, [status]);
+  }, [temErro, mensagemErro]);
 
   const onChangeCpf = useCallback(
     (text: string) => {
       const digits = onlyDigits(text);
       setCpf(digits);
-      setStatus(current => (current === 'error' ? 'idle' : current));
+      setStatus(current => (current === 'loading' ? current : 'idle'));
       if (digits.length === CPF_LENGTH && cpf.length < CPF_LENGTH) {
         senhaRef.current?.focus();
       }
@@ -73,9 +82,14 @@ export default function LoginScreen() {
     [cpf.length],
   );
 
+  const onChangeEmail = useCallback((text: string) => {
+    setEmail(text);
+    setStatus(current => (current === 'loading' ? current : 'idle'));
+  }, []);
+
   const onChangeSenha = useCallback((text: string) => {
     setSenha(text);
-    setStatus(current => (current === 'error' ? 'idle' : current));
+    setStatus(current => (current === 'loading' ? current : 'idle'));
   }, []);
 
   const submit = useCallback(async () => {
@@ -85,17 +99,17 @@ export default function LoginScreen() {
     submitting.current = true;
     setStatus('loading');
     try {
-      const result = await authenticate(cpf, senha);
+      const result = await entrar(porEmail ? email : cpf, senha);
       if (result.ok) {
         setSenha('');
         await signIn(result.responsavel);
       } else {
-        setStatus('error');
+        setStatus(result.reason === 'network' ? 'network' : 'error');
       }
     } finally {
       submitting.current = false;
     }
-  }, [canSubmit, cpf, senha, signIn]);
+  }, [canSubmit, porEmail, email, cpf, senha, signIn]);
 
   const onSubmit = useCallback(() => {
     submit().catch(() => setStatus('error'));
@@ -131,21 +145,41 @@ export default function LoginScreen() {
 
           <Animated.View entering={enter(1)}>
             <Box marginTop="logoToField">
-              <UnderlineField
-                testID="login-cpf"
-                accessibilityLabel="CPF"
-                label="CPF"
-                value={formatCpf(cpf)}
-                onChangeText={onChangeCpf}
-                keyboardType="number-pad"
-                returnKeyType="next"
-                onSubmitEditing={() => senhaRef.current?.focus()}
-                submitBehavior="submit"
-                maxLength={CPF_MASKED_LENGTH}
-                autoComplete="off"
-                importantForAutofill="no"
-                editable={status !== 'loading'}
-              />
+              {porEmail ? (
+                <UnderlineField
+                  testID="login-email"
+                  accessibilityLabel="E-mail"
+                  label="E-MAIL"
+                  value={email}
+                  onChangeText={onChangeEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  spellCheck={false}
+                  textContentType="emailAddress"
+                  autoComplete="email"
+                  returnKeyType="next"
+                  onSubmitEditing={() => senhaRef.current?.focus()}
+                  submitBehavior="submit"
+                  editable={status !== 'loading'}
+                />
+              ) : (
+                <UnderlineField
+                  testID="login-cpf"
+                  accessibilityLabel="CPF"
+                  label="CPF"
+                  value={formatCpf(cpf)}
+                  onChangeText={onChangeCpf}
+                  keyboardType="number-pad"
+                  returnKeyType="next"
+                  onSubmitEditing={() => senhaRef.current?.focus()}
+                  submitBehavior="submit"
+                  maxLength={CPF_MASKED_LENGTH}
+                  autoComplete="off"
+                  importantForAutofill="no"
+                  editable={status !== 'loading'}
+                />
+              )}
             </Box>
           </Animated.View>
 
@@ -173,7 +207,7 @@ export default function LoginScreen() {
             </Box>
           </Animated.View>
 
-          {status === 'error' ? (
+          {temErro ? (
             <Animated.View
               entering={FadeIn.duration(FEEDBACK_MS).reduceMotion(
                 ReduceMotion.System,
@@ -188,7 +222,7 @@ export default function LoginScreen() {
                   variant="feedback"
                   accessibilityLiveRegion="polite"
                 >
-                  {ERROR_MESSAGE}
+                  {mensagemErro}
                 </Text>
               </Box>
             </Animated.View>

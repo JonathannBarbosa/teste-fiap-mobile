@@ -13,6 +13,7 @@ import {
   saveSession,
 } from '../session/sessionStorage';
 import { clearSelectedStudent } from '../../student/selectedStudentStorage';
+import { modoDados, restaurarFirebase, sairFirebase } from '../data/dataSource';
 
 export type AuthState =
   | { status: 'restoring' }
@@ -54,7 +55,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    restoreSession()
+    // Firebase guarda a própria sessão; o JSON usa a sessão local da 001 (008 FR-005).
+    (modoDados() === 'firebase' ? restaurarFirebase() : restoreSession())
       .catch(() => null)
       .then(responsavel => {
         if (active) {
@@ -67,13 +69,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (responsavel: ResponsavelPublico) => {
-    await saveSession(responsavel.id);
+    if (modoDados() === 'json') {
+      await saveSession(responsavel.id);
+    }
     dispatch({ type: 'SIGNED_IN', responsavel });
   }, []);
 
   const signOut = useCallback(async () => {
     // Ao sair, apaga a sessão e o aluno lembrado (FR-012).
-    await Promise.all([clearSession(), clearSelectedStudent()]);
+    await Promise.all([
+      modoDados() === 'firebase' ? sairFirebase() : clearSession(),
+      clearSelectedStudent(),
+    ]);
     dispatch({ type: 'SIGNED_OUT' });
   }, []);
 
