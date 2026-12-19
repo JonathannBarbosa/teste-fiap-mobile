@@ -35,4 +35,6 @@ Ganha `agenda: DiaAgenda[]`, em ordem cronológica como nos dados. Continua sem 
 formatDia('2025-03-16')        -> '16 de março, domingo'
 diaInicial(agenda)             -> agenda[0]?.dia ?? null
 aulasDoDia(agenda, dia)        -> Aula[]  (vazio se o dia não existir)
+diaEfetivo(estado, aluno)      -> string | null  (dia do estado se o rm bater e o dia existir;
+                                  senão diaInicial; aluno null -> null)
 ```

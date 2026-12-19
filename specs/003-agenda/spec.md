@@ -38,6 +38,8 @@ aulas do dia, começando por "07:15 - 08:00" e "Matemática I".
    "07:15 - 08:00") e a disciplina (ex.: "Matemática I"), na ordem dos dados (FR-002, FR-003).
 2. **Dado** que abro a agenda, **Quando** a tela aparece, **Então** o título "AGENDA" é exibido
    abaixo do cabeçalho (FR-001).
+3. **Dado** que as aulas do dia não cabem na área visível, **Quando** arrasto a lista, **Então**
+   ela rola e mostra todas as aulas sem corte (FR-009).
 
 ---
 
@@ -59,6 +61,15 @@ aulas desse dia.
    **Então** a lista fecha, o seletor mostra o dia escolhido e vejo as aulas desse dia (FR-006).
 3. **Dado** que a lista de dias está aberta, **Quando** toco no seletor de novo, **Então** a
    lista fecha sem mudar o dia (FR-006).
+4. **Dado** que escolhi "17 de março, segunda-feira", **Quando** vou para BOLETIM e volto para
+   AGENDA, **Então** o seletor continua em "17 de março, segunda-feira" (FR-012).
+5. **Dado** que escolhi um dia diferente do inicial, **Quando** fecho e reabro o app, **Então** a
+   agenda começa em "16 de março, domingo" (FR-012).
+6. **Dado** que um dia está escolhido, **Quando** o aluno selecionado muda, **Então** a agenda
+   mostra os dias do novo aluno a partir do dia inicial (FR-008; verificável pela interface
+   quando a 005 der ação a "TROCAR PERFIL").
+7. **Dado** que toco no seletor ou escolho um dia, **Quando** a lista abre, fecha ou as aulas
+   mudam, **Então** a mudança é animada, e sem animação com "Reduzir movimento" ativo (FR-010).
 
 ---
 

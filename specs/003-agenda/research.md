@@ -53,8 +53,9 @@ código usa o recuo da primeira linha.
 - **Ilustração "Sem aulas" e seta do seletor**: precisam sair do Figma. Pendência **P1**:
   exportar a ilustração em PNG @1x/@2x/@3x e a seta em SVG para `docs/figma/`. Até lá, recorte
   1:1 de `docs/figma/aulas.png` (fica serrilhado em telas @2x/@3x; só provisório).
-- A seta é um PNG pintado por `tintColor`, como os ícones da 002; aberta = mesma imagem girada
-  180° (animado), sem segundo asset.
+- A seta é o recorte do PNG, já turquesa sobre `#262626` (opaco), usado sem `tintColor`
+  (tingir pintaria o retângulo inteiro); aberta = mesma imagem girada 180° (animado), sem
+  segundo asset. Quando o SVG do Figma chegar (P1), vira PNG transparente com `tintColor`.
 
 ## R3. Dados e datas
 

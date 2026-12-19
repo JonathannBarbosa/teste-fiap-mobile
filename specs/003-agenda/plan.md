@@ -100,21 +100,24 @@ __tests__/                                 # testes novos (R7)
 
 ## Matriz de Rastreabilidade
 
-| Requisito | Onde | Tasks |
-|---|---|---|
-| FR-001 | AgendaScreen, PageTitle, casca | ver tasks.md |
-| FR-002 | AgendaScreen, aulasDoDia | ver tasks.md |
-| FR-003 | LessonList | ver tasks.md |
-| FR-004 | DaySelector, formatDia | ver tasks.md |
-| FR-005 | DaySelector | ver tasks.md |
-| FR-006 | DaySelector | ver tasks.md |
-| FR-007 | EmptyDay | ver tasks.md |
-| FR-008 | AuthenticatedShell (dia por `rm`) | ver tasks.md |
-| FR-009 | LessonList (`ScrollView`) | ver tasks.md |
-| FR-010 | DaySelector, LessonList, EmptyDay | ver tasks.md |
-| FR-011 | tema, assets, comparação | ver tasks.md |
-| FR-012 | AuthenticatedShell | ver tasks.md |
-| SC-001 a SC-004 | testes e quickstart | ver tasks.md |
+| Requisito | Spec | Onde | Tasks | Teste |
+|---|---|---|---|---|
+| FR-001 | US1 c2 | AgendaScreen, PageTitle, casca | T007, T008 | `App.test.tsx` (T013) |
+| FR-002 | US1 c1 | AgendaScreen, aulasDoDia | T009–T011 | `LessonList.test.tsx` |
+| FR-003 | US1 c1 | LessonList | T009, T010 | `LessonList.test.tsx` |
+| FR-004 | US2 c1 | DaySelector, formatDia | T005, T006, T012, T014 | `dates.test.ts`, `DaySelector.test.tsx` |
+| FR-005 | US2 c1 | DaySelector | T012, T014 | `DaySelector.test.tsx` |
+| FR-006 | US2 c2, c3 | DaySelector | T012–T015 | `DaySelector.test.tsx`, `App.test.tsx` |
+| FR-007 | US3 c1 | EmptyDay | T016–T018 | `EmptyDay.test.tsx` |
+| FR-008 | US2 c6 | AuthenticatedShell (dia por `rm`) | T005, T006, T008 | `dates.test.ts` (interface na 005) |
+| FR-009 | US1 c3 | LessonList (`ScrollView`) | T009, T010 | `LessonList.test.tsx` |
+| FR-010 | US2 c7 | DaySelector, LessonList, EmptyDay | T010, T014, T017 | quickstart 2 e 9 (T020, T021) |
+| FR-011 | — | tema, assets, comparação | T001, T002, T022 | quickstart 10 (T022) |
+| FR-012 | US2 c4, c5 | AuthenticatedShell | T008, T013 | `App.test.tsx`, quickstart 6 e 7 |
+| SC-001 | — | dados e datas | T003, T005 | `responsaveis.test.ts`, `dates.test.ts` |
+| SC-002 | — | DaySelector | T012, T014 | `DaySelector.test.tsx` |
+| SC-003 | — | formatDia | T005 | `dates.test.ts` |
+| SC-004 | — | LessonList | T020, T021 | quickstart 11 |
 
 ## Complexity Tracking
 
