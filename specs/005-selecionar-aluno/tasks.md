@@ -60,7 +60,7 @@ Valores provisórios só os de P1 e P2; P3 decidida. Tamanhos do tema por `useTh
 ## Fase 6: Polimento
 
 - [X] T015 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; tudo passa
-- [ ] T016 Validar no iPhone 17 os passos 1–7, 10 e 11 do `quickstart.md`
+- [X] T016 Validar no iPhone 17 os passos 1–7, 10 e 11 do `quickstart.md`
 - [ ] T017 Validar no Android os passos 8 e 9 do `quickstart.md`
 - [ ] T018 Comparar com `docs/figma/mudanca-aluno.png` (P1 X, P2 fontes)
 - [X] T019 Atualizar `README.md` (tela de seleção) e `CLAUDE.md` (estado atual)

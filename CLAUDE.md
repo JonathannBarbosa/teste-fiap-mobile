@@ -55,7 +55,7 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   P1 (exportar seta) e P2 (fontes e raios estimados).
 - 005-selecionar-aluno implementada (2026-12-19): seleção após o login (sem "FECHAR", voltar do
   Android = SAIR) e por "TROCAR PERFIL" (Modal sobre a casca). Medidas do PNG 1:1 (research R1/R8
-  da 005). Pendentes: T016 (iPhone 17), T017 (Android), T018 (Figma), P1 (X em SVG), P2 (fontes).
+  da 005). Validada no iPhone 17. Pendentes: T017 (Android), T018 (Figma), P1 (X em SVG), P2 (fontes).
 - Próximo: rodada final: Android (003 T021, 004 T024, 005 T017), comparação com o Figma
   (001 T034, 002 T031, 003 T022, 004 T025, 005 T018) e entrega.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
