@@ -54,8 +54,8 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 - **P1** (R2): exportar do Figma o ícone X (SVG). Até lá, X do PNG sem fundo.
 - **P2** (R1): confirmar fontes e raio marcados com * ("FECHAR" Bold 16, título Regular 24,
   nome Medium 16, linha Regular 16, raio 6).
-- **P3** (R8): texto dos cartões a 16 da borda nos dois cartões; bloco título + cartões centrado
-  na vertical.
+- **P3** (R8): **decidida em 2026-12-19** ("seguir o layout do Figma"): recuo 16 nos cartões;
+  distâncias do topo do Figma (título a 208), sem centralizar.
 
 ## Estrutura do Projeto
 
@@ -91,22 +91,22 @@ __tests__/                                  # testes novos (R7)
 
 | Requisito | Spec | Onde | Tasks | Teste |
 |---|---|---|---|---|
-| FR-001 | US1 c1 | StudentSelectScreen | ver tasks.md | `StudentSelectScreen.test.tsx` |
-| FR-002 | US1 c1 | StudentSelectScreen, format | ver tasks.md | `student-format.test.ts` |
-| FR-003 | US1 c3 | StudentSelectScreen | ver tasks.md | `StudentSelectScreen.test.tsx` |
-| FR-004 | US1 c2 | SelectedStudentContext | ver tasks.md | `App.test.tsx` |
-| FR-005 | US1 c2 | AuthenticatedShell | ver tasks.md | `App.test.tsx` |
-| FR-006 | US2 c1, c2 | AuthenticatedShell (Modal) | ver tasks.md | `App.test.tsx` |
-| FR-007 | US3 c1, c2 | SelectedStudentContext, AuthenticatedShell | ver tasks.md | `SelectedStudentContext.test.tsx`, `App.test.tsx` |
-| FR-008 | US3 c3 | SelectedStudentContext | ver tasks.md | `App.test.tsx` |
-| FR-009 | US1 c4 | AuthenticatedShell, Modal | ver tasks.md | `App.test.tsx` |
-| FR-010 | US1 c5 | StudentSelectScreen | ver tasks.md | quickstart 3 e 10 |
-| FR-011 | Conformidade visual c1 | tema, assets, comparação | ver tasks.md | quickstart 11 |
-| FR-012 | US3 c4 | StudentSelectScreen | ver tasks.md | `StudentSelectScreen.test.tsx` |
-| FR-013 | US2 c2, US3 c5 | AuthenticatedShell (BackHandler, Modal) | ver tasks.md | `App.test.tsx`, quickstart 8 e 9 |
-| SC-001 | — | StudentSelectScreen | ver tasks.md | `StudentSelectScreen.test.tsx` |
-| SC-002 | — | Header, StudentSelectScreen | ver tasks.md | `App.test.tsx` |
-| SC-003 | — | AuthenticatedShell | ver tasks.md | `App.test.tsx` |
+| FR-001 | US1 c1 | StudentSelectScreen | T002, T007, T008, T012 | `StudentSelectScreen.test.tsx` |
+| FR-002 | US1 c1 | StudentSelectScreen, format | T003, T004, T007, T008 | `student-format.test.ts` |
+| FR-003 | US1 c3 | StudentSelectScreen | T007, T008 | `StudentSelectScreen.test.tsx` |
+| FR-004 | US1 c2 | SelectedStudentContext | T005, T006, T013 | `App.test.tsx` |
+| FR-005 | US1 c2 | AuthenticatedShell | T013, T014 | `App.test.tsx` |
+| FR-006 | US2 c1, c2 | AuthenticatedShell (Modal) | T012–T014 | `App.test.tsx` |
+| FR-007 | US3 c1, c2 | SelectedStudentContext, AuthenticatedShell | T005, T006, T010, T011 | `SelectedStudentContext.test.tsx`, `App.test.tsx` |
+| FR-008 | US3 c3 | SelectedStudentContext | T005, T006, T010 | `App.test.tsx` |
+| FR-009 | US1 c4 | AuthenticatedShell, Modal | T010, T011, T014 | `App.test.tsx` |
+| FR-010 | US1 c5 | StudentSelectScreen | T008, T016 | quickstart 3 e 10 |
+| FR-011 | Conformidade visual c1 | tema, assets, comparação | T001, T002, T008, T018 | quickstart 11 |
+| FR-012 | US3 c4 | StudentSelectScreen | T009, T011 | `StudentSelectScreen.test.tsx` |
+| FR-013 | US2 c2, US3 c5 | AuthenticatedShell (BackHandler, Modal) | T010, T011, T014, T017 | `App.test.tsx`, quickstart 8 e 9 |
+| SC-001 | — | StudentSelectScreen | T007 | `StudentSelectScreen.test.tsx` |
+| SC-002 | — | Header, StudentSelectScreen | T013 | `App.test.tsx` |
+| SC-003 | — | AuthenticatedShell | T013 | `App.test.tsx` |
 
 ## Complexity Tracking
 

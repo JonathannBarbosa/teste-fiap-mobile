@@ -18,10 +18,10 @@ estimados (P2).
 | Nome | maiúsculas, Medium 16* branco, 16 da borda do cartão | variante `lessonSubject` (reuso, M16/20) |
 | Linha do aluno | "<turma> - RM <rm> - <período>", Regular 16* branco | variante `selector` (reuso, R16/20) |
 | Texto no cartão | nome e linha centrados na vertical: 20 + 16 + 20 dentro de 90 | spacing `s` entre as linhas |
-| Posição vertical | caixa do título começa em y 208; título ao 1º cartão: 65; título + cartões centrados na tela (centro 367 de 736) | ver P3 |
+| Posição vertical | X a 19 do topo; caixa do título a 208; título ao 1º cartão: 65 | spacing `closeTop` 19, `selectTitleTop` 208, `titleToCards` 65 |
 
 - **Decisão**: tokens novos `closeLabel`, `selectTitle`, `closeIcon`, `closeIconGap`, `closeInset`,
-  `titleToCards` 65; o resto reusa tokens da 003 e da 004.
+  `closeTop` 19, `selectTitleTop` 208, `titleToCards` 65, `cardTextInset` 16; o resto reusa tokens da 003 e da 004.
 - **Motivo**: constitution III (só tokens); mesmos valores que o boletim usa para cartões.
 - **Alternativas**: valores literais na tela (rejeitado pela constitution).
 
@@ -81,10 +81,14 @@ estimados (P2).
 
 ## R8. Inconsistências e posição (P3)
 
-- O texto dos cartões está a 18 (Rafael) e 14–16 (Joana) da borda. **Proposta**: 16 nos dois.
-- O bloco título + cartões está centrado na tela de 736. Em telas mais altas (iPhone 17), centrar
-  e fixar a distância do topo dão resultados diferentes. **Proposta**: centrar o bloco na vertical,
-  porque o desenho coincide com o centro exato (367 de 368) e a casca não aparece nesta tela.
+**Decidido em 2026-12-19 ("seguir o layout do Figma")**:
+
+- Recuo do texto nos cartões: 16 da borda, o valor do Figma para os dois nomes e a linha de
+  Rafael (a diferença entre "R" e "J" é o desenho da letra). A linha de Joana está 3 px à esquerda
+  no Figma; a lista é gerada pelos dados, então usa o mesmo 16.
+- Posição vertical: as distâncias do topo do Figma, a partir da área segura, como nas outras
+  telas: linha do "FECHAR" no topo (X a 19), caixa do título a 208, cartões 65 abaixo do título.
+  Sem centralizar (regra que o Figma não define).
 
 ## Referências
 
