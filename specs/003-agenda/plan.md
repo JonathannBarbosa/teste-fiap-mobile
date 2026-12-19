@@ -43,7 +43,7 @@ a 60 fps na UI thread.
 | I. Fontes de verdade | OK com ressalva registrada. Medidas do PNG 1:1 do Figma; fonte e peso estimados ficam provisórios (research R8) e são conferidos na comparação final. |
 | II. Stack | OK. Sem dependência nova. |
 | III. Design | OK. Tokens novos no tema (R1); ilustração e seta saem do Figma (P1). |
-| IV. Performance e animação | OK. Reanimated, ≤ 400 ms, `ReduceMotion.System` (R6); `ScrollView` basta para 6 itens (R5). |
+| IV. Performance e animação | OK. Reanimated, ≤ 400 ms, `ReduceMotion.System` (R6); rolagem da tela inteira na casca (004 R5) basta para 6 itens (R5). |
 | V. Qualidade | OK. Testes de datas, seletor, lista e fluxo (R7). |
 | VI. Segurança | OK. Nada novo persistido; dados só de leitura do JSON. |
 | VII. Simplicidade | OK. Formatação de data própria (R3); estado do dia na casca, sem Context novo (R4). |
@@ -110,9 +110,9 @@ __tests__/                                 # testes novos (R7)
 | FR-006 | US2 c2, c3 | DaySelector | T012–T015 | `DaySelector.test.tsx`, `App.test.tsx` |
 | FR-007 | US3 c1 | EmptyDay | T016–T018 | `EmptyDay.test.tsx` |
 | FR-008 | US2 c6 | AuthenticatedShell (dia por `rm`) | T005, T006, T008 | `dates.test.ts` (interface na 005) |
-| FR-009 | US1 c3 | LessonList (`ScrollView`) | T009, T010 | `LessonList.test.tsx` |
+| FR-009 | US1 c3 | rolagem da casca (004 R5) | T009, T010 | `LessonList.test.tsx` |
 | FR-010 | US2 c7 | DaySelector, LessonList, EmptyDay | T010, T014, T017 | quickstart 2 e 9 (T020, T021) |
-| FR-011 | — | tema, assets, comparação | T001, T002, T022 | quickstart 10 (T022) |
+| FR-011 | Conformidade visual c1 | tema, assets, comparação | T001, T002, T022 | quickstart 10 (T022) |
 | FR-012 | US2 c4, c5 | AuthenticatedShell | T008, T013 | `App.test.tsx`, quickstart 6 e 7 |
 | SC-001 | — | dados e datas | T003, T005 | `responsaveis.test.ts`, `dates.test.ts` |
 | SC-002 | — | DaySelector | T012, T014 | `DaySelector.test.tsx` |

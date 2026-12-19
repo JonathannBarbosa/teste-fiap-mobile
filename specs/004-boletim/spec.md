@@ -33,7 +33,7 @@ O responsável abre o boletim e vê o ano, a turma e os trimestres do aluno sele
 **Por que esta prioridade**: é o objetivo da tela, exigido pelo teste.
 
 **Teste Independente**: com Rafael selecionado, a tela mostra "7EF - 2025" e os blocos
-"1º TRIMESTRE", "2º TRIMESTRE" e "3º TRIMESTRE", todos fechados.
+"1° TRIMESTRE", "2° TRIMESTRE" e "3° TRIMESTRE", todos fechados.
 
 **Cenários de Aceite**:
 
@@ -48,12 +48,12 @@ O responsável abre um trimestre, vê as disciplinas e abre uma disciplina para 
 
 **Por que esta prioridade**: notas e faltas são o conteúdo exigido pelo teste.
 
-**Teste Independente**: abrir "1º TRIMESTRE" e depois "LÍNGUA PORTUGUESA" mostra "Nota: 9,5" e
+**Teste Independente**: abrir "1° TRIMESTRE" e depois "LÍNGUA PORTUGUESA" mostra "Nota: 9,5" e
 "Faltas: 0".
 
 **Cenários de Aceite**:
 
-1. **Dado** que vejo os trimestres, **Quando** toco em "1º TRIMESTRE", **Então** o trimestre abre
+1. **Dado** que vejo os trimestres, **Quando** toco em "1° TRIMESTRE", **Então** o trimestre abre
    e lista as disciplinas em maiúsculas, cada uma fechada, e a seta do trimestre inverte
    (FR-004).
 2. **Dado** que o 1º trimestre está aberto, **Quando** toco em "LÍNGUA PORTUGUESA", **Então** vejo
@@ -76,6 +76,13 @@ O responsável abre um trimestre, vê as disciplinas e abre uma disciplina para 
 10. **Dado** que toco em um trimestre, disciplina ou no seletor de ano, **Quando** ele abre ou
     fecha, **Então** a mudança é animada, e sem animação com "Reduzir movimento" ativo
     (FR-011).
+
+---
+
+### Conformidade visual
+
+1. **Dado** cada um dos quatro frames da página "Boletim" do Figma, **Quando** coloco a tela no
+   mesmo estado e comparo lado a lado, **Então** posições, cores, textos e tamanhos batem (FR-012).
 
 ---
 
@@ -121,8 +128,8 @@ O responsável escolhe outro ano no seletor, quando houver dados.
 - **FR-001**: A tela DEVE exibir o cabeçalho e o rodapé (feature 002) e o título "BOLETIM".
 - **FR-002**: Ao abrir, o sistema DEVE exibir o boletim do ano mais recente do aluno
   selecionado (2025 nos dados), com o seletor no formato "<turma> - <ano>" (ex.: "7EF - 2025").
-- **FR-003**: O sistema DEVE exibir os trimestres do ano escolhido ("1º TRIMESTRE",
-  "2º TRIMESTRE", "3º TRIMESTRE"), inicialmente fechados.
+- **FR-003**: O sistema DEVE exibir os trimestres do ano escolhido ("1° TRIMESTRE",
+  "2° TRIMESTRE", "3° TRIMESTRE"), inicialmente fechados.
 - **FR-004**: Ao tocar em um trimestre, o sistema DEVE abri-lo ou fechá-lo, invertendo a seta;
   aberto, DEVE listar o nome de cada disciplina dos dados em maiúsculas. Vários trimestres
   podem ficar abertos ao mesmo tempo.

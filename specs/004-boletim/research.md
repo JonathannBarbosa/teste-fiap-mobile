@@ -29,7 +29,7 @@ frame. Valores marcados com * são estimados e ficam provisórios (R8).
 | Elemento | Valor |
 |---|---|
 | Cartão | x 16, largura 382, altura 90, fundo `#4D4D4D`, raio 6*; o primeiro 16 abaixo do seletor |
-| Texto | "1º TRIMESTRE", turquesa `#29F4D5`, 12 da borda esquerda, centrado; Montserrat Bold 16* |
+| Texto | "1° TRIMESTRE", turquesa `#29F4D5`, 12 da borda esquerda, centrado; Montserrat Bold 16* |
 | Seta | turquesa, 14 × 8, 12 da borda direita |
 | Intervalo | 16 entre cartões fechados (frame "Dropdown de ano fechado"); ver R8 |
 
@@ -48,7 +48,7 @@ frame. Valores marcados com * são estimados e ficam provisórios (R8).
 |---|---|
 | "Nota:" | branco, x 30, centro 25 abaixo do centro do nome; Montserrat Regular 12* |
 | "Faltas:" | 19 abaixo de "Nota:" |
-| Valor | 15 depois do fim do rótulo (glifo a glifo), branco, Regular 12* |
+| Valor | 15 depois do fim do rótulo (glifo a glifo), branco, Regular 12*; os valores de "Nota:" e "Faltas:" não ficam alinhados entre si (x 73 e 80), como no Figma |
 | Próximo nome | centro 35 abaixo de "Faltas:" |
 
 **Fim do conteúdo**: 32 até o rodapé nos frames longos (28 no frame curto; ver R8).
@@ -76,7 +76,8 @@ frame. Valores marcados com * são estimados e ficam provisórios (R8).
 - `formatNota`: `9.5` → "9,5", `8` → "8,0", `null` → "-" (FR-006, FR-007). `formatFaltas`:
   inteiro → texto, `null` → "-".
 - Nome da disciplina em maiúsculas com `toUpperCase()` (mantém acentos: "LÍNGUA").
-- Rótulo do trimestre: "<n>º TRIMESTRE" (o Figma usa "º").
+- Rótulo do trimestre: "<n>° TRIMESTRE" com o sinal de grau (U+00B0): no PNG o símbolo é um
+  círculo sem traço, e o ordinal "º" do Montserrat tem traço. Conferir na comparação final.
 
 ## R4. Estado do boletim (FR-009, FR-013)
 

@@ -89,6 +89,13 @@ dia".
 
 ---
 
+### Conformidade visual
+
+1. **Dado** cada um dos três frames da página "Aulas" do Figma, **Quando** coloco a tela no mesmo
+   estado e comparo lado a lado, **Então** posições, cores, textos e tamanhos batem (FR-011).
+
+---
+
 ### Casos de Borda
 
 - Troca de aluno no cabeçalho: a agenda passa a mostrar as aulas do novo aluno, a partir do dia

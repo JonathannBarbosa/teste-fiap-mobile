@@ -50,6 +50,9 @@ código usa o recuo da primeira linha.
 
 ## R2. Assets
 
+> Atualizado em 2026-12-19 pela 004 (research R2 da 004): a seta passa a ser um PNG sem fundo,
+> pintado com `tintColor` `primary`, usado na agenda e no boletim.
+
 - **Ilustração "Sem aulas" e seta do seletor**: precisam sair do Figma. Pendência **P1**:
   exportar a ilustração em PNG @1x/@2x/@3x e a seta em SVG para `docs/figma/`. Até lá, recorte
   1:1 de `docs/figma/aulas.png` (fica serrilhado em telas @2x/@3x; só provisório).
@@ -77,6 +80,9 @@ código usa o recuo da primeira linha.
   necessidade.
 
 ## R5. Seletor e lista
+
+> Atualizado em 2026-12-19 pela 004 (research R5 da 004): a lista de aulas deixa de ter
+> `ScrollView` próprio; a casca rola a tela inteira, com o rodapé fixo (FR-009).
 
 - Seletor: `Pressable` com `accessibilityRole="button"`, `accessibilityState={{ expanded }}` e
   rótulo com o dia.

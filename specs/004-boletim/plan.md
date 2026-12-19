@@ -108,7 +108,7 @@ __tests__/                                  # testes novos (R7)
 | FR-009 | US2 c8 | boletimEfetivo | T005, T006, T008 | `format.test.ts` (interface na 005) |
 | FR-010 | US2 c9 | AuthenticatedShell (ScrollView) | T007, T014 | `App.test.tsx`, quickstart 6 e 11 |
 | FR-011 | US2 c10 | YearSelector, TrimesterCard, SubjectRow | T015, T016, T020 | quickstart 2 e 12 |
-| FR-012 | — | tema, assets, comparação | T001, T002, T025 | quickstart 13 |
+| FR-012 | Conformidade visual c1 | tema, assets, comparação | T001, T002, T025 | quickstart 13 |
 | FR-013 | US2 c6, c7; US3 c4 | AuthenticatedShell | T008, T014, T019, T021 | `App.test.tsx`, quickstart 7 e 9 |
 | SC-001 | — | validação e formatação | T003–T006 | `format.test.ts`, `responsaveis.test.ts` |
 | SC-002 | — | TrimesterCard, SubjectRow | T014 | `App.test.tsx` |

@@ -42,7 +42,7 @@ Ganha `boletim: BoletimAnual[]`. A UI recebe os anos do mais recente ao mais ant
 ```text
 formatNota(9.5) -> '9,5'; formatNota(8) -> '8,0'; formatNota(null) -> '-'
 formatFaltas(0) -> '0'; formatFaltas(null) -> '-'
-rotuloTrimestre(1) -> '1º TRIMESTRE'
+rotuloTrimestre(1) -> '1° TRIMESTRE'
 rotuloAno({ turma: '7EF', ano: '2025' }) -> '7EF - 2025'
 anosDoAluno(aluno) -> BoletimAnual[] (mais recente primeiro)
 boletimEfetivo(estado, aluno) -> { ano, abertos } | null

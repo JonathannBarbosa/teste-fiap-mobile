@@ -9,7 +9,7 @@ ScrollView da casca
     ├── PageTitle            "BOLETIM"
     ├── YearSelector         "<turma> - <ano>" + seta
     │   └── YearList         (aberta) anos do aluno
-    └── TrimesterCard × 3    "<n>º TRIMESTRE" + seta
+    └── TrimesterCard × 3    "<n>° TRIMESTRE" + seta
         └── SubjectRow × N   "<NOME>" + seta
             └── Nota / Faltas (aberta)
 TabBar (fixo)
