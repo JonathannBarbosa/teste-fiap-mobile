@@ -27,24 +27,26 @@ o que as fontes não definem é perguntado, nunca inventado.
 Commits Conventional Commits citando a spec, ex.: `feat(login): ... [001-login FR-002]`.
 Desenvolvimento em branch própria; commits só locais até a entrega.
 
-## Estado atual (2026-12-17)
+## Estado atual (2026-12-19)
 
 - Feito: constitution v1.1.0; specs aprovadas 001-login, 002-cabecalho-rodape, 003-agenda,
   004-boletim; scaffold RN 0.89 com SPM; ambiente iOS e Android instalado.
-- 001-login implementado e validado no simulador iPhone 17 (2026-12-17): tema Restyle, Montserrat,
-  Reanimated 4.8, AsyncStorage 3 (banco `fiap-school`, chave `session`), tela provisória pós-login
-  (ADR 0001). Pendentes: T033 (roteiro no emulador Android) e T034 (comparação com o Figma).
-- Jest: Reanimated 4.8.1 exige mock do inicializador (ver `jest.setup.ts`).
+- 001-login implementado e validado no iPhone 17 e no emulador Android (2026-12-19).
+  Pendentes: T034 (comparação com o Figma) e visual do carregamento no botão (indicador ou
+  botão vazio do Figma).
+- 002-cabecalho-rodape implementado e validado no iPhone 17 e no emulador Android
+  (2026-12-19): casca autenticada, aluno selecionado (chave `alunoSelecionado`), abas por
+  estado (ADR 0002, substitui a ADR 0001). Pendentes: T031 (comparação com o Figma, obrigatória
+  antes do merge) e P2 (SVG do ícone de "SAIR" e fonte do título; título provisório em
+  Montserrat Bold 20). SVGs do rodapé salvos em `docs/figma/icons/`.
+- Jest: Reanimated 4.8.1 exige mock do inicializador (ver `jest.setup.ts`). Fixtures de teste
+  em `test/fixtures.ts`.
+- Android 17: debug pede `ACCESS_LOCAL_NETWORK` para o Metro (ver README).
 - Em revisão: 005-selecionar-aluno. Pendente: comportamento de "FECHAR" quando a seleção abre
-  logo após o login (opções: esconder; ir para a agenda com o primeiro aluno; voltar ao login).
-  Recomendação em análise: esconder "FECHAR" nesse caso e o voltar do sistema (Android) levar ao
-  login. Ainda não aprovada; spec segue com a premissa "agenda do primeiro aluno".
-- Pendente em 001-login: visual do carregamento no botão (indicador ou botão vazio do Figma).
-- Extra adiado: ícone para ver a senha (removido em 2026-12-17; implementação no commit b3bb8f4).
-- Pendente: validar no emulador Android; avaliar remoção de
-  `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile internamente, então Gemfile fica).
-- 002-cabecalho-rodape: clarify e plano feitos. P1 aprovado (ícones PNG com `tintColor`). P2 em
-  aberto: SVG do ícone de "SAIR" e fonte do título (limite do Figma MCP Starter). SVGs do rodapé
-  baixados em scratchpad, precisam ser baixados de novo (links do Figma expiram em 7 dias).
-- Próximo: `/speckit-tasks` da 002 → analyze → implement.
-- Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR).
+  logo após o login. Recomendação: esconder "FECHAR" nesse caso e o voltar do Android levar ao
+  login. Ainda não aprovada.
+- Extra adiado: ícone para ver a senha (implementação no commit b3bb8f4).
+- Pendente: avaliar remoção de `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile).
+- Próximo: `/speckit-plan` da 003-agenda.
+- Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
+  locais.

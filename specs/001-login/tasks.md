@@ -127,7 +127,7 @@ provisória.
 ## Fase 6: Polimento e verificação
 
 - [X] T032 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test` sem erros nem avisos; corrigir o que aparecer (constitution V)
-- [ ] T033 Executar o roteiro completo de `specs/001-login/quickstart.md` no simulador iOS e no emulador Android, incluindo o passo 13 (tela pronta para digitação em até 1 s, SC-004); se o botão não subir com o teclado no Android (research R9), parar e registrar ADR para `react-native-keyboard-controller` antes de mudar
+- [X] T033 Executar o roteiro completo de `specs/001-login/quickstart.md` no simulador iOS e no emulador Android, incluindo o passo 13 (tela pronta para digitação em até 1 s, SC-004); se o botão não subir com o teclado no Android (research R9), parar e registrar ADR para `react-native-keyboard-controller` antes de mudar
 - [ ] T034 Comparar os 5 estados lado a lado com os frames do Figma (2:6, 3:1216, 3:1246, 3:1232, 3:1262) via `get_screenshot`, anotando diferenças e corrigindo as que estão no escopo (FR-013, SC-005)
 - [X] T035 [P] Atualizar `README.md`: instalação, execução em iOS e Android, dependências e motivo de cada uma (research R3), link para ADR 0001 e o processo SDD (constitution, seção Fluxo)
 - [X] T036 Atualizar a seção "Estado atual" de `CLAUDE.md` com o login implementado e as pendências restantes

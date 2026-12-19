@@ -28,7 +28,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 
 - [X] T001 [P] Baixar `Montserrat-Bold.ttf` do repositório JulietaUla/Montserrat (mesma origem da 001) para `src/assets/fonts/Montserrat-Bold.ttf` e rodar `npx react-native-asset` (atualiza `ios/FiapSchool/Info.plist`, `ios/FiapSchool.xcodeproj/project.pbxproj`, `android/app/src/main/assets/fonts/` e os `link-assets-manifest.json`) (research R5)
 - [X] T002 [P] Rasterizar, sem alterar o desenho, os SVGs do Figma já salvos em `docs/figma/icons/calendar.svg` e `docs/figma/icons/check-file.svg` (nó 3:180) com `npx --yes sharp-cli` rodado numa pasta temporária, para `src/assets/images/icon-agenda.png`, `icon-agenda@2x.png`, `icon-agenda@3x.png`, `icon-boletim.png`, `icon-boletim@2x.png`, `icon-boletim@3x.png` (24 pt de altura; ícone do calendário mantém a proporção 21,43 × 24), fundo transparente; a cor original não importa porque o `tintColor` pinta todo pixel opaco. Ferramenta de rasterização em pasta temporária, sem entrar no `package.json` (research R2, P1)
-- [ ] T003 Verificar que `yarn ios --simulator "iPhone 17"` compila com a fonte nova (sem mudança de dependência nativa nesta feature)
+- [X] T003 Verificar que `yarn ios --simulator "iPhone 17"` compila com a fonte nova (sem mudança de dependência nativa nesta feature)
 
 **Checkpoint**: fonte e PNGs no projeto; build iOS ok.
 
@@ -137,11 +137,11 @@ em AGENDA volta.
 
 ## Fase 7: Polimento e verificação
 
-- [ ] T028 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; corrigir o que falhar
-- [ ] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a medição de SC-004 (passo 11)
-- [ ] T030 Executar o mesmo roteiro no emulador Android (inclui inset inferior do rodapé com edge-to-edge)
+- [X] T028 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; corrigir o que falhar
+- [X] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a medição de SC-004 (passo 11)
+- [X] T030 Executar o mesmo roteiro no emulador Android (inclui inset inferior do rodapé com edge-to-edge)
 - [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da ADR 0002 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
-- [ ] T032 [P] Atualizar `README.md` (telas autenticadas, troca de aba, aluno lembrado) e a seção "Estado atual" do `CLAUDE.md`
+- [X] T032 [P] Atualizar `README.md` (telas autenticadas, troca de aba, aluno lembrado) e a seção "Estado atual" do `CLAUDE.md`
 
 ---
 

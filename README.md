@@ -30,7 +30,32 @@ yarn test
 
 ## Credenciais de teste
 
-Os dados vêm de `docs/responsaveis.json`. Exemplo: CPF `969.294.560-04`, senha `123456`.
+Os dados vêm de `docs/responsaveis.json`.
+
+| Responsável | CPF | Senha | Alunos |
+|---|---|---|---|
+| Gustavo | `969.294.560-04` | `123456` | Rafael e Joana |
+| Adelaide | `508.795.670-07` | `987654` | Bianca |
+
+## Telas
+
+- **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável).
+- **Casca autenticada**: cabeçalho com saudação e aluno selecionado, "TROCAR PERFIL" (para quem
+  tem mais de um aluno; a seleção chega com a feature 005), "SAIR" e rodapé AGENDA / BOLETIM.
+  O último aluno selecionado é lembrado ao reabrir o app; "SAIR" apaga sessão e aluno lembrado.
+  O conteúdo das abas mostra só o título até as features 003 e 004.
+
+## Android 17 (API 37) em modo de desenvolvimento
+
+O build de debug pede a permissão de rede local (`ACCESS_LOCAL_NETWORK`) para falar com o
+Metro. Se o diálogo não responder no emulador:
+
+```sh
+adb reverse tcp:8081 tcp:8081
+adb shell pm grant com.fiapschool android.permission.ACCESS_LOCAL_NETWORK
+```
+
+Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 
 ## Dependências e motivos
 
@@ -42,11 +67,12 @@ Os dados vêm de `docs/responsaveis.json`. Exemplo: CPF `969.294.560-04`, senha 
 | `react-native-safe-area-context` | área segura (botão no rodapé) |
 | `@testing-library/react-native` (dev) | testes de componente |
 
-Fonte Montserrat (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
+Fonte Montserrat Regular, Medium e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
 
 ## Decisões (ADRs)
 
-- [0001 - Destino provisório após o login](docs/adr/0001-destino-provisorio-pos-login.md)
+- [0001 - Destino provisório após o login](docs/adr/0001-destino-provisorio-pos-login.md) (substituída pela 0002)
+- [0002 - Casca autenticada com decisões provisórias](docs/adr/0002-casca-autenticada-provisoria.md)
 
 ## Processo (Spec-Driven Development)
 
@@ -57,6 +83,7 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 
 | Feature | Status |
 |---|---|
-| 001-login | implementada |
-| 002-cabecalho-rodape, 003-agenda, 004-boletim | spec aprovada |
+| 001-login | implementada, validada em iOS e Android |
+| 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
+| 003-agenda, 004-boletim | spec aprovada |
 | 005-selecionar-aluno | spec em revisão |
