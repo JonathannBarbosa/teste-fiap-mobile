@@ -56,7 +56,7 @@ export default function DaySelector({ dias, dia, onChange }: Props) {
         onPress={() => setAberto(a => !a)}
       >
         <Box
-          height="selectorHeight"
+          height={sizes.selectorHeight}
           backgroundColor="surface"
           borderRadius="s"
           paddingHorizontal="s"
@@ -104,7 +104,7 @@ export default function DaySelector({ dias, dia, onChange }: Props) {
                 }}
               >
                 <Box
-                  height="dayRowHeight"
+                  height={sizes.dayRowHeight}
                   paddingHorizontal="s"
                   justifyContent="center"
                 >

@@ -15,7 +15,7 @@ const LESSONS_FADE_MS = 200;
  * borda do seletor, horário 11 depois do marcador, disciplina 8 abaixo, 16 entre aulas.
  */
 export default function LessonList({ aulas }: { aulas: Aula[] }) {
-  const { spacing } = useTheme<Theme>();
+  const { sizes, spacing } = useTheme<Theme>();
   return (
     <Animated.View
       style={styles.fill}
@@ -39,8 +39,8 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
           >
             <Box flexDirection="row" alignItems="center">
               <Box
-                width="lessonMarker"
-                height="lessonMarker"
+                width={sizes.lessonMarker}
+                height={sizes.lessonMarker}
                 borderRadius="s"
                 borderWidth={1}
                 borderColor="textPrimary"
@@ -50,7 +50,7 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
               </Text>
             </Box>
             <Box flexDirection="row" marginTop="xs">
-              <Box width="lessonMarker" />
+              <Box width={sizes.lessonMarker} />
               <Text variant="lessonSubject" marginLeft="markerGap">
                 {aula.disciplina}
               </Text>
