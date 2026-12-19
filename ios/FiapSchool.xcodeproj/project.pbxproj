@@ -19,6 +19,7 @@
 		50A8621D202A6CFB97E2C1B5 /* ReactAppDependencyProvider in Frameworks */ = {isa = PBXBuildFile; productRef = F3857EDDA38AFC0011322D6D /* ReactAppDependencyProvider */; };
 		E45CC29000424F2FBA634F60 /* Montserrat-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79E107ED4B5941AA87DA6399 /* Montserrat-Medium.ttf */; };
 		8A459229585E4F509FEBA1D4 /* Montserrat-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F7C4849BCC85443D99065FD1 /* Montserrat-Regular.ttf */; };
+		6FF606E36E01444B8988344D /* Montserrat-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0990374EAE4A4A13820A6126 /* Montserrat-Bold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		074F3370C5D61C114F081477 /* ReactNativeSPM.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ReactNativeSPM.xcconfig; path = ReactNativeSPM/ReactNativeSPM.xcconfig; sourceTree = SOURCE_ROOT; };
 		79E107ED4B5941AA87DA6399 /* Montserrat-Medium.ttf */ = {isa = PBXFileReference; name = "Montserrat-Medium.ttf"; path = "../src/assets/fonts/Montserrat-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		F7C4849BCC85443D99065FD1 /* Montserrat-Regular.ttf */ = {isa = PBXFileReference; name = "Montserrat-Regular.ttf"; path = "../src/assets/fonts/Montserrat-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		0990374EAE4A4A13820A6126 /* Montserrat-Bold.ttf */ = {isa = PBXFileReference; name = "Montserrat-Bold.ttf"; path = "../src/assets/fonts/Montserrat-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +108,7 @@
 			children = (
 				79E107ED4B5941AA87DA6399 /* Montserrat-Medium.ttf */,
 				F7C4849BCC85443D99065FD1 /* Montserrat-Regular.ttf */,
+				0990374EAE4A4A13820A6126 /* Montserrat-Bold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -187,6 +190,7 @@
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				E45CC29000424F2FBA634F60 /* Montserrat-Medium.ttf in Resources */,
 				8A459229585E4F509FEBA1D4 /* Montserrat-Regular.ttf in Resources */,
+				6FF606E36E01444B8988344D /* Montserrat-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

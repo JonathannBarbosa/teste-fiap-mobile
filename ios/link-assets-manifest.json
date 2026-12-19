@@ -2,6 +2,10 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "src/assets/fonts/Montserrat-Bold.ttf",
+      "sha1": "8d25a921501a92977c63bbdc0545c9e8be0cac4b"
+    },
+    {
       "path": "src/assets/fonts/Montserrat-Medium.ttf",
       "sha1": "321d56022fc72f5e35decbc8e97442116a96908e"
     },

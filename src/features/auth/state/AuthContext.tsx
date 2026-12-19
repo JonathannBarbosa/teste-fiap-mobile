@@ -12,6 +12,7 @@ import {
   restoreSession,
   saveSession,
 } from '../session/sessionStorage';
+import { clearSelectedStudent } from '../../student/selectedStudentStorage';
 
 export type AuthState =
   | { status: 'restoring' }
@@ -71,7 +72,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await clearSession();
+    // Ao sair, apaga a sessão e o aluno lembrado (FR-012).
+    await Promise.all([clearSession(), clearSelectedStudent()]);
     dispatch({ type: 'SIGNED_OUT' });
   }, []);
 

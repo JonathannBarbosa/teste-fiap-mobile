@@ -3,6 +3,7 @@ import {
   SIMULATED_DELAY_MS,
 } from '../src/features/auth/domain/authenticate';
 import type { AuthResult } from '../src/features/auth/domain/authenticate';
+import { gustavo } from '../test/fixtures';
 
 async function run(cpf: string, senha: string): Promise<AuthResult> {
   const promise = authenticate(cpf, senha);
@@ -29,12 +30,7 @@ describe('authenticate', () => {
     const result = await run('96929456004', '123456');
     expect(result).toEqual({
       ok: true,
-      responsavel: {
-        id: 1,
-        primeiroNome: 'Gustavo',
-        sobrenome: 'da Silva',
-        quantidadeAlunos: 2,
-      },
+      responsavel: gustavo,
     });
   });
 
@@ -42,7 +38,7 @@ describe('authenticate', () => {
     const data = require('../docs/responsaveis.json');
     const adelaide = data.find((r: { id: number }) => r.id === 2);
     const result = await run(adelaide.cpf, adelaide.senha);
-    expect(result.ok && result.responsavel.quantidadeAlunos).toBe(1);
+    expect(result.ok && result.responsavel.alunos.length).toBe(1);
   });
 
   it.each([

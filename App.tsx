@@ -11,7 +11,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Box from './src/components/Box';
 import LoginScreen from './src/features/auth/screens/LoginScreen';
 import { AuthProvider, useAuth } from './src/features/auth/state/AuthContext';
-import AuthenticatedPlaceholderScreen from './src/features/provisional/AuthenticatedPlaceholderScreen';
+import AuthenticatedShell from './src/features/shell/AuthenticatedShell';
+import { SelectedStudentProvider } from './src/features/student/SelectedStudentContext';
 import theme from './src/theme/theme';
 
 function Root() {
@@ -22,7 +23,14 @@ function Root() {
   if (state.status === 'signedOut') {
     return <LoginScreen />;
   }
-  return <AuthenticatedPlaceholderScreen responsavel={state.responsavel} />;
+  return (
+    <SelectedStudentProvider
+      key={state.responsavel.id}
+      responsavel={state.responsavel}
+    >
+      <AuthenticatedShell responsavel={state.responsavel} />
+    </SelectedStudentProvider>
+  );
 }
 
 export default function App() {

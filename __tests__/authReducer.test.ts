@@ -3,12 +3,7 @@ import {
   initialAuthState,
 } from '../src/features/auth/state/AuthContext';
 
-const gustavo = {
-  id: 1,
-  primeiroNome: 'Gustavo',
-  sobrenome: 'da Silva',
-  quantidadeAlunos: 2,
-};
+import { gustavo } from '../test/fixtures';
 
 describe('authReducer', () => {
   it('restoring -> signedOut sem sessão', () => {

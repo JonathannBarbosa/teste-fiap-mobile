@@ -6,6 +6,7 @@ import theme from '../src/theme/theme';
 import LoginScreen from '../src/features/auth/screens/LoginScreen';
 import { authenticate } from '../src/features/auth/domain/authenticate';
 import type { AuthResult } from '../src/features/auth/domain/authenticate';
+import { gustavo } from '../test/fixtures';
 
 jest.mock('react-native-safe-area-context', () =>
   require('react-native-safe-area-context/jest/mock').default,
@@ -24,12 +25,6 @@ const mockedAuthenticate = authenticate as jest.MockedFunction<
   typeof authenticate
 >;
 
-const gustavo = {
-  id: 1,
-  primeiroNome: 'Gustavo',
-  sobrenome: 'da Silva',
-  quantidadeAlunos: 2,
-};
 const ERROR = 'Usuário ou senha inválida.\nPode tentar novamente?';
 
 function deferred() {

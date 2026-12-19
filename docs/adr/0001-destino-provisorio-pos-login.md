@@ -1,6 +1,6 @@
 # ADR 0001: Destino provisório após o login
 
-**Status**: aceita (2026-12-17)
+**Status**: substituída pela feature 002-cabecalho-rodape (2026-12-19), ver ADR 0002
 **Feature**: 001-login (FR-007, FR-009, SC-003)
 
 ## Contexto

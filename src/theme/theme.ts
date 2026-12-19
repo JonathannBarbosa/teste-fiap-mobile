@@ -1,17 +1,20 @@
 import { createTheme } from '@shopify/restyle';
 
-// Tokens extraídos do Figma, página "Login" (specs/001-login/research.md R1).
+// Tokens extraídos do Figma: página "Login" (specs/001-login/research.md R1) e casca
+// autenticada (specs/002-cabecalho-rodape/research.md R1).
 const palette = {
   black: '#000000',
   white: '#FFFFFF',
   turquoise: '#29F4D5',
   gray777: '#777777',
   gray525: '#525252',
+  gray262: '#262626',
 };
 
 const fonts = {
   regular: 'Montserrat-Regular',
   medium: 'Montserrat-Medium',
+  bold: 'Montserrat-Bold',
 };
 
 const theme = createTheme({
@@ -22,9 +25,17 @@ const theme = createTheme({
     textOnPrimary: palette.black,
     textDisabled: palette.gray777,
     lineInactive: palette.gray525,
+    tabBarBackground: palette.gray262,
   },
   spacing: {
     none: 0,
+    xxs: 4,
+    xs: 8,
+    tabIconTop: 11,
+    s: 16,
+    actionGap: 24,
+    greetingToStudent: 36,
+    titleTop: 64,
     m: 32,
     l: 40,
     xl: 48,
@@ -37,6 +48,13 @@ const theme = createTheme({
     logoWidth: 306,
     logoHeight: 49,
     hairline: 1,
+    actionsBarHeight: 48,
+    tabBarHeight: 64,
+    tabIcon: 24,
+    actionIcon: 10,
+    headerLogoWidth: 100,
+    headerLogoHeight: 16,
+    touchTarget: 44,
   },
   fonts,
   breakpoints: {},
@@ -66,6 +84,55 @@ const theme = createTheme({
       fontFamily: fonts.medium,
       fontSize: 16,
       color: 'primary' as const,
+      textAlign: 'center' as const,
+    },
+    // Casca autenticada. Alturas de linha = caixas de texto "Auto" do Figma (≈ 1,22 × tamanho),
+    // o que reproduz os topos 64, 129, 157 e a altura 177 do cabeçalho.
+    action: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 15,
+      color: 'textPrimary' as const,
+    },
+    greeting: {
+      fontFamily: fonts.regular,
+      fontSize: 24,
+      lineHeight: 29,
+      color: 'textPrimary' as const,
+      textAlign: 'center' as const,
+    },
+    greetingName: {
+      fontFamily: fonts.bold,
+      fontSize: 24,
+      lineHeight: 29,
+      color: 'textPrimary' as const,
+    },
+    studentName: {
+      fontFamily: fonts.medium,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'textPrimary' as const,
+      textAlign: 'center' as const,
+    },
+    studentInfo: {
+      fontFamily: fonts.regular,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'textPrimary' as const,
+      textAlign: 'center' as const,
+    },
+    // Provisório até P2 (ADR 0002): lido do PNG de referência.
+    pageTitle: {
+      fontFamily: fonts.bold,
+      fontSize: 20,
+      lineHeight: 24,
+      color: 'primary' as const,
+      textAlign: 'center' as const,
+    },
+    tabLabel: {
+      fontFamily: fonts.bold,
+      fontSize: 10,
+      lineHeight: 12,
       textAlign: 'center' as const,
     },
   },

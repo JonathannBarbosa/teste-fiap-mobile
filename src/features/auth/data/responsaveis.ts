@@ -6,7 +6,16 @@ export type Responsavel = {
   senha: string;
   primeiroNome: string;
   sobrenome: string;
-  alunos: unknown[];
+  alunos: AlunoPublico[];
+};
+
+/** Dados do aluno usados pela casca; agenda e boletim ficam para as features 003 e 004. */
+export type AlunoPublico = {
+  rm: number;
+  primeiroNome: string;
+  sobrenome: string;
+  turma: string;
+  periodo: string;
 };
 
 /** Dados expostos à UI: nunca contém senha nem CPF (FR-010). */
@@ -14,11 +23,25 @@ export type ResponsavelPublico = {
   id: number;
   primeiroNome: string;
   sobrenome: string;
-  quantidadeAlunos: number;
+  alunos: AlunoPublico[];
 };
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
+}
+
+function isAluno(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const a = value as Record<string, unknown>;
+  return (
+    Number.isInteger(a.rm) &&
+    isNonEmptyString(a.primeiroNome) &&
+    isNonEmptyString(a.sobrenome) &&
+    isNonEmptyString(a.turma) &&
+    isNonEmptyString(a.periodo)
+  );
 }
 
 function isResponsavel(value: unknown): value is Responsavel {
@@ -33,7 +56,8 @@ function isResponsavel(value: unknown): value is Responsavel {
     isNonEmptyString(r.senha) &&
     isNonEmptyString(r.primeiroNome) &&
     isNonEmptyString(r.sobrenome) &&
-    Array.isArray(r.alunos)
+    Array.isArray(r.alunos) &&
+    r.alunos.every(isAluno)
   );
 }
 
@@ -59,6 +83,12 @@ export function toPublico(r: Responsavel): ResponsavelPublico {
     id: r.id,
     primeiroNome: r.primeiroNome,
     sobrenome: r.sobrenome,
-    quantidadeAlunos: r.alunos.length,
+    alunos: r.alunos.map(a => ({
+      rm: a.rm,
+      primeiroNome: a.primeiroNome,
+      sobrenome: a.sobrenome,
+      turma: a.turma,
+      periodo: a.periodo,
+    })),
   };
 }

@@ -1,9 +1,9 @@
-import { createAsyncStorage } from '@react-native-async-storage/async-storage';
+import { appStorage } from '../../../storage/appStorage';
 import { findById, toPublico } from '../data/responsaveis';
 import type { ResponsavelPublico } from '../data/responsaveis';
 
-// AsyncStorage v3: banco próprio do app. Guarda só o id do responsável (FR-010).
-const storage = createAsyncStorage('fiap-school');
+// Guarda só o id do responsável (FR-010).
+const storage = appStorage;
 export const SESSION_KEY = 'session';
 
 type StoredSession = { responsavelId: number };

@@ -5,6 +5,7 @@ import {
   SESSION_KEY,
   sessionStorageForTests as storage,
 } from '../src/features/auth/session/sessionStorage';
+import { gustavo } from '../test/fixtures';
 
 beforeEach(() => storage.clear());
 
@@ -16,12 +17,7 @@ describe('sessão persistida (FR-009, FR-010)', () => {
 
   it('restaura o responsável público', async () => {
     await saveSession(1);
-    expect(await restoreSession()).toEqual({
-      id: 1,
-      primeiroNome: 'Gustavo',
-      sobrenome: 'da Silva',
-      quantidadeAlunos: 2,
-    });
+    expect(await restoreSession()).toEqual(gustavo);
   });
 
   it.each([
