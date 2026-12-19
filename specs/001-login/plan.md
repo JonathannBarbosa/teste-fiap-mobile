@@ -46,7 +46,7 @@ movimento; sem valores literais de estilo em componentes.
 | Princípio | Situação |
 |---|---|
 | I. Fontes de verdade | OK. Tudo rastreia a Figma/requisitos/JSON. D1, P2, P3 e P4 aprovados. |
-| II. Stack | OK. RN CLI, TS strict, Restyle, yarn, SPM (risco R4 com plano de ADR). |
+| II. Stack | OK. RN CLI, TS strict, Restyle, yarn, SPM (risco R4 com decisão registrada no research). |
 | III. Design | OK. Tokens extraídos do Figma (R1); estados do contrato de UI. Logo atual em baixa resolução, aceito por enquanto (P2). |
 | IV. Performance e animação | OK. Reanimated 4, ≤ 400 ms, `ReduceMotion.System` (R10). |
 | V. Qualidade | OK. Testes unitários e de componente planejados (R11); gates `tsc`, `lint`, `test`. |
@@ -57,7 +57,7 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
-- **D1** (R6): aprovado em 2026-12-17. Tela provisória com "SAIR" provisório; gera ADR 0001.
+- **D1** (R6): aprovado em 2026-12-17. Tela provisória com "SAIR" provisório (research R6).
 - **P4** (R9b): aprovado. Senha com asteriscos como no Figma.
 - **P2** (R1): aprovado em 2026-12-17. Logo atual (PNG 250×40) por enquanto.
 - **P3** (R9): aprovado. Foco vai sozinho para a senha ao completar 11 dígitos.
@@ -112,7 +112,6 @@ __tests__/
 ├── sessionStorage.test.ts
 ├── authReducer.test.ts
 └── LoginScreen.test.tsx
-docs/adr/0001-destino-provisorio-pos-login.md
 ```
 
 **Decisão de estrutura**: projeto único por feature (`src/features/<nome>`), com tema e

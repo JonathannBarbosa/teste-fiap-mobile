@@ -9,7 +9,7 @@
 Casca das telas autenticadas: cabeçalho (barra "Ações" com logo, "TROCAR PERFIL" e "SAIR";
 saudação; dados do aluno) e rodapé com as abas "AGENDA" e "BOLETIM". As telas de aulas e
 boletim mostram só o título até as features 003 e 004 (FR-013). A casca substitui a tela
-provisória do login (ADR 0001). O aluno selecionado vive num Context próprio, é lembrado no
+provisória do login (research R6 da 001). O aluno selecionado vive num Context próprio, é lembrado no
 AsyncStorage e apagado ao sair. Enquanto a feature 005 não existe, o primeiro aluno é
 selecionado e "TROCAR PERFIL" não tem ação (FR-009). Troca de aba por estado, sem biblioteca
 de navegação.
@@ -51,7 +51,7 @@ e R3).
 | IV. Performance e animação | OK. Reanimated, ≤ 400 ms, `ReduceMotion.System` (R6). |
 | V. Qualidade | OK. Testes de reducer, armazenamento, cabeçalho, rodapé e fluxo do app (R10). |
 | VI. Segurança | OK. Persiste só `responsavelId` e `rm`; apagado ao sair (R4). |
-| VII. Simplicidade | OK. Navegação por estado (R3, ADR 0002); ícones em PNG com `tintColor`, sem `react-native-svg` (R2). |
+| VII. Simplicidade | OK. Navegação por estado (R3, R11); ícones em PNG com `tintColor`, sem `react-native-svg` (R2). |
 
 Pós-design: sem violações. Sem itens em Complexity Tracking.
 

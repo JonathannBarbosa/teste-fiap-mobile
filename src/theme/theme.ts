@@ -121,7 +121,7 @@ const theme = createTheme({
       color: 'textPrimary' as const,
       textAlign: 'center' as const,
     },
-    // Provisório até P2 (ADR 0002): lido do PNG de referência.
+    // Provisório até P2 (specs/002-cabecalho-rodape/research.md R11): lido do PNG de referência.
     pageTitle: {
       fontFamily: fonts.bold,
       fontSize: 20,

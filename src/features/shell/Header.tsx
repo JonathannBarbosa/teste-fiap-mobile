@@ -19,7 +19,7 @@ export default function Header({ responsavel, onSignOut }: Props) {
   const { state } = useSelectedStudent();
   const aluno = state.status === 'ready' ? state.aluno : null;
 
-  // Sem ação até a feature 005 trazer a tela de seleção de aluno (FR-009, ADR 0002).
+  // Sem ação até a feature 005 trazer a tela de seleção de aluno (FR-009, specs/002-cabecalho-rodape/research.md R11).
   const onTrocarPerfil = useCallback(() => {}, []);
 
   return (

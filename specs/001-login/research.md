@@ -82,7 +82,7 @@ Documentação oficial seguida (constitution II):
   `npx react-native spm update` e buildar no simulador.
 - **Justificativa**: README do template e constitution II.
 - **Risco**: Reanimated/Worklets e AsyncStorage precisam compilar pelo autolinking SPM. Se algum
-  falhar, a pendência vira ADR (opções: versão anterior compatível ou CocoaPods só para o pacote),
+  falhar, a pendência vira decisão registrada aqui (opções: versão anterior compatível ou CocoaPods só para o pacote),
   antes de seguir.
 
 ## R5. Fonte Montserrat
@@ -102,7 +102,10 @@ com "SAIR" (002).
 
 - **Decisão**: tela provisória, fundo do tema, mostrando o nome do
   responsável e um botão provisório "SAIR" que encerra a sessão. Ela some quando a 002/003
-  entrar. Registro em ADR `docs/adr/0001-destino-provisorio-pos-login.md`.
+  entrar.
+- **Consequências**: FR-007, FR-009 e SC-003 cumpridos de forma provisória; a tela não segue
+  frame do Figma (não existe um). **Substituída em 2026-12-19** pela casca da 002
+  (`specs/002-cabecalho-rodape/research.md` R11); a pasta `src/features/provisional/` saiu.
 - **Justificativa**: permite validar FR-007 (chegar à tela provisória) e FR-009 (reabrir
   sem pedir login) no aparelho, e sair para testar de novo sem reinstalar o app.
 - **Alternativas**: implementar 003 junto (maior escopo, atrasa a validação); sem "SAIR"
@@ -137,7 +140,7 @@ com "SAIR" (002).
 - **Justificativa**: sem dependência nova; API oficial do RN
   (https://reactnative.dev/docs/keyboardavoidingview, https://reactnative.dev/docs/textinput).
 - **Risco**: no Android com edge-to-edge (padrão do RN 0.89) o redimensionamento pode não
-  ocorrer. Validar no emulador; se falhar, ADR para `react-native-keyboard-controller`.
+  ocorrer. Validar no emulador; se falhar, decisão registrada aqui para `react-native-keyboard-controller`.
 - **Observação**: o `number-pad` do iOS não tem tecla "próximo". No iOS, o "próximo" do CPF
   vai numa barra acima do teclado (`InputAccessoryView` do RN) ou o foco passa sozinho para a
   senha ao completar 11 dígitos. Decisão P3 (2026-12-17): o foco passa sozinho para a senha ao

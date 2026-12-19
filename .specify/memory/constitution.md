@@ -1,12 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.2 -> 1.1.0 (MINOR: precedência das fontes redefinida e regra de SPM)
+- Version change: 1.1.0 -> 1.2.0 (MINOR: ADRs retirados; decisões ficam nos artefatos do Spec Kit)
 - Modified principles:
-  I. Fontes de Verdade: Figma passa a ser a base principal; documento do teste cobre o que o
-     Figma não desenha
-  II. Stack Obrigatória e Documentação Oficial: dependências iOS via Swift Package Manager
-- Added sections: none
-- Removed sections: none
+  I. Fontes de Verdade: lacunas resolvidas por `/speckit-clarify` ou registradas no research.md
+  II. Stack Obrigatória: versões e justificativas citadas na spec, no plano ou no research.md
+  VII. Simplicidade: justificativas de dependência e exceções no plano ou no research.md
+- Modified sections: Padrões de Documentação, Fluxo de Desenvolvimento, Governance
+- Removed: exigência de ADR em `docs/adr/` (pasta removida; conteúdo movido para os research.md
+  das features 001, 002 e 003)
 - Templates requiring updates: none (spec, plan and tasks templates read this file at runtime)
 - Deferred TODOs: none
 -->
@@ -28,7 +29,7 @@ O produto é definido exclusivamente por três fontes:
 - Toda funcionalidade, tela, estado e texto MUST ser rastreável a pelo menos uma fonte.
 - Nenhum código MUST ser escrito sem uma spec aprovada que o descreva.
 - Quando as fontes forem omissas ou conflitantes, a lacuna MUST ser registrada e resolvida
-  via `/speckit-clarify` ou ADR antes da implementação. Suposições silenciosas são proibidas.
+  via `/speckit-clarify` ou registrada no `research.md` da feature (Decisão / Motivo / Alternativas) antes da implementação. Suposições silenciosas são proibidas.
 - Funcionalidades extras (sugestões opcionais do teste) MUST NOT ser implementadas sem
   decisão registrada.
 
@@ -42,9 +43,9 @@ Rationale: o teste avalia aderência a requisitos; tudo o que for inventado é r
   React Native na versão adotada.
 - O gerenciador de pacotes MUST ser yarn.
 - Toda instalação, configuração e uso de biblioteca MUST seguir a documentação oficial da
-  versão adotada, citada na spec, no plano ou no ADR correspondente.
+  versão adotada, citada na spec, no plano ou no `research.md` da feature.
 - `any`, `@ts-ignore` e `eslint-disable` MUST NOT ser usados sem justificativa escrita no
-  próprio código e no ADR.
+  próprio código e no `research.md` da feature.
 
 Rationale: a stack é requisito do avaliador; a doc oficial evita configuração improvisada.
 
@@ -98,9 +99,9 @@ Rationale: o app lida com dados de responsáveis e menores de idade.
 ### VII. Simplicidade e Dependências Mínimas
 
 - Uma dependência só MUST ser adicionada se resolver necessidade de uma spec que não seja
-  razoável resolver com a plataforma; a justificativa MUST constar no plano ou ADR.
+  razoável resolver com a plataforma; a justificativa MUST constar no plano ou no `research.md`.
 - Utilitários simples (máscara, formatação) MUST ser implementados no projeto.
-- Estado global MUST usar React Context e `useReducer`, salvo ADR em contrário.
+- Estado global MUST usar React Context e `useReducer`, salvo decisão em contrário registrada no `research.md`.
 - YAGNI: abstrações MUST existir apenas quando uma spec as exigir.
 
 Rationale: o teste pede apenas as dependências necessárias.
@@ -112,10 +113,10 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Requisitos funcionais MUST usar o ID do template (`FR-001`) no formato "O sistema DEVE ...".
 - Cenários de aceite MUST usar Dado / Quando / Então, como no template do Spec Kit, e
   referenciar o ID do requisito.
-- Decisões de arquitetura ou de interpretação MUST ser registradas como ADR em `docs/adr/`
-  (contexto, decisão, consequências).
+- Decisões de arquitetura ou de interpretação MUST ser registradas no `research.md` da feature (Decisão / Motivo / Alternativas)
+  e, quando ainda abertas, nas pendências do `plan.md`.
 - O plano MUST manter uma matriz de rastreabilidade: requisito -> spec -> task -> teste.
-- Specs, planos e ADRs MUST ser escritos em português do Brasil.
+- Specs, planos e demais artefatos MUST ser escritos em português do Brasil.
 
 ## Fluxo de Desenvolvimento e Quality Gates
 
@@ -127,7 +128,7 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Gates antes do merge: specs aprovadas pelo responsável do projeto; testes, tipos e lint
   passando; comparação com o Figma feita; app executado em iOS e Android.
 - O `README.md` MUST conter instalação, execução em iOS e Android, dependências e motivo de
-  cada uma, decisões (ADRs) e o processo SDD usado.
+  cada uma, onde estão as decisões (research.md de cada feature) e o processo SDD usado.
 
 ## Governance
 
@@ -137,6 +138,6 @@ Rationale: o teste pede apenas as dependências necessárias.
 - Versionamento semântico: MAJOR para remoção ou redefinição de princípio; MINOR para novo
   princípio ou seção; PATCH para esclarecimentos de redação.
 - Toda spec, plano e revisão de código MUST verificar conformidade com estes princípios;
-  qualquer exceção MUST ser justificada em ADR.
+  qualquer exceção MUST ser justificada no `research.md` da feature.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17
+**Version**: 1.2.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-19

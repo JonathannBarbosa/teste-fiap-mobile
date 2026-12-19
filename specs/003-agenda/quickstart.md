@@ -28,4 +28,4 @@ yarn test
 | 7 | Fechar e reabrir o app | volta a 16 de março |
 | 8 | Entrar como Adelaide e escolher 17 | primeira aula "13:15 - 14:00" / "Língua Portuguesa" |
 | 9 | Ativar "Reduzir movimento" e abrir o seletor | sem animação |
-| 10 | Comparar com `docs/figma/aulas.png` | três estados batem (valores * da ADR 0003 conferidos) |
+| 10 | Comparar com `docs/figma/aulas.png` | três estados batem (valores * de research R8 conferidos) |

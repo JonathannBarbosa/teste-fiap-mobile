@@ -39,7 +39,7 @@ export function selectedStudentReducer(
 
 /**
  * 1 aluno: ele (FR-008). Mais de um: o primeiro, provisório até a feature 005 trazer a tela de
- * seleção (FR-009, ADR 0002). Nenhum: null.
+ * seleção (FR-009, specs/002-cabecalho-rodape/research.md R11). Nenhum: null.
  */
 export function selecaoInicial(alunos: AlunoPublico[]): AlunoPublico | null {
   return alunos[0] ?? null;

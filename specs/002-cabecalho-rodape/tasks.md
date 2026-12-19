@@ -39,7 +39,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 **Objetivo**: tokens, dados do aluno, estado do aluno selecionado e a casca vazia no lugar da
 tela provisória.
 
-- [X] T004 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens da 001: paleta `gray262` `#262626`; cor `tabBarBackground`; fonte `bold: 'Montserrat-Bold'`; espaçamentos `xxs` 4, `xs` 8, `tabIconTop` 11, `s` 16, `actionGap` 24, `titleTop` 64; tamanhos `actionsBarHeight` 48, `tabBarHeight` 64, `tabIcon` 24, `actionIcon` 10, `headerLogoWidth` 100, `headerLogoHeight` 16, `touchTarget` 44; variantes de texto `action` (Regular 12, branco), `greeting` (Regular 24, branco, centro), `greetingName` (Bold 24), `studentName` (Medium 16, branco, centro), `studentInfo` (Regular 16, branco, centro), `pageTitle` (Bold 20, `primary`, centro; provisório até P2, ADR 0002), `tabLabel` (Bold 10, centro) (research R1)
+- [X] T004 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens da 001: paleta `gray262` `#262626`; cor `tabBarBackground`; fonte `bold: 'Montserrat-Bold'`; espaçamentos `xxs` 4, `xs` 8, `tabIconTop` 11, `s` 16, `actionGap` 24, `titleTop` 64; tamanhos `actionsBarHeight` 48, `tabBarHeight` 64, `tabIcon` 24, `actionIcon` 10, `headerLogoWidth` 100, `headerLogoHeight` 16, `touchTarget` 44; variantes de texto `action` (Regular 12, branco), `greeting` (Regular 24, branco, centro), `greetingName` (Bold 24), `studentName` (Medium 16, branco, centro), `studentInfo` (Regular 16, branco, centro), `pageTitle` (Bold 20, `primary`, centro; provisório até P2, research R11), `tabLabel` (Bold 10, centro) (research R1)
 - [X] T005 [P] Teste de `toPublico` com alunos em `__tests__/responsaveis.test.ts`: Gustavo devolve 2 alunos (Rafael 12567 7EF Matutino; Joana 12568 2EM Matutino), Adelaide 1 (Bianca 13752 1EF Tarde); nenhum objeto tem `cpf`, `senha`, `agenda` ou `boletim`
 - [X] T006 Em `src/features/auth/data/responsaveis.ts`: tipo `AlunoPublico` (`rm`, `primeiroNome`, `sobrenome`, `turma`, `periodo`), validação dos alunos em `isResponsavel`, e `ResponsavelPublico.alunos: AlunoPublico[]` no lugar de `quantidadeAlunos`; ajustar usos de `quantidadeAlunos` em `src/` e `__tests__/` (data-model)
 - [X] T007 [P] Testes de `selectedStudentStorage` em `__tests__/selectedStudentStorage.test.ts`: salvar grava só `{"responsavelId","rm"}` na chave `alunoSelecionado`; restaurar devolve o aluno válido; JSON quebrado, outro responsável ou `rm` fora da lista devolve `null` e apaga a chave; `clearSelectedStudent` apaga (contrato selected-student)
@@ -48,7 +48,7 @@ tela provisória.
 - [X] T010 Implementar `src/features/student/SelectedStudentContext.tsx`: `selectedStudentReducer`, `selecaoInicial`, `SelectedStudentProvider` (restaura na montagem; sem lembrança válida usa `selecaoInicial` e salva), `useSelectedStudent` com `select` (salva e despacha) (contrato selected-student, FR-008, FR-009, FR-011)
 - [X] T011 Em `src/features/auth/state/AuthContext.tsx`, `signOut` passa a chamar `clearSession` e `clearSelectedStudent` antes de `SIGNED_OUT`; atualizar `__tests__/authReducer.test.ts` ou criar caso em `__tests__/App.test.tsx` que confirma as duas chaves apagadas (FR-012)
 - [X] T012 Criar `src/features/shell/AuthenticatedShell.tsx` (fundo preto, área segura superior preta, conteúdo flexível) e trocar em `App.tsx` o `AuthenticatedPlaceholderScreen` por `SelectedStudentProvider` + `AuthenticatedShell`; remover `src/features/provisional/` e os casos de placeholder em `__tests__/App.test.tsx` (research R9, FR-013)
-- [X] T013 [P] Conferir `docs/adr/0002-casca-autenticada-provisoria.md` (navegação por estado, seleção provisória, valores provisórios de P2) e atualizar `docs/adr/0001-destino-provisorio-pos-login.md`: status "substituída pela feature 002-cabecalho-rodape (2026-12-19)"
+- [X] T013 [P] Registrar as decisões provisórias da casca (navegação por estado, seleção provisória, valores provisórios de P2), hoje em `research.md` R11 (antes em `docs/adr/0002`, removida com a constitution 1.2.0), e atualizar `docs/adr/0001-destino-provisorio-pos-login.md`: status "substituída pela feature 002-cabecalho-rodape (2026-12-19)"
 
 **Checkpoint**: `yarn tsc --noEmit` e `yarn jest` passam; após o login o app mostra a casca vazia.
 
@@ -129,7 +129,7 @@ em AGENDA volta.
 
 ### Implementação da US4
 
-- [X] T027 [US4] Em `src/features/shell/HeaderActions.tsx`, botão "SAIR" (`action`, `accessibilityRole="button"`, `hitSlop` até `touchTarget`, `testID="header-sign-out"`) na borda direita a `s`, com `actionGap` de "TROCAR PERFIL" quando ele existir; `onPress` chama `signOut` sem aguardar no handler (padrão da 001). Ícone 10 × 10 ao lado só quando P2 entregar o SVG; até lá, só o texto (FR-004, research R7, ADR 0002)
+- [X] T027 [US4] Em `src/features/shell/HeaderActions.tsx`, botão "SAIR" (`action`, `accessibilityRole="button"`, `hitSlop` até `touchTarget`, `testID="header-sign-out"`) na borda direita a `s`, com `actionGap` de "TROCAR PERFIL" quando ele existir; `onPress` chama `signOut` sem aguardar no handler (padrão da 001). Ícone 10 × 10 ao lado só quando P2 entregar o SVG; até lá, só o texto (FR-004, research R7, research R11)
 
 **Checkpoint**: todas as histórias funcionam juntas.
 
@@ -140,7 +140,7 @@ em AGENDA volta.
 - [X] T028 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; corrigir o que falhar
 - [X] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a medição de SC-004 (passo 11)
 - [X] T030 Executar o mesmo roteiro no emulador Android (inclui inset inferior do rodapé com edge-to-edge)
-- [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da ADR 0002 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
+- [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da research R11 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
 - [X] T032 [P] Atualizar `README.md` (telas autenticadas, troca de aba, aluno lembrado) e a seção "Estado atual" do `CLAUDE.md`
 
 ---

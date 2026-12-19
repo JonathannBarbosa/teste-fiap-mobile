@@ -13,7 +13,7 @@ const TITLES: Record<Aba, string> = {
 
 /**
  * Conteúdo provisório das abas: só o título, até as features 003 e 004 (FR-013).
- * Estilo do título provisório até a pendência P2 (ADR 0002).
+ * Estilo do título provisório até a pendência P2 (specs/002-cabecalho-rodape/research.md R11).
  */
 export default function TabTitleScreen({ aba }: { aba: Aba }) {
   return (
@@ -24,7 +24,11 @@ export default function TabTitleScreen({ aba }: { aba: Aba }) {
           ReduceMotion.System,
         )}
       >
-        <Text testID="page-title" variant="pageTitle" accessibilityRole="header">
+        <Text
+          testID="page-title"
+          variant="pageTitle"
+          accessibilityRole="header"
+        >
           {TITLES[aba]}
         </Text>
       </Animated.View>

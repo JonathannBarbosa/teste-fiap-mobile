@@ -69,10 +69,12 @@ Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 
 Fonte Montserrat Regular, Medium e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
 
-## Decisões (ADRs)
+## Decisões
 
-- [0001 - Destino provisório após o login](docs/adr/0001-destino-provisorio-pos-login.md) (substituída pela 0002)
-- [0002 - Casca autenticada com decisões provisórias](docs/adr/0002-casca-autenticada-provisoria.md)
+Cada feature registra decisões (Decisão / Motivo / Alternativas) no seu `research.md` e as
+pendências abertas no `plan.md`, como no Spec Kit:
+[001-login](specs/001-login/research.md), [002-cabecalho-rodape](specs/002-cabecalho-rodape/research.md),
+[003-agenda](specs/003-agenda/research.md).
 
 ## Processo (Spec-Driven Development)
 

@@ -21,7 +21,8 @@ export default function HeaderActions({
 }: Props) {
   const theme = useTheme<Theme>();
   // Área de toque de 44 × 44 sem mudar o visual (research R8).
-  const slop = (theme.sizes.touchTarget - theme.textVariants.action.lineHeight) / 2;
+  const slop =
+    (theme.sizes.touchTarget - theme.textVariants.action.lineHeight) / 2;
   const hitSlop = { top: slop, bottom: slop, left: slop, right: slop };
 
   return (
@@ -55,7 +56,7 @@ export default function HeaderActions({
           </Pressable>
         ) : null}
         <Box marginLeft={mostrarTrocarPerfil ? 'actionGap' : 'none'}>
-          {/* Ícone 10 × 10 do Figma entra quando a pendência P2 for resolvida (ADR 0002). */}
+          {/* Ícone 10 × 10 do Figma entra quando a pendência P2 for resolvida (specs/002-cabecalho-rodape/research.md R11). */}
           <Pressable
             testID="header-sign-out"
             accessibilityRole="button"

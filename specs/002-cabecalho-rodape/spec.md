@@ -16,7 +16,7 @@ autenticadas > Requisitos gerais"), Figma (frames "Cabeçalho", "Ações" e "Rod
 
 - Q: O que as telas de aulas e boletim mostram entre o cabeçalho e o rodapé enquanto as features
   003 e 004 não existem? → A: só o título ("AGENDA" / "BOLETIM") com o meio vazio; a tela
-  provisória do login (ADR 0001) deixa de ser usada.
+  provisória do login (research R6 da 001) deixa de ser usada.
 - Q: Com mais de um aluno, qual aluno o cabeçalho mostra enquanto a feature 005 não existe? → A:
   provisório: o primeiro aluno da lista; "TROCAR PERFIL" aparece, mas ainda não abre nada.
 
@@ -135,7 +135,7 @@ O responsável encerra a sessão pelo cabeçalho.
   lembrada.
 - **FR-013**: Até as features 003 e 004 serem implementadas, as telas de aulas e boletim DEVEM
   exibir apenas o título ("AGENDA" e "BOLETIM", conforme o Figma) entre o cabeçalho e o rodapé.
-  Esta feature substitui a tela provisória pós-login (`docs/adr/0001-destino-provisorio-pos-login.md`).
+  Esta feature substitui a tela provisória pós-login (`specs/001-login/research.md` R6).
 
 ### Entidades Principais
 

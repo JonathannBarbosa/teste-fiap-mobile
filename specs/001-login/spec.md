@@ -176,7 +176,7 @@ aulas.
   visível.
 - A sessão termina somente pelo botão "SAIR" (especificado na feature de cabeçalho).
 - Até as features 002, 003 e 005 existirem, o destino de FR-007, FR-009 e SC-003 é a tela
-  provisória com "SAIR" provisório (`docs/adr/0001-destino-provisorio-pos-login.md`, aprovado
+  provisória com "SAIR" provisório (research R6, aprovado
   em 2026-12-17). Esses requisitos são cumpridos por completo quando as telas de aulas e de
   seleção de aluno entrarem.
 - Os CPFs do JSON passam na validação de dígitos verificadores (conferido); um CPF válido mas

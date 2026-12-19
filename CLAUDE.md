@@ -36,7 +36,7 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   botão vazio do Figma).
 - 002-cabecalho-rodape implementado e validado no iPhone 17 e no emulador Android
   (2026-12-19): casca autenticada, aluno selecionado (chave `alunoSelecionado`), abas por
-  estado (ADR 0002, substitui a ADR 0001). Pendentes: T031 (comparação com o Figma, obrigatória
+  estado (research R11 da 002, substitui a tela provisória da 001). Pendentes: T031 (comparação com o Figma, obrigatória
   antes do merge) e P2 (SVG do ícone de "SAIR" e fonte do título; título provisório em
   Montserrat Bold 20). SVGs do rodapé salvos em `docs/figma/icons/`.
 - Jest: Reanimated 4.8.1 exige mock do inicializador (ver `jest.setup.ts`). Fixtures de teste

@@ -104,7 +104,7 @@ Os SVGs do Figma têm uma cor só (calendário `#29F4D5`, documento branco).
 
 ## R9. Remoção da tela provisória
 
-- `src/features/provisional/` sai; ADR 0001 passa a "substituída pela feature 002".
+- `src/features/provisional/` sai; a decisão D1 da 001 (research R6) passa a "substituída pela feature 002".
 
 ## R10. Testes
 
@@ -113,6 +113,21 @@ Os SVGs do Figma têm uma cor só (calendário `#29F4D5`, documento branco).
   (troca e `selected`).
 - Fluxo (`App.test.tsx`): login → AGENDA com Rafael; tocar BOLETIM; SAIR → login e chaves
   apagadas; reabrir com aluno lembrado.
+
+## R11. Decisões provisórias da casca (aceitas em 2026-12-19)
+
+Contexto: as features 003, 004 e 005 ainda não existiam, e o limite do Figma MCP impediu ler o
+frame 3:908 (ícone de "SAIR") e o estilo do título (P2).
+
+- **Navegação por estado**: troca entre AGENDA e BOLETIM é estado local da casca, sem
+  biblioteca de navegação; o voltar do Android segue o padrão do sistema (sai do app).
+- **Seleção provisória**: com mais de um aluno, entra o primeiro da lista e "TROCAR PERFIL"
+  aparece sem ação, até a 005 (FR-009).
+- **Valores fora do Figma (P2)**: título "AGENDA" / "BOLETIM" em Montserrat Bold 20 `primary`
+  (lido do PNG); 24 entre "TROCAR PERFIL" e "SAIR" (medido no PNG); "SAIR" sem o ícone 10 × 10.
+- **Consequências**: substitui a tela provisória da 001 (research R6 da 001); a 005 troca a
+  seleção provisória; os valores de P2 DEVEM ser conferidos na comparação com o Figma (T031)
+  antes do merge. Biblioteca de navegação só entra se uma feature precisar de pilha de telas.
 
 ## Referências
 

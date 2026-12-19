@@ -10,7 +10,7 @@ Conteúdo da aba AGENDA na casca da 002: título, seletor de dia ("16 de março,
 lista dos 7 dias da agenda do aluno, e a lista de aulas do dia (horário e disciplina) ou o
 estado "Sem aulas neste dia" com a ilustração. O dia escolhido vive na casca, para continuar o
 mesmo ao alternar de aba (FR-012), e volta ao dia inicial ao trocar de aluno ou reabrir o app.
-Medidas lidas do PNG 1:1 do Figma porque o Figma MCP atingiu o limite do plano (ADR 0003).
+Medidas lidas do PNG 1:1 do Figma porque o Figma MCP atingiu o limite do plano (research R8).
 
 ## Contexto Técnico
 
@@ -40,7 +40,7 @@ a 60 fps na UI thread.
 
 | Princípio | Situação |
 |---|---|
-| I. Fontes de verdade | OK com ressalva registrada. Medidas do PNG 1:1 do Figma; fonte e peso estimados ficam provisórios (ADR 0003) e são conferidos na comparação final. |
+| I. Fontes de verdade | OK com ressalva registrada. Medidas do PNG 1:1 do Figma; fonte e peso estimados ficam provisórios (research R8) e são conferidos na comparação final. |
 | II. Stack | OK. Sem dependência nova. |
 | III. Design | OK. Tokens novos no tema (R1); ilustração e seta saem do Figma (P1). |
 | IV. Performance e animação | OK. Reanimated, ≤ 400 ms, `ReduceMotion.System` (R6); `ScrollView` basta para 6 itens (R5). |
@@ -93,7 +93,6 @@ src/assets/images/
 └── chevron-down.png (+@2x, @3x)           # P1
 src/theme/theme.ts                         # tokens novos (R1)
 __tests__/                                 # testes novos (R7)
-docs/adr/0003-medidas-agenda-do-png.md
 ```
 
 **Decisão de Estrutura**: pasta por feature; a agenda em `agenda/`. O título vira

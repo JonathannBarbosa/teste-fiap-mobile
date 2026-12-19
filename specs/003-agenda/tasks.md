@@ -12,7 +12,7 @@ componentes e fluxo). Escrever o teste antes do código; cada teste deve falhar 
 **Organização**: por história de usuário da spec (US1 e US2 P1; US3 P2).
 
 **Regra de layout**: seguir o Figma (página "Aulas") sem acrescentar nada visual. Valores
-provisórios só os da ADR 0003 e das pendências P1 a P3 do plano.
+provisórios só os de research R8 e das pendências P1 a P3 do plano.
 
 ## Formato: `[ID] [P?] [Story] Descrição`
 
@@ -26,8 +26,8 @@ provisórios só os da ADR 0003 e das pendências P1 a P3 do plano.
 
 **Objetivo**: assets e tokens.
 
-- [ ] T001 [P] Recortar 1:1 de `docs/figma/aulas.png` (frame "Aulas - Sem aulas", topo do frame em y 124, x 454), sem alterar pixels: ilustração (frame x 56–345, y 372–543) para `src/assets/images/empty-day.png` e chevron do seletor (frame x 360–373, y 315–322) para `src/assets/images/chevron-down.png`; só @1x, provisório até P1 (ADR 0003, research R2)
-- [ ] T002 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens existentes: cor `surface` (`gray262`); `borderRadii` `s` 8; espaçamentos `screenPadding` 24, `dayListGap` 8, `markerGap` 11, `emptyIllustrationTop` 30, `emptyTextTop` 47; tamanhos `selectorHeight` 45, `dayRowHeight` 36, `lessonMarker` 6, `chevronWidth` 14, `chevronHeight` 8, `emptyIllustrationWidth` 290, `emptyIllustrationHeight` 172; variantes `selector` (Regular 16, lh 20, branco), `lessonTime` (Regular 12, lh 15, branco), `lessonSubject` (Medium 16, lh 20, branco), `emptyDay` (Regular 20, lh 24, branco, centro); comentário citando ADR 0003 nos valores com * (research R1)
+- [ ] T001 [P] Recortar 1:1 de `docs/figma/aulas.png` (frame "Aulas - Sem aulas", topo do frame em y 124, x 454), sem alterar pixels: ilustração (frame x 56–345, y 372–543) para `src/assets/images/empty-day.png` e chevron do seletor (frame x 360–373, y 315–322) para `src/assets/images/chevron-down.png`; só @1x, provisório até P1 (research R8, research R2)
+- [ ] T002 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens existentes: cor `surface` (`gray262`); `borderRadii` `s` 8; espaçamentos `screenPadding` 24, `dayListGap` 8, `markerGap` 11, `emptyIllustrationTop` 30, `emptyTextTop` 47; tamanhos `selectorHeight` 45, `dayRowHeight` 36, `lessonMarker` 6, `chevronWidth` 14, `chevronHeight` 8, `emptyIllustrationWidth` 290, `emptyIllustrationHeight` 172; variantes `selector` (Regular 16, lh 20, branco), `lessonTime` (Regular 12, lh 15, branco), `lessonSubject` (Medium 16, lh 20, branco), `emptyDay` (Regular 20, lh 24, branco, centro); comentário citando research R8 nos valores com * (research R1)
 
 **Checkpoint**: assets no projeto; `yarn tsc --noEmit` passa.
 
@@ -97,7 +97,7 @@ provisórios só os da ADR 0003 e das pendências P1 a P3 do plano.
 - [ ] T019 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test`; corrigir o que falhar
 - [ ] T020 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando
 - [ ] T021 Executar o mesmo roteiro no emulador Android (`yarn android --active-arch-only`)
-- [ ] T022 Comparar os três estados com `docs/figma/aulas.png`; obrigatório antes do merge: conferir valores da ADR 0003 e P3, e trocar os recortes pelo export do Figma quando P1 chegar
+- [ ] T022 Comparar os três estados com `docs/figma/aulas.png`; obrigatório antes do merge: conferir valores de research R8 e P3, e trocar os recortes pelo export do Figma quando P1 chegar
 - [ ] T023 [P] Atualizar `README.md` (agenda) e a seção "Estado atual" do `CLAUDE.md`
 
 ---

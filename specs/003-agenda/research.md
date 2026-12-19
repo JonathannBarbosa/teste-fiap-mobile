@@ -5,7 +5,7 @@
 O Figma MCP atingiu o limite do plano Starter antes de ler a página "Aulas" (2026-12-19). As
 medidas abaixo foram lidas em pixels de `docs/figma/aulas.png`, exportado em escala 1:1 (cada
 frame tem 414 px de largura; topo do frame em y = 124 do PNG). Coordenadas em pt, relativas ao
-frame. Valores marcados com * são estimados (fonte e peso) e ficam provisórios (ADR 0003).
+frame. Valores marcados com * são estimados (fonte e peso) e ficam provisórios (R8).
 
 **Seletor de dia (fechado)**
 
@@ -44,7 +44,7 @@ código usa o recuo da primeira linha.
 | Texto | "Sem aulas neste dia", branco, centrado, Montserrat Regular 20*, 47 abaixo da ilustração |
 
 - **Decisão**: tokens novos no tema com esses valores; nenhum número solto nos componentes.
-- **Motivo**: princípios I e III; a origem (PNG 1:1) fica registrada na ADR 0003.
+- **Motivo**: princípios I e III; a origem (PNG 1:1) fica registrada em R8.
 - **Alternativas**: esperar o limite do Figma MCP renovar; bloquearia a feature sem ganho de
   medida (o PNG é 1:1), só de fonte e peso, que ficam para a comparação final.
 
@@ -99,6 +99,16 @@ código usa o recuo da primeira linha.
   aulas.
 - Fluxo (`App.test.tsx`): Gustavo vê 16 de março sem aulas; escolhe 17 e vê "07:15 - 08:00" e
   "Matemática I"; troca para BOLETIM e volta com 17 ainda escolhido.
+
+## R8. Medidas lidas do PNG (aceita em 2026-12-19)
+
+- **Decisão**: posições, tamanhos, cores e raios da agenda medidos em pixels de
+  `docs/figma/aulas.png` (export 1:1); fontes e pesos estimados pela altura dos glifos (os
+  marcados com * em R1); ilustração e seta recortadas do PNG até o export do Figma (P1).
+- **Motivo**: o Figma MCP do plano Starter atingiu o limite antes de ler a página "Aulas".
+- **Consequências**: valores estimados e recortes DEVEM ser conferidos e trocados na comparação
+  final (T022) antes do merge; o recuo das aulas, que varia de 40 a 46 no desenho, é
+  normalizado para o da primeira linha (P3).
 
 ## Referências
 
