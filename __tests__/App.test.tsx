@@ -336,7 +336,9 @@ describe('App: splash screen (006)', () => {
     jest.mocked(BootSplash.hide).mockClear();
     await render(<App />);
     expect(await screen.findByTestId('login-cpf')).toBeTruthy();
-    await waitFor(() => expect(BootSplash.hide).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(BootSplash.hide).toHaveBeenCalledTimes(1), {
+      timeout: 3000,
+    });
     expect(BootSplash.hide).toHaveBeenCalledWith({ fade: true });
   });
 
@@ -347,8 +349,9 @@ describe('App: splash screen (006)', () => {
       .mockResolvedValue(true);
     await render(<App />);
     await screen.findByTestId('login-cpf');
-    await waitFor(() =>
-      expect(BootSplash.hide).toHaveBeenCalledWith({ fade: false }),
+    await waitFor(
+      () => expect(BootSplash.hide).toHaveBeenCalledWith({ fade: false }),
+      { timeout: 3000 },
     );
   });
 });

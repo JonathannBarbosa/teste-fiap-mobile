@@ -18,6 +18,11 @@ import AuthenticatedShell from './src/features/shell/AuthenticatedShell';
 import { SelectedStudentProvider } from './src/features/student/SelectedStudentContext';
 import theme from './src/theme/theme';
 
+// Tempo mínimo da splash desde a abertura (specs/006-splash-screen FR-003). TEMPORÁRIO: 1500 só
+// para a validação visual; voltar a 0 depois.
+export const SPLASH_MIN_MS = 1500;
+const abertura = Date.now();
+
 function Root() {
   const { state } = useAuth();
   const restoring = state.status === 'restoring';
@@ -29,10 +34,14 @@ function Root() {
       return;
     }
     splashEscondida.current = true;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .catch(() => false)
-      .then(reduzir => BootSplash.hide({ fade: !reduzir }))
-      .catch(() => {});
+    const restante = Math.max(0, SPLASH_MIN_MS - (Date.now() - abertura));
+    const timer = setTimeout(() => {
+      AccessibilityInfo.isReduceMotionEnabled()
+        .catch(() => false)
+        .then(reduzir => BootSplash.hide({ fade: !reduzir }))
+        .catch(() => {});
+    }, restante);
+    return () => clearTimeout(timer);
   }, [restoring]);
 
   if (restoring) {
