@@ -56,6 +56,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
   (`down-arrow-svgrepo-com`, SVG) para `docs/figma/`. Até lá, recorte 1:1 do PNG de referência.
 - **P2** (R1): confirmar fontes e pesos marcados com * (seletor e dias Regular 16, horário
   Regular 12, disciplina Medium 16, "Sem aulas neste dia" Regular 20). Até lá, ficam esses.
+- **P3** (R1, R5): sem resposta do responsável do projeto em 2026-12-19; seguem provisórios e
+  são conferidos na comparação final: recuo das aulas igual ao da primeira linha (40) em todas;
+  lista de dias aberta sobrepõe as aulas; animações e acessibilidade no padrão da 001/002.
 
 ## Estrutura do Projeto
 
