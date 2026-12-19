@@ -59,8 +59,6 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - 006-splash-screen implementada (react-native-bootsplash 7.4.1; logo FIAP recortado do PNG até o
   export da "Capa", P1). 007-cenarios-de-erro implementada (sem alunos, sem agenda/boletim, JSON
   inválido), só por testes.
-- Temporário: `SPLASH_MIN_MS` = 1500 em `App.tsx` para validar a splash; voltar a 0 quando o
-  usuário pedir.
 - Em decisão: extra Firebase ou API própria (artefato "Dados do FIAP School"); seção de cobertura
   de testes no README.
 - Próximo: rodada final: Android (003 T021, 004 T024, 005 T017), comparação com o Figma

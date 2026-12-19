@@ -103,6 +103,6 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 | 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
 | 003-agenda | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
 | 004-boletim | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
-| 006-splash-screen | implementada (validação nos aparelhos e logo exportado do Figma pendentes) |
+| 006-splash-screen | implementada, validada no iOS (Android e logo exportado do Figma pendentes) |
 | 007-cenarios-de-erro | implementada, coberta por testes |
 | 005-selecionar-aluno | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |

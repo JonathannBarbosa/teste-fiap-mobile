@@ -19,7 +19,7 @@
   ficar pronto, o logo sai com fade para a primeira tela.
 - Q: Pode usar biblioteca? → A: sim, `react-native-bootsplash`.
 - Q: Quanto tempo a splash fica? → A: temporariamente no mínimo 1,5 s, só para a validação visual
-  (pedido de 2026-12-19); depois volta ao normal: some assim que a sessão é lida.
+  (pedido de 2026-12-19); validada no iPhone 17 e de volta ao normal: some assim que a sessão é lida.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -63,8 +63,7 @@ preto, sem tela branca, e depois o login (ou a casca, com sessão).
   Figma centralizado no fundo preto, no iOS e no Android.
 - **FR-002**: Nenhuma tela branca ou de outra cor DEVE aparecer antes ou depois da splash.
 - **FR-003**: A splash DEVE continuar visível até a sessão salva ser lida (feature 001, FR-009) e
-  por no mínimo 1,5 s desde a abertura do app (temporário, para validação; depois `SPLASH_MIN_MS`
-  volta a 0).
+  (o mínimo de 1,5 s foi usado só na validação; `SPLASH_MIN_MS` = 0).
 - **FR-004**: Ao sair, a splash DEVE dar lugar ao login ou à casca autenticada, conforme a sessão.
 - **FR-005**: A saída da splash DEVE ser um fade de no máximo 400 ms, sem animação com "Reduzir
   movimento" ativo.
@@ -75,8 +74,8 @@ preto, sem tela branca, e depois o login (ou a casca, com sessão).
 ### Resultados Mensuráveis
 
 - **SC-001**: Em 100% das aberturas a frio, a primeira imagem vista é a capa, sem tela branca.
-- **SC-002**: Do toque no ícone até a primeira tela interativa: 1,5 s mais o fade, ou o tempo de
-  ler a sessão se for maior.
+- **SC-002**: Do toque no ícone até a primeira tela interativa, o tempo não aumenta mais que
+  500 ms em relação a antes da splash.
 
 ## Premissas
 
