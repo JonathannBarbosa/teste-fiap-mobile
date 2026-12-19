@@ -1,0 +1,9 @@
+rules_version = '2';
+// Cada responsável lê e grava só o próprio documento (specs/008-firebase research R5).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /responsaveis/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
