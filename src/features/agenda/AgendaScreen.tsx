@@ -18,7 +18,7 @@ type Props = {
 export default function AgendaScreen({ aluno, dia, onChangeDia }: Props) {
   const aulas = aluno ? aulasDoDia(aluno.agenda, dia) : [];
   return (
-    <Box flex={1} paddingTop="titleTop">
+    <Box flexGrow={1} paddingTop="titleTop">
       <PageTitle>AGENDA</PageTitle>
       {aluno && dia ? (
         <>

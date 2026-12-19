@@ -25,7 +25,7 @@ export default function BoletimScreen({
   const anos = aluno ? anosDoAluno(aluno) : [];
   const atual = estado ? anos.find(b => b.ano === estado.ano) : undefined;
   return (
-    <Box flex={1} paddingTop="titleTop">
+    <Box flexGrow={1} paddingTop="titleTop">
       <PageTitle>BOLETIM</PageTitle>
       {aluno && estado && atual ? (
         <>
