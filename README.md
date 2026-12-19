@@ -41,7 +41,7 @@ Os dados vêm de `docs/responsaveis.json`.
 
 - **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável).
 - **Casca autenticada**: cabeçalho com saudação e aluno selecionado, "TROCAR PERFIL" (para quem
-  tem mais de um aluno; a seleção chega com a feature 005), "SAIR" e rodapé AGENDA / BOLETIM.
+  tem mais de um aluno), "SAIR" e rodapé AGENDA / BOLETIM.
   O último aluno selecionado é lembrado ao reabrir o app; "SAIR" apaga sessão e aluno lembrado.
   Cabeçalho, título e conteúdo rolam juntos; só o rodapé fica fixo.
 - **Agenda**: seletor de dia ("16 de março, domingo") com os dias da agenda do aluno, aulas do
@@ -50,6 +50,9 @@ Os dados vêm de `docs/responsaveis.json`.
 - **Boletim**: seletor de ano ("7EF - 2025", mais recente primeiro), três trimestres que abrem
   a lista de disciplinas e cada disciplina abre nota ("9,5") e faltas; sem nota, "-". Ano e
   itens abertos continuam ao trocar de aba e voltam ao inicial ao trocar de aluno ou reabrir o app.
+- **Seleção do aluno**: "Escolha o perfil que você quer visualizar" com um cartão por aluno.
+  Abre logo após o login para quem tem mais de um aluno e nenhum lembrado (sem "FECHAR"; o voltar
+  do Android encerra a sessão) e por "TROCAR PERFIL" (com "FECHAR" e o aluno atual destacado).
 
 ## Android 17 (API 37) em modo de desenvolvimento
 
@@ -95,4 +98,4 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 | 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
 | 003-agenda | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
 | 004-boletim | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
-| 005-selecionar-aluno | spec em revisão |
+| 005-selecionar-aluno | implementada (validação no iOS e Android e comparação com o Figma pendentes) |

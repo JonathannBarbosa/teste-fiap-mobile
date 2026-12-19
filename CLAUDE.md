@@ -42,9 +42,6 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - Jest: Reanimated 4.8.1 exige mock do inicializador (ver `jest.setup.ts`). Fixtures de teste
   em `test/fixtures.ts`.
 - Android 17: debug pede `ACCESS_LOCAL_NETWORK` para o Metro (ver README).
-- Em revisão: 005-selecionar-aluno. Pendente: comportamento de "FECHAR" quando a seleção abre
-  logo após o login. Recomendação: esconder "FECHAR" nesse caso e o voltar do Android levar ao
-  login. Ainda não aprovada.
 - Extra adiado: ícone para ver a senha (implementação no commit b3bb8f4).
 - Pendente: avaliar remoção de `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile).
 - 003-agenda implementada e validada no iPhone 17 (2026-12-19). Medidas do PNG 1:1 do Figma
@@ -56,6 +53,10 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   (cabeçalho incluso), só o rodapé fixo. Medidas do PNG 1:1 (research R1/R8 da 004). Pendentes:
   validada no iPhone 17. T024 (Android), T025 (comparação com o Figma, glifo "°"),
   P1 (exportar seta) e P2 (fontes e raios estimados).
-- 005: "FECHAR" escondido após o login, voltar do Android = SAIR (clarify 2026-12-19). Próximo: plan da 005.
+- 005-selecionar-aluno implementada (2026-12-19): seleção após o login (sem "FECHAR", voltar do
+  Android = SAIR) e por "TROCAR PERFIL" (Modal sobre a casca). Medidas do PNG 1:1 (research R1/R8
+  da 005). Pendentes: T016 (iPhone 17), T017 (Android), T018 (Figma), P1 (X em SVG), P2 (fontes).
+- Próximo: rodada final: Android (003 T021, 004 T024, 005 T017), comparação com o Figma
+  (001 T034, 002 T031, 003 T022, 004 T025, 005 T018) e entrega.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.

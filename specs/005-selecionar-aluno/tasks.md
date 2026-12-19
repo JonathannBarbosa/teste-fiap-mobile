@@ -63,7 +63,7 @@ Valores provisórios só os de P1 e P2; P3 decidida. Tamanhos do tema por `useTh
 - [ ] T016 Validar no iPhone 17 os passos 1–7, 10 e 11 do `quickstart.md`
 - [ ] T017 Validar no Android os passos 8 e 9 do `quickstart.md`
 - [ ] T018 Comparar com `docs/figma/mudanca-aluno.png` (P1 X, P2 fontes)
-- [ ] T019 Atualizar `README.md` (tela de seleção) e `CLAUDE.md` (estado atual)
+- [X] T019 Atualizar `README.md` (tela de seleção) e `CLAUDE.md` (estado atual)
 
 ## Dependências
 
