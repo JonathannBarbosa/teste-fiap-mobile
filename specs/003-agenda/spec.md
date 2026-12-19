@@ -11,6 +11,14 @@ Visualização das aulas dos alunos"), Figma (página "Aulas": "Aulas - Sem aula
 "Aulas - Dropdown com dias", "Aulas - Lista de aulas") e campo `agenda` de cada aluno em
 `docs/responsaveis.json`.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Ao trocar para BOLETIM e voltar para AGENDA, o dia escolhido é mantido ou volta ao dia
+  inicial? → A: mantido enquanto o app estiver aberto; volta ao dia inicial só ao trocar de
+  aluno ou ao reabrir o app.
+
 ## Cenários de Usuário e Testes *(obrigatório)*
 
 ### História de Usuário 1 - Ver as aulas de um dia (Prioridade: P1)
@@ -75,6 +83,9 @@ dia".
 - Troca de aluno no cabeçalho: a agenda passa a mostrar as aulas do novo aluno, a partir do dia
   inicial (FR-008).
 - Lista de aulas maior que a tela: a lista rola sem cortar conteúdo (FR-009).
+- Troca de aba: ao ir para BOLETIM e voltar, a agenda mostra o mesmo dia escolhido antes
+  (FR-012).
+- Reabrir o app: a agenda começa no dia inicial (FR-012).
 
 ## Requisitos *(obrigatório)*
 
@@ -99,6 +110,9 @@ dia".
   animados.
 - **FR-011**: A tela DEVE reproduzir o Figma (página "Aulas") nos três estados: sem aulas, seletor
   aberto e lista de aulas.
+- **FR-012**: O sistema DEVE manter o dia escolhido ao alternar entre AGENDA e BOLETIM enquanto
+  o app estiver aberto; o dia não é salvo no aparelho e volta ao dia inicial ao reabrir o app
+  ou ao trocar de aluno (FR-008).
 
 ### Entidades Principais
 
