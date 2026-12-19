@@ -54,6 +54,13 @@ const theme = createTheme({
     emptyTextTop: 24,
     // Boletim (specs/004-boletim/research.md R1; P3 aprovada).
     cardInset: 12,
+    // Seleção de aluno (specs/005-selecionar-aluno/research.md R1).
+    closeIconGap: 13,
+    closeInset: 20,
+    closeTop: 19,
+    selectTitleTop: 208,
+    titleToCards: 65,
+    cardTextInset: 16,
     yearListInset: 19,
     subjectInset: 14,
     contentBottom: 32,
@@ -74,6 +81,7 @@ const theme = createTheme({
     logoWidth: 306,
     logoHeight: 49,
     hairline: 1,
+    closeIcon: 18,
     actionsBarHeight: 48,
     tabBarHeight: 64,
     tabIcon: 24,
@@ -193,6 +201,19 @@ const theme = createTheme({
     },
     // Boletim: fontes e pesos estimados no PNG, provisórios até P2
     // (specs/004-boletim/research.md R8).
+    closeLabel: {
+      fontFamily: fonts.bold,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'primary' as const,
+    },
+    selectTitle: {
+      fontFamily: fonts.regular,
+      fontSize: 24,
+      lineHeight: 29,
+      color: 'textPrimary' as const,
+      textAlign: 'center' as const,
+    },
     trimesterLabel: {
       fontFamily: fonts.bold,
       fontSize: 16,

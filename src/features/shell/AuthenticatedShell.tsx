@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BackHandler, Modal, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 import Box from '../../components/Box';
@@ -13,6 +13,8 @@ import BoletimScreen from '../boletim/BoletimScreen';
 import { boletimEfetivo } from '../boletim/format';
 import type { EstadoBoletim } from '../boletim/format';
 import { useSelectedStudent } from '../student/SelectedStudentContext';
+import StudentSelectScreen from '../student/StudentSelectScreen';
+import type { AlunoPublico } from '../auth/data/responsaveis';
 import Header from './Header';
 import TabBar from './TabBar';
 import type { Aba } from './TabBar';
@@ -35,10 +37,65 @@ export default function AuthenticatedShell({
   // inicial ao trocar de aluno; não persistem (003 research R4, 004 research R4).
   const [escolhido, setEscolhido] = useState<DiaEscolhido>(null);
   const [estadoBoletim, setEstadoBoletim] = useState<EstadoBoletim>(null);
-  const { state } = useSelectedStudent();
+  const { state, select } = useSelectedStudent();
   const aluno = state.status === 'ready' ? state.aluno : null;
   const dia = diaEfetivo(escolhido, aluno);
   const boletim = boletimEfetivo(estadoBoletim, aluno);
+  // Seleção por "TROCAR PERFIL" num Modal sobre a casca, que fica montada (005 research R3).
+  // `trocaAberta` controla o Modal; `trocaVisivel` a tela, que sai com FadeOut antes (R6).
+  const [trocaAberta, setTrocaAberta] = useState(false);
+  const [trocaVisivel, setTrocaVisivel] = useState(false);
+  const fecharTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (fecharTimer.current) {
+        clearTimeout(fecharTimer.current);
+      }
+    },
+    [],
+  );
+  const abrirTroca = useCallback(() => {
+    setTrocaAberta(true);
+    setTrocaVisivel(true);
+  }, []);
+  const fecharTroca = useCallback(() => {
+    setTrocaVisivel(false);
+    fecharTimer.current = setTimeout(() => setTrocaAberta(false), FECHAR_MS);
+  }, []);
+  const escolherNaTroca = useCallback(
+    async (novo: AlunoPublico) => {
+      await select(novo);
+      fecharTroca();
+    },
+    [select, fecharTroca],
+  );
+
+  // Após o login, voltar do Android na seleção encerra a sessão, como "SAIR" (005 FR-013).
+  const escolhendo = state.status === 'escolhendo';
+  useEffect(() => {
+    if (!escolhendo) {
+      return;
+    }
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      signOut();
+      return true;
+    });
+    return () => sub.remove();
+  }, [escolhendo, signOut]);
+
+  if (escolhendo) {
+    // Sem cabeçalho nem rodapé (005 FR-009, FR-012).
+    return (
+      <StudentSelectScreen
+        modo="apos-login"
+        alunos={responsavel.alunos}
+        selecionadoRm={null}
+        onEscolher={novo => {
+          select(novo);
+        }}
+      />
+    );
+  }
 
   return (
     <Box
@@ -60,6 +117,7 @@ export default function AuthenticatedShell({
           onSignOut={() => {
             signOut();
           }}
+          onTrocarPerfil={abrirTroca}
         />
         {aba === 'agenda' ? (
           <AgendaScreen
@@ -93,9 +151,30 @@ export default function AuthenticatedShell({
         )}
       </ScrollView>
       <TabBar aba={aba} onChange={setAba} />
+      <Modal
+        testID="student-select-modal"
+        visible={trocaAberta}
+        transparent
+        animationType="none"
+        statusBarTranslucent
+        onRequestClose={fecharTroca}
+      >
+        {trocaVisivel ? (
+          <StudentSelectScreen
+            modo="trocar"
+            alunos={responsavel.alunos}
+            selecionadoRm={aluno?.rm ?? null}
+            onEscolher={escolherNaTroca}
+            onFechar={fecharTroca}
+          />
+        ) : null}
+      </Modal>
     </Box>
   );
 }
+
+// O Modal fecha depois do FadeOut da tela (005 research R6).
+const FECHAR_MS = 200;
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },

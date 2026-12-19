@@ -1,5 +1,5 @@
 import {
-  selecaoInicial,
+  estadoInicial,
   selectedStudentReducer,
 } from '../src/features/student/SelectedStudentContext';
 import { bianca, joana, rafael } from '../test/fixtures';
@@ -9,7 +9,7 @@ describe('selectedStudentReducer', () => {
     expect(
       selectedStudentReducer(
         { status: 'loading' },
-        { type: 'RESTORED', aluno: rafael },
+        { type: 'RESTORED', state: { status: 'ready', aluno: rafael } },
       ),
     ).toEqual({ status: 'ready', aluno: rafael });
   });
@@ -27,22 +27,45 @@ describe('selectedStudentReducer', () => {
     expect(
       selectedStudentReducer(
         { status: 'loading' },
-        { type: 'RESTORED', aluno: null },
+        { type: 'RESTORED', state: { status: 'ready', aluno: null } },
       ),
     ).toEqual({ status: 'ready', aluno: null });
   });
 });
 
-describe('selecaoInicial', () => {
-  it('1 aluno: ele (FR-008)', () => {
-    expect(selecaoInicial([bianca])).toEqual(bianca);
+describe('estadoInicial (005 FR-007, FR-008)', () => {
+  it('lembrado: ready com ele', () => {
+    expect(estadoInicial([rafael, joana], joana)).toEqual({
+      status: 'ready',
+      aluno: joana,
+    });
   });
 
-  it('mais de um: o primeiro, provisório até a 005 (FR-009)', () => {
-    expect(selecaoInicial([rafael, joana])).toEqual(rafael);
+  it('1 aluno: ready com ele', () => {
+    expect(estadoInicial([bianca], null)).toEqual({
+      status: 'ready',
+      aluno: bianca,
+    });
   });
 
-  it('nenhum: null', () => {
-    expect(selecaoInicial([])).toBeNull();
+  it('mais de um sem lembrado: escolhendo', () => {
+    expect(estadoInicial([rafael, joana], null)).toEqual({
+      status: 'escolhendo',
+    });
+  });
+
+  it('nenhum: ready com null', () => {
+    expect(estadoInicial([], null)).toEqual({ status: 'ready', aluno: null });
+  });
+});
+
+describe('selectedStudentReducer em escolhendo', () => {
+  it('SELECTED sai de escolhendo', () => {
+    expect(
+      selectedStudentReducer(
+        { status: 'escolhendo' },
+        { type: 'SELECTED', aluno: rafael },
+      ),
+    ).toEqual({ status: 'ready', aluno: rafael });
   });
 });

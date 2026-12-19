@@ -3,10 +3,13 @@
  */
 
 import React from 'react';
+import { BackHandler } from 'react-native';
 import {
+  act,
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react-native';
 import App from '../App';
@@ -21,6 +24,35 @@ jest.mock(
 
 beforeEach(() => storage.clear());
 
+// Gustavo tem 2 alunos: sem aluno lembrado, a seleção abre após o login (005 FR-007).
+async function gustavoComRafael() {
+  await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+  await storage.setItem(SELECTED_STUDENT_KEY, '{"responsavelId":1,"rm":12567}');
+}
+
+// Captura os handlers do voltar do Android (BackHandler não tem mock no Jest).
+function capturarVoltar() {
+  type Handler = Parameters<typeof BackHandler.addEventListener>[1];
+  const handlers: Handler[] = [];
+  jest
+    .spyOn(BackHandler, 'addEventListener')
+    .mockImplementation((_evento, handler) => {
+      handlers.push(handler);
+      return {
+        remove: () => {
+          handlers.splice(handlers.indexOf(handler), 1);
+        },
+      };
+    });
+  return () => {
+    for (let i = handlers.length - 1; i >= 0; i--) {
+      if (handlers[i]({} as Parameters<Handler>[0])) {
+        return;
+      }
+    }
+  };
+}
+
 describe('App: sessão persistida (FR-009 da 001)', () => {
   it('sem sessão mostra o login', async () => {
     await render(<App />);
@@ -28,7 +60,7 @@ describe('App: sessão persistida (FR-009 da 001)', () => {
   });
 
   it('com sessão válida abre a casca sem pedir login', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     expect(await screen.findByTestId('shell-header')).toBeTruthy();
     expect(screen.queryByTestId('login-cpf')).toBeNull();
@@ -37,7 +69,7 @@ describe('App: sessão persistida (FR-009 da 001)', () => {
 
 describe('App: abas (FR-005, FR-013)', () => {
   it('AGENDA ao entrar; troca para BOLETIM e volta', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     expect(await screen.findByTestId('page-title')).toHaveTextContent('AGENDA');
     await fireEvent.press(screen.getByTestId('tab-boletim'));
@@ -49,7 +81,7 @@ describe('App: abas (FR-005, FR-013)', () => {
 
 describe('App: SAIR e aluno lembrado (FR-004, FR-011, FR-012, SC-003)', () => {
   it('SAIR volta ao login e apaga sessão e aluno lembrado', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     const { unmount } = await render(<App />);
     await screen.findByTestId('header-student-name');
     expect(await storage.getItem(SELECTED_STUDENT_KEY)).not.toBeNull();
@@ -63,7 +95,7 @@ describe('App: SAIR e aluno lembrado (FR-004, FR-011, FR-012, SC-003)', () => {
   });
 
   it('reabre com o aluno lembrado (Joana)', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await storage.setItem(
       SELECTED_STUDENT_KEY,
       '{"responsavelId":1,"rm":12568}',
@@ -80,7 +112,7 @@ describe('App: SAIR e aluno lembrado (FR-004, FR-011, FR-012, SC-003)', () => {
 
 describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
   it('Gustavo começa no dia 16 sem aulas, escolhe 17 e mantém o dia entre abas', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     expect(await screen.findByTestId('agenda-day-selector')).toHaveTextContent(
       '16 de março, domingo',
@@ -100,7 +132,7 @@ describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
   });
 
   it('reabrir o app volta ao dia inicial', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     const { unmount } = await render(<App />);
     await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
     await fireEvent.press(screen.getByTestId('agenda-day-2025-03-17'));
@@ -124,7 +156,7 @@ describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
 
 describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
   it('Gustavo abre trimestres e disciplinas e mantém tudo entre abas', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     await fireEvent.press(await screen.findByTestId('tab-boletim'));
     expect(screen.getByTestId('boletim-year-selector')).toHaveTextContent(
@@ -151,7 +183,7 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
   });
 
   it('o cabeçalho rola junto com o conteúdo (FR-010)', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     await fireEvent.press(await screen.findByTestId('tab-boletim'));
     const scroll = screen.getByTestId('shell-scroll');
@@ -160,7 +192,7 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
   });
 
   it('reabrir o app volta ao ano mais recente com tudo fechado', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     const { unmount } = await render(<App />);
     await fireEvent.press(await screen.findByTestId('tab-boletim'));
     await fireEvent.press(screen.getByTestId('boletim-trimester-1'));
@@ -172,7 +204,7 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
   });
 
   it('Rafael escolhe 2024 e o ano continua ao voltar da agenda (bônus)', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await render(<App />);
     await fireEvent.press(await screen.findByTestId('tab-boletim'));
     await fireEvent.press(screen.getByTestId('boletim-year-selector'));
@@ -189,7 +221,7 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
   });
 
   it('Joana só tem 2025', async () => {
-    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await gustavoComRafael();
     await storage.setItem(
       SELECTED_STUDENT_KEY,
       '{"responsavelId":1,"rm":12568}',
@@ -201,5 +233,97 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
       '2EM - 2025',
     );
     expect(screen.queryByTestId('boletim-year-2024')).toBeNull();
+  });
+});
+
+describe('App: seleção do aluno (005)', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('Gustavo sem lembrado vê a seleção sem FECHAR, cabeçalho ou rodapé e escolhe Rafael (FR-007, FR-009, FR-012)', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    expect(await screen.findByTestId('student-select')).toBeTruthy();
+    expect(screen.queryByTestId('student-select-close')).toBeNull();
+    expect(screen.queryByTestId('shell-header')).toBeNull();
+    expect(screen.queryByTestId('tab-agenda')).toBeNull();
+    await fireEvent.press(screen.getByTestId('student-card-12567'));
+    expect(await screen.findByTestId('header-student-name')).toHaveTextContent(
+      'RAFAEL',
+    );
+    expect(screen.getByTestId('page-title')).toHaveTextContent('AGENDA');
+    expect(await storage.getItem(SELECTED_STUDENT_KEY)).toContain('12567');
+  });
+
+  it('Adelaide vai direto à agenda de Bianca (FR-008)', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":2}');
+    await render(<App />);
+    expect(await screen.findByTestId('header-student-name')).toHaveTextContent(
+      'BIANCA',
+    );
+    expect(screen.queryByTestId('student-select')).toBeNull();
+  });
+
+  it('voltar do Android na seleção após o login encerra a sessão (FR-013)', async () => {
+    const voltar = capturarVoltar();
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    await screen.findByTestId('student-select');
+    await act(async () => voltar());
+    expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+    expect(await storage.getItem(SESSION_KEY)).toBeNull();
+  });
+
+  it('TROCAR PERFIL destaca o atual; FECHAR mantém aluno e aba (FR-003, FR-006)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    await fireEvent.press(screen.getByTestId('header-switch-profile'));
+    expect(await screen.findByTestId('student-card-12567')).toBeSelected();
+    await fireEvent.press(screen.getByTestId('student-select-close'));
+    await waitFor(() =>
+      expect(screen.queryByTestId('student-select')).toBeNull(),
+    );
+    expect(screen.getByTestId('header-student-name')).toHaveTextContent(
+      'RAFAEL',
+    );
+    expect(screen.getByTestId('page-title')).toHaveTextContent('BOLETIM');
+  });
+
+  it('voltar do Android com a tela aberta por TROCAR PERFIL equivale a FECHAR (FR-013)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('header-switch-profile'));
+    await screen.findByTestId('student-select');
+    // No Android, o voltar do sistema chega ao Modal como onRequestClose.
+    await fireEvent(screen.getByTestId('student-select-modal'), 'requestClose');
+    await waitFor(() =>
+      expect(screen.queryByTestId('student-select')).toBeNull(),
+    );
+    expect(screen.getByTestId('header-student-name')).toHaveTextContent(
+      'RAFAEL',
+    );
+    expect(await storage.getItem(SESSION_KEY)).not.toBeNull();
+  });
+
+  it('escolher Joana troca o cabeçalho, mantém a aba e reinicia dia e ano (FR-004, FR-005, SC-002, SC-003)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
+    await fireEvent.press(screen.getByTestId('agenda-day-2025-03-17'));
+    await fireEvent.press(screen.getByTestId('header-switch-profile'));
+    await fireEvent.press(await screen.findByTestId('student-card-12568'));
+    await waitFor(() =>
+      expect(screen.queryByTestId('student-select')).toBeNull(),
+    );
+    expect(screen.getByTestId('header-student-name')).toHaveTextContent(
+      'JOANA',
+    );
+    expect(screen.getByTestId('header-student-info')).toHaveTextContent(
+      '2EM - RM 12568 - Matutino',
+    );
+    expect(screen.getByTestId('page-title')).toHaveTextContent('AGENDA');
+    expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
+      '16 de março, domingo',
+    );
   });
 });

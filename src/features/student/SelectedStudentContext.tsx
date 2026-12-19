@@ -17,11 +17,13 @@ import {
 
 export type SelectedStudentState =
   | { status: 'loading' }
+  // Mais de um aluno e nenhum lembrado: a seleção abre após o login (005 FR-007).
+  | { status: 'escolhendo' }
   // aluno null: responsável sem alunos; o cabeçalho omite a linha do aluno.
   | { status: 'ready'; aluno: AlunoPublico | null };
 
 export type SelectedStudentAction =
-  | { type: 'RESTORED'; aluno: AlunoPublico | null }
+  | { type: 'RESTORED'; state: SelectedStudentState }
   | { type: 'SELECTED'; aluno: AlunoPublico };
 
 export function selectedStudentReducer(
@@ -30,6 +32,7 @@ export function selectedStudentReducer(
 ): SelectedStudentState {
   switch (action.type) {
     case 'RESTORED':
+      return action.state;
     case 'SELECTED':
       return { status: 'ready', aluno: action.aluno };
     default:
@@ -38,11 +41,20 @@ export function selectedStudentReducer(
 }
 
 /**
- * 1 aluno: ele (FR-008). Mais de um: o primeiro, provisório até a feature 005 trazer a tela de
- * seleção (FR-009, specs/002-cabecalho-rodape/research.md R11). Nenhum: null.
+ * Estado após a carga (specs/005-selecionar-aluno/research.md R4): lembrado ou único aluno →
+ * ready; mais de um sem lembrado → escolhendo; nenhum → ready com null.
  */
-export function selecaoInicial(alunos: AlunoPublico[]): AlunoPublico | null {
-  return alunos[0] ?? null;
+export function estadoInicial(
+  alunos: AlunoPublico[],
+  lembrado: AlunoPublico | null,
+): SelectedStudentState {
+  if (lembrado) {
+    return { status: 'ready', aluno: lembrado };
+  }
+  if (alunos.length > 1) {
+    return { status: 'escolhendo' };
+  }
+  return { status: 'ready', aluno: alunos[0] ?? null };
 }
 
 type SelectedStudentContextValue = {
@@ -68,12 +80,14 @@ export function SelectedStudentProvider({
     let active = true;
     (async () => {
       const lembrado = await restoreSelectedStudent(responsavel);
-      const aluno = lembrado ?? selecaoInicial(responsavel.alunos);
-      if (!lembrado && aluno) {
-        await saveSelectedStudent(responsavel.id, aluno.rm).catch(() => {});
+      const inicial = estadoInicial(responsavel.alunos, lembrado);
+      if (!lembrado && inicial.status === 'ready' && inicial.aluno) {
+        await saveSelectedStudent(responsavel.id, inicial.aluno.rm).catch(
+          () => {},
+        );
       }
       if (active) {
-        dispatch({ type: 'RESTORED', aluno });
+        dispatch({ type: 'RESTORED', state: inicial });
       }
     })();
     return () => {

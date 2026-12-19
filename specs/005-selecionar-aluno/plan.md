@@ -97,7 +97,7 @@ __tests__/                                  # testes novos (R7)
 | FR-004 | US1 c2 | SelectedStudentContext | T005, T006, T013 | `App.test.tsx` |
 | FR-005 | US1 c2 | AuthenticatedShell | T013, T014 | `App.test.tsx` |
 | FR-006 | US2 c1, c2 | AuthenticatedShell (Modal) | T012–T014 | `App.test.tsx` |
-| FR-007 | US3 c1, c2 | SelectedStudentContext, AuthenticatedShell | T005, T006, T010, T011 | `SelectedStudentContext.test.tsx`, `App.test.tsx` |
+| FR-007 | US3 c1, c2 | SelectedStudentContext, AuthenticatedShell | T005, T006, T010, T011 | `selectedStudent.test.ts`, `App.test.tsx` |
 | FR-008 | US3 c3 | SelectedStudentContext | T005, T006, T010 | `App.test.tsx` |
 | FR-009 | US1 c4 | AuthenticatedShell, Modal | T010, T011, T014 | `App.test.tsx` |
 | FR-010 | US1 c5 | StudentSelectScreen | T008, T016 | quickstart 3 e 10 |

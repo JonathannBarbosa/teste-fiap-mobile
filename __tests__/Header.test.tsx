@@ -5,23 +5,36 @@ import type { ResponsavelPublico } from '../src/features/auth/data/responsaveis'
 import Header from '../src/features/shell/Header';
 import { SelectedStudentProvider } from '../src/features/student/SelectedStudentContext';
 import { appStorage } from '../src/storage/appStorage';
+import { SELECTED_STUDENT_KEY } from '../src/features/student/selectedStudentStorage';
 import theme from '../src/theme/theme';
 import { adelaide, gustavo } from '../test/fixtures';
 
-beforeEach(() => appStorage.clear());
+beforeEach(async () => {
+  await appStorage.clear();
+  // Gustavo com Rafael lembrado: sem isso a seleção abre (005 FR-007).
+  await appStorage.setItem(
+    SELECTED_STUDENT_KEY,
+    '{"responsavelId":1,"rm":12567}',
+  );
+});
 
 async function renderHeader(
   responsavel: ResponsavelPublico,
   onSignOut = jest.fn(),
+  onTrocarPerfil = jest.fn(),
 ) {
   await render(
     <ThemeProvider theme={theme}>
       <SelectedStudentProvider responsavel={responsavel}>
-        <Header responsavel={responsavel} onSignOut={onSignOut} />
+        <Header
+          responsavel={responsavel}
+          onSignOut={onSignOut}
+          onTrocarPerfil={onTrocarPerfil}
+        />
       </SelectedStudentProvider>
     </ThemeProvider>,
   );
-  return onSignOut;
+  return { onSignOut, onTrocarPerfil };
 }
 
 describe('Header (FR-001, FR-002)', () => {
@@ -67,13 +80,11 @@ describe('Header (FR-001, FR-002)', () => {
 });
 
 describe('TROCAR PERFIL (FR-003, FR-009, SC-002)', () => {
-  it('aparece para Gustavo e não muda nada ao tocar', async () => {
-    await renderHeader(gustavo);
+  it('aparece para Gustavo e abre a seleção ao tocar (005)', async () => {
+    const { onTrocarPerfil } = await renderHeader(gustavo);
     await screen.findByTestId('header-student-name');
     await fireEvent.press(screen.getByTestId('header-switch-profile'));
-    expect(screen.getByTestId('header-student-name')).toHaveTextContent(
-      'RAFAEL',
-    );
+    expect(onTrocarPerfil).toHaveBeenCalledTimes(1);
   });
 
   it('não aparece para Adelaide', async () => {
@@ -85,7 +96,7 @@ describe('TROCAR PERFIL (FR-003, FR-009, SC-002)', () => {
 
 describe('SAIR (FR-004)', () => {
   it('aparece para os dois e chama onSignOut', async () => {
-    const onSignOut = await renderHeader(adelaide);
+    const { onSignOut } = await renderHeader(adelaide);
     await fireEvent.press(screen.getByTestId('header-sign-out'));
     expect(onSignOut).toHaveBeenCalledTimes(1);
   });
