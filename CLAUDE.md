@@ -59,8 +59,11 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - 006-splash-screen implementada (react-native-bootsplash 7.4.1; logo FIAP recortado do PNG até o
   export da "Capa", P1). 007-cenarios-de-erro implementada (sem alunos, sem agenda/boletim, JSON
   inválido), só por testes.
-- Em decisão: extra Firebase ou API própria (artefato "Dados do FIAP School"); seção de cobertura
   de testes no README.
+- 008-firebase implementada (2026-12-19): com `.env` usa Firebase Auth (e-mail/senha) e
+  Firestore (`responsaveis/{uid}`), sem `.env` volta ao JSON com CPF. Projeto `teste-fiap-aluno`,
+  seed `yarn seed` (gustavo@example.com / adelaide@example.com). Login por e-mail validado no
+  iPhone 17. Pendente: seção de cobertura de testes no README.
 - Próximo: rodada final: Android (003 T021, 004 T024, 005 T017), comparação com o Figma
   (001 T034, 002 T031, 003 T022, 004 T025, 005 T018) e entrega.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só

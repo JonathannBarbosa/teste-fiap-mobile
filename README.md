@@ -28,14 +28,61 @@ yarn lint
 yarn test
 ```
 
+## Dados: JSON ou Firebase
+
+O app escolhe a fonte de dados pelo arquivo `.env`:
+
+- **Sem `.env`** (padrão): dados de `docs/responsaveis.json` e login por CPF. Não precisa
+  configurar nada.
+- **Com `.env` preenchido**: Firebase Authentication (e-mail e senha) e Firestore, como o teste
+  permite. A sessão fica salva pelo próprio Firebase.
+
+### Configurar o Firebase
+
+1. Crie um projeto em https://console.firebase.google.com (o Google Analytics não é necessário).
+2. Em **Authentication → Método de login**, ative **E-mail/senha**.
+3. Em **Firestore Database**, crie o banco em modo de produção (região sugerida:
+   `southamerica-east1`).
+4. Em **Configurações do projeto → Seus apps**, registre um app **Web** (`</>`) e copie os
+   valores do `firebaseConfig`.
+5. Copie o exemplo e preencha com esses valores:
+   ```sh
+   cp .env.example .env
+   ```
+   O `.env` fica fora do git.
+6. Publique as regras de `firestore.rules` (cada responsável lê só o próprio documento), pelo
+   console (aba **Regras**) ou pelo CLI:
+   ```sh
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules --project <id-do-projeto>
+   ```
+7. Envie os dados do JSON para o Firebase (cria as contas e um documento por responsável em
+   `responsaveis/{uid}`, sem CPF e sem senha):
+   ```sh
+   yarn seed
+   ```
+8. Reinicie o Metro com cache limpo, porque o `.env` é lido na compilação:
+   ```sh
+   yarn start --reset-cache
+   ```
+
+Para voltar ao JSON, apague o `.env` e reinicie o Metro com `--reset-cache`.
+
 ## Credenciais de teste
 
-Os dados vêm de `docs/responsaveis.json`.
+Modo JSON (sem `.env`), dados de `docs/responsaveis.json`:
 
 | Responsável | CPF | Senha | Alunos |
 |---|---|---|---|
 | Gustavo | `969.294.560-04` | `123456` | Rafael e Joana |
 | Adelaide | `508.795.670-07` | `987654` | Bianca |
+
+Modo Firebase (contas criadas pelo `yarn seed`):
+
+| Responsável | E-mail | Senha |
+|---|---|---|
+| Gustavo | `gustavo@example.com` | `123456` |
+| Adelaide | `adelaide@example.com` | `987654` |
 
 ## Telas
 
@@ -79,6 +126,8 @@ Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 | `react-native-reanimated` + `react-native-worklets` | animações na UI thread |
 | `@react-native-async-storage/async-storage` | sessão persistida (só o id do responsável) |
 | `react-native-safe-area-context` | área segura (botão no rodapé) |
+| `firebase` | Auth e Firestore no modo Firebase (SDK JS, sem módulo nativo) |
+| `react-native-dotenv` (dev) | lê a config do Firebase do `.env` |
 | `@testing-library/react-native` (dev) | testes de componente |
 
 Fonte Montserrat Regular, Medium e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
