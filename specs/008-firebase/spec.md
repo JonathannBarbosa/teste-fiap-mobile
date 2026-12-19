@@ -20,6 +20,12 @@ Comparação das opções: artefato "Dados do FIAP School".
   dos responsáveis são criados só no seed do Firebase (o JSON do teste não é alterado).
 - Q: Projeto Firebase? → A: o responsável do projeto cria e passa a configuração; ela fica num
   `.env` local, fora do git.
+- Q: Permitir os dois tipos de login? → A: sim, CPF e e-mail, escolhidos por um seletor
+  "CPF | E-MAIL" acima do campo (acréscimo ao Figma autorizado pelo dono do projeto). Por
+  segurança, sem consulta CPF → e-mail antes do login: cada responsável tem duas contas no Auth
+  (o e-mail dele e um e-mail interno derivado do CPF), com a mesma senha e os mesmos dados.
+- Q: Reforços de segurança? → A: cadastro público desligado no Auth e Firestore só leitura para
+  o app; quem grava é só o seed, com credencial de administrador local.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -58,8 +64,10 @@ Comparação das opções: artefato "Dados do FIAP School".
 
 ## Requisitos *(obrigatório)*
 
-- **FR-001**: Com Firebase, o login DEVE pedir e-mail e senha; o campo e-mail substitui o campo CPF
-  na mesma posição e estilo do Figma, sem máscara, com teclado de e-mail.
+- **FR-001**: Com Firebase, o login DEVE aceitar CPF e senha ou e-mail e senha. Um seletor
+  "CPF | E-MAIL" acima do campo escolhe o tipo (CPF por padrão, como no Figma). No tipo e-mail, o
+  campo fica na mesma posição e estilo, sem máscara, com teclado de e-mail. Sem Firebase, só CPF
+  e o seletor não aparece.
 - **FR-002**: A autenticação DEVE usar o Firebase Authentication (e-mail e senha).
 - **FR-003**: Responsável, alunos, agenda e boletim DEVEM vir do Cloud Firestore, no mesmo formato
   do JSON do teste, e passar pela mesma validação.
@@ -72,6 +80,10 @@ Comparação das opções: artefato "Dados do FIAP School".
 - **FR-008**: Falha de rede DEVE mostrar uma mensagem, sem o app fechar.
 - **FR-009**: As regras do Firestore DEVEM deixar cada responsável ler só os próprios dados.
 - **FR-010**: Configuração do Firebase só no `.env`, que NÃO DEVE ir para o git.
+- **FR-011**: O login por CPF NÃO DEVE consultar dado algum antes de autenticar: o CPF vira o
+  e-mail interno `<cpf>@cpf.fiapschool.app` e entra no Firebase Auth com a senha digitada.
+- **FR-012**: O app NÃO DEVE gravar no Firestore (regras só leitura) e o cadastro público de
+  contas DEVE ficar desligado; o seed usa credencial de administrador que fica só na máquina local.
 
 ## Critérios de Sucesso *(obrigatório)*
 

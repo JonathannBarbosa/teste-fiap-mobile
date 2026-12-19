@@ -5,6 +5,7 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -21,7 +22,7 @@ import PrimaryButton from '../../../components/PrimaryButton';
 import Text from '../../../components/Text';
 import UnderlineField from '../../../components/UnderlineField';
 import type { Theme } from '../../../theme/theme';
-import { entrar, modoDados } from '../data/dataSource';
+import { entrar, modoDados, type TipoLogin } from '../data/dataSource';
 import { isValidEmail } from '../domain/email';
 import { formatCpf, onlyDigits } from '../domain/cpf';
 import { useAuth } from '../state/AuthContext';
@@ -49,7 +50,10 @@ export default function LoginScreen() {
   const theme = useTheme<Theme>();
   const { signIn } = useAuth();
   // Modo firebase: login por e-mail (008 FR-004); modo json: CPF (001).
-  const porEmail = modoDados() === 'firebase';
+  // Com Firebase, o seletor "CPF | E-MAIL" escolhe o tipo (008 FR-001); sem Firebase, só CPF.
+  const comSeletor = modoDados() === 'firebase';
+  const [tipo, setTipo] = useState<TipoLogin>('cpf');
+  const porEmail = comSeletor && tipo === 'email';
   const [cpf, setCpf] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -99,7 +103,9 @@ export default function LoginScreen() {
     submitting.current = true;
     setStatus('loading');
     try {
-      const result = await entrar(porEmail ? email : cpf, senha);
+      const result = porEmail
+        ? await entrar('email', email, senha)
+        : await entrar('cpf', cpf, senha);
       if (result.ok) {
         setSenha('');
         await signIn(result.responsavel);
@@ -144,7 +150,49 @@ export default function LoginScreen() {
           </Animated.View>
 
           <Animated.View entering={enter(1)}>
-            <Box marginTop="logoToField">
+            {comSeletor ? (
+              <Box
+                flexDirection="row"
+                justifyContent="center"
+                marginTop="m"
+                accessibilityRole="tablist"
+              >
+                {(['cpf', 'email'] as const).map((opcao, i) => (
+                  <React.Fragment key={opcao}>
+                    {i > 0 ? (
+                      <Text
+                        variant="label"
+                        color="textDisabled"
+                        accessible={false}
+                        importantForAccessibility="no"
+                        accessibilityElementsHidden
+                      >
+                        {'  |  '}
+                      </Text>
+                    ) : null}
+                    <Pressable
+                      testID={`login-tipo-${opcao}`}
+                      accessibilityRole="tab"
+                      accessibilityState={{ selected: tipo === opcao }}
+                      disabled={status === 'loading'}
+                      onPress={() => {
+                        setTipo(opcao);
+                        setStatus('idle');
+                      }}
+                      hitSlop={12}
+                    >
+                      <Text
+                        variant="label"
+                        color={tipo === opcao ? 'primary' : 'textPrimary'}
+                      >
+                        {opcao === 'cpf' ? 'CPF' : 'E-MAIL'}
+                      </Text>
+                    </Pressable>
+                  </React.Fragment>
+                ))}
+              </Box>
+            ) : null}
+            <Box marginTop={comSeletor ? 'm' : 'logoToField'}>
               {porEmail ? (
                 <UnderlineField
                   testID="login-email"

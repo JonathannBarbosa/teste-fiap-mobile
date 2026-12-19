@@ -1,36 +1,43 @@
-import { FIREBASE_PROJECT_ID } from '@env';
 import { authenticate, type AuthResult } from '../domain/authenticate';
+import { isValidCpf } from '../domain/cpf';
+import { emailDoCpf } from '../domain/email';
 import type { ResponsavelPublico } from './responsaveis';
+import { modoDados } from './modo';
 
-export type ModoDados = 'firebase' | 'json';
-
-/**
- * Firebase quando o .env tem a config; senão o JSON do teste com login por CPF
- * (specs/008-firebase research R8).
- */
-export function modoDados(): ModoDados {
-  return FIREBASE_PROJECT_ID ? 'firebase' : 'json';
-}
+export { modoDados } from './modo';
+export type { ModoDados } from './modo';
 
 // O SDK do Firebase só é carregado no modo firebase.
-const firebase = () => import('./firebase');
+const firebase = (): typeof import('./firebase') => require('./firebase');
 
-/** E-mail no modo firebase, CPF (só dígitos) no modo json. */
+export type TipoLogin = 'cpf' | 'email';
+
+/**
+ * CPF (só dígitos) ou e-mail. No modo json só existe CPF. No modo firebase, o CPF vira o e-mail
+ * interno da conta de CPF (FR-011).
+ */
 export async function entrar(
+  tipo: TipoLogin,
   identificador: string,
   senha: string,
 ): Promise<AuthResult> {
-  if (modoDados() === 'firebase') {
-    return (await firebase()).entrar(identificador, senha);
+  if (modoDados() === 'json') {
+    return authenticate(identificador, senha);
   }
-  return authenticate(identificador, senha);
+  if (tipo === 'cpf') {
+    if (!isValidCpf(identificador)) {
+      return { ok: false, reason: 'invalid_credentials' };
+    }
+    return firebase().entrar(emailDoCpf(identificador), senha);
+  }
+  return firebase().entrar(identificador, senha);
 }
 
 /** Só o modo firebase restaura por aqui; o modo json usa a sessão local da 001. */
 export async function restaurarFirebase(): Promise<ResponsavelPublico | null> {
-  return (await firebase()).restaurar();
+  return firebase().restaurar();
 }
 
 export async function sairFirebase(): Promise<void> {
-  await (await firebase()).sair();
+  await firebase().sair();
 }

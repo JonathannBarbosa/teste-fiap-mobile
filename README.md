@@ -34,8 +34,18 @@ O app escolhe a fonte de dados pelo arquivo `.env`:
 
 - **Sem `.env`** (padrão): dados de `docs/responsaveis.json` e login por CPF. Não precisa
   configurar nada.
-- **Com `.env` preenchido**: Firebase Authentication (e-mail e senha) e Firestore, como o teste
-  permite. A sessão fica salva pelo próprio Firebase.
+- **Com `.env` preenchido**: Firebase Authentication e Firestore. O login aceita CPF ou e-mail,
+  escolhidos no seletor "CPF | E-MAIL" (acréscimo ao Figma). A sessão fica salva pelo Firebase.
+
+Segurança no modo Firebase:
+
+- O login por CPF não consulta nada antes de autenticar: o CPF vira um e-mail interno
+  (`<cpf>@cpf.fiapschool.app`), que é uma segunda conta do mesmo responsável, com a mesma senha.
+  Assim não existe consulta pública de CPF para e-mail.
+- Cada conta só lê o próprio documento, e o app nunca grava (`firestore.rules`).
+- O cadastro público de contas fica desligado; só o seed cria contas, com o login de
+  administrador do Firebase CLI, que fica só na sua máquina.
+- As senhas dos dados de teste (`123456`, `987654`) são fracas e servem só para teste.
 
 ### Configurar o Firebase
 
@@ -50,14 +60,14 @@ O app escolhe a fonte de dados pelo arquivo `.env`:
    cp .env.example .env
    ```
    O `.env` fica fora do git.
-6. Publique as regras de `firestore.rules` (cada responsável lê só o próprio documento), pelo
-   console (aba **Regras**) ou pelo CLI:
+6. Entre no Firebase CLI com a conta dona do projeto e publique as regras de `firestore.rules`:
    ```sh
    npx firebase-tools login
    npx firebase-tools deploy --only firestore:rules --project <id-do-projeto>
    ```
-7. Envie os dados do JSON para o Firebase (cria as contas e um documento por responsável em
-   `responsaveis/{uid}`, sem CPF e sem senha):
+7. Envie os dados do JSON para o Firebase. O seed usa o login do passo 6, cria as contas (e-mail
+   e CPF de cada responsável), grava um documento por conta em `responsaveis/{uid}`, sem CPF e sem
+   senha, e desliga o cadastro público de contas. Pode rodar de novo quando quiser:
    ```sh
    yarn seed
    ```
@@ -77,12 +87,12 @@ Modo JSON (sem `.env`), dados de `docs/responsaveis.json`:
 | Gustavo | `969.294.560-04` | `123456` | Rafael e Joana |
 | Adelaide | `508.795.670-07` | `987654` | Bianca |
 
-Modo Firebase (contas criadas pelo `yarn seed`):
+Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
 
-| Responsável | E-mail | Senha |
-|---|---|---|
-| Gustavo | `gustavo@example.com` | `123456` |
-| Adelaide | `adelaide@example.com` | `987654` |
+| Responsável | CPF | E-mail | Senha |
+|---|---|---|---|
+| Gustavo | `969.294.560-04` | `gustavo@example.com` | `123456` |
+| Adelaide | `508.795.670-07` | `adelaide@example.com` | `987654` |
 
 ## Telas
 

@@ -31,6 +31,10 @@ async function renderLogin() {
   );
 }
 
+async function escolherEmail() {
+  await fireEvent.press(screen.getByTestId('login-tipo-email'));
+}
+
 async function preencher(email: string, senha: string) {
   await fireEvent.changeText(screen.getByTestId('login-email'), email);
   await fireEvent.changeText(screen.getByTestId('login-senha'), senha);
@@ -38,10 +42,34 @@ async function preencher(email: string, senha: string) {
 
 beforeEach(() => jest.clearAllMocks());
 
-describe('login por e-mail no modo firebase (008 FR-004)', () => {
+describe('seletor CPF | E-MAIL no modo firebase (008 FR-001)', () => {
+  it('começa em CPF, como no Figma', async () => {
+    await renderLogin();
+    expect(screen.getByTestId('login-cpf')).toBeTruthy();
+    expect(screen.getByTestId('login-tipo-cpf')).toBeSelected();
+    expect(screen.getByTestId('login-tipo-email')).not.toBeSelected();
+  });
+
+  it('entra por CPF com o CPF só em dígitos', async () => {
+    mockedEntrar.mockResolvedValue({ ok: true, responsavel: gustavo });
+    await renderLogin();
+    await fireEvent.changeText(
+      screen.getByTestId('login-cpf'),
+      '969.294.560-04',
+    );
+    await fireEvent.changeText(screen.getByTestId('login-senha'), '123456');
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('login-submit'));
+    });
+    expect(mockedEntrar).toHaveBeenCalledWith('cpf', '96929456004', '123456');
+  });
+});
+
+describe('login por e-mail no modo firebase (008 FR-001, FR-004)', () => {
   it('mostra E-MAIL no lugar de CPF, com teclado de e-mail', async () => {
     await renderLogin();
-    expect(screen.getByText('E-MAIL')).toBeTruthy();
+    await escolherEmail();
+    expect(screen.getByTestId('login-tipo-email')).toBeSelected();
     expect(screen.queryByTestId('login-cpf')).toBeNull();
     expect(screen.getByTestId('login-email').props.keyboardType).toBe(
       'email-address',
@@ -51,6 +79,7 @@ describe('login por e-mail no modo firebase (008 FR-004)', () => {
 
   it('só habilita o botão com e-mail válido e senha', async () => {
     await renderLogin();
+    await escolherEmail();
     await preencher('gustavo@', '123456');
     expect(screen.getByTestId('login-submit')).toBeDisabled();
     await preencher('gustavo@example.com', '123456');
@@ -60,11 +89,16 @@ describe('login por e-mail no modo firebase (008 FR-004)', () => {
   it('entra com e-mail e senha', async () => {
     mockedEntrar.mockResolvedValue({ ok: true, responsavel: gustavo });
     await renderLogin();
+    await escolherEmail();
     await preencher('gustavo@example.com', '123456');
     await act(async () => {
       await fireEvent.press(screen.getByTestId('login-submit'));
     });
-    expect(mockedEntrar).toHaveBeenCalledWith('gustavo@example.com', '123456');
+    expect(mockedEntrar).toHaveBeenCalledWith(
+      'email',
+      'gustavo@example.com',
+      '123456',
+    );
     expect(mockSignIn).toHaveBeenCalledWith(gustavo);
   });
 
@@ -74,6 +108,7 @@ describe('login por e-mail no modo firebase (008 FR-004)', () => {
       reason: 'invalid_credentials',
     });
     await renderLogin();
+    await escolherEmail();
     await preencher('gustavo@example.com', 'errada');
     await act(async () => {
       await fireEvent.press(screen.getByTestId('login-submit'));
@@ -86,6 +121,7 @@ describe('login por e-mail no modo firebase (008 FR-004)', () => {
   it('falha de rede mostra "Sem conexão. Tente novamente." (FR-008)', async () => {
     mockedEntrar.mockResolvedValue({ ok: false, reason: 'network' });
     await renderLogin();
+    await escolherEmail();
     await preencher('gustavo@example.com', '123456');
     await act(async () => {
       await fireEvent.press(screen.getByTestId('login-submit'));
