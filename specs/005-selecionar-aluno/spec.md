@@ -10,6 +10,15 @@
 alunos (`docs/requisitos.md`, "Telas autenticadas > 3. Tela de Escolha dos alunos do
 responsável") e campo `alunos` em `docs/responsaveis.json`.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Quando a tela abre logo após o login (sem tela autenticada anterior), o que "FECHAR" faz?
+  → A: "FECHAR" não aparece nesse caso; o responsável precisa escolher um aluno. No Android, o
+  voltar do sistema nessa tela encerra a sessão e leva ao login (equivale a "SAIR"). Aberta por
+  "TROCAR PERFIL", "FECHAR" aparece e o voltar do Android equivale a "FECHAR".
+
 ## Cenários de Usuário e Testes *(obrigatório)*
 
 ### História de Usuário 1 - Escolher o aluno a acompanhar (Prioridade: P1)
@@ -46,6 +55,8 @@ com o mesmo aluno.
 
 1. **Dado** que abri a tela por "TROCAR PERFIL" na agenda, **Quando** toco em "FECHAR",
    **Então** volto à agenda com o mesmo aluno selecionado (FR-006).
+2. **Dado** que abri a tela por "TROCAR PERFIL" no Android, **Quando** uso o voltar do sistema,
+   **Então** o efeito é o mesmo de "FECHAR" (FR-006).
 
 ---
 
@@ -66,6 +77,10 @@ abre a agenda.
    de Rafael (FR-007).
 3. **Dado** que entrei como Adelaide (uma aluna), **Quando** o login termina, **Então** vejo a
    agenda de Bianca, sem passar por esta tela (FR-008).
+4. **Dado** que estou na seleção após o login, **Quando** vejo a tela, **Então** "FECHAR" não
+   aparece e nenhum cartão está destacado (FR-012).
+5. **Dado** que estou na seleção após o login no Android, **Quando** uso o voltar do sistema,
+   **Então** a sessão é encerrada e vejo o login (FR-013).
 
 ---
 
@@ -78,7 +93,7 @@ abre a agenda.
 
 ### Requisitos Funcionais
 
-- **FR-001**: A tela DEVE exibir "FECHAR" com o ícone de fechar e o texto "Escolha o perfil que
+- **FR-001**: A tela DEVE exibir "FECHAR" (exceto no caso de FR-012) com o ícone de fechar e o texto "Escolha o perfil que
   você quer visualizar", conforme o Figma.
 - **FR-002**: A tela DEVE listar um cartão por aluno vinculado, com o nome completo (primeiro
   nome e sobrenome) em maiúsculas e a linha "<turma> - RM <rm> - <período>".
@@ -94,6 +109,11 @@ abre a agenda.
   rodapé.
 - **FR-010**: A entrada e a saída da tela e a lista de cartões DEVEM ser animadas.
 - **FR-011**: A tela DEVE reproduzir o Figma (frame "Mudança de aluno").
+- **FR-012**: QUANDO a tela for aberta logo após o login, "FECHAR" NÃO DEVE aparecer e nenhum
+  cartão DEVE estar destacado (ainda não há aluno selecionado).
+- **FR-013**: QUANDO a tela for aberta logo após o login, o voltar do sistema no Android DEVE
+  encerrar a sessão e levar ao login, como "SAIR" (feature 002, FR-004). Aberta por
+  "TROCAR PERFIL", o voltar do sistema DEVE equivaler a "FECHAR".
 
 ### Entidades Principais
 
@@ -111,7 +131,7 @@ abre a agenda.
 
 ## Premissas
 
-- Após o login, "FECHAR" não tem tela anterior autenticada para onde voltar; nesse momento o
-  botão leva à agenda com o primeiro aluno da lista. A refinar na validação em emulador.
+- Após o login, "FECHAR" é escondido (FR-012); o Figma mostra só a tela aberta por
+  "TROCAR PERFIL". Decisão de 2026-12-19 (Clarifications).
 - Destaque do cartão selecionado: borda conforme o Figma, onde o cartão de Rafael aparece
   destacado.

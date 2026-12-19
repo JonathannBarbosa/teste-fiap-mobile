@@ -94,5 +94,5 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 | 001-login | implementada, validada em iOS e Android |
 | 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
 | 003-agenda | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
-| 004-boletim | implementada (validação no iOS, Android e comparação com o Figma pendentes) |
+| 004-boletim | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
 | 005-selecionar-aluno | spec em revisão |

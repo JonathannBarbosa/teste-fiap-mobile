@@ -54,8 +54,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   `width`/`height`: usar `useTheme().sizes`.
 - 004-boletim implementada (2026-12-19): ano, trimestres, notas e faltas; a tela inteira rola
   (cabeçalho incluso), só o rodapé fixo. Medidas do PNG 1:1 (research R1/R8 da 004). Pendentes:
-  T023 (validação no iPhone 17), T024 (Android), T025 (comparação com o Figma, glifo "°"),
+  validada no iPhone 17. T024 (Android), T025 (comparação com o Figma, glifo "°"),
   P1 (exportar seta) e P2 (fontes e raios estimados).
-- Próximo: validar 004 no iPhone 17; depois decidir "FECHAR" da 005 e seguir o fluxo dela.
+- 005: "FECHAR" escondido após o login, voltar do Android = SAIR (clarify 2026-12-19). Próximo: plan da 005.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.
