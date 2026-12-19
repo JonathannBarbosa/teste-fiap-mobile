@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useTheme } from '@shopify/restyle';
 import Box from '../../components/Box';
@@ -13,22 +13,21 @@ const LESSONS_FADE_MS = 200;
  * Aulas do dia (FR-002, FR-003, FR-009). Medidas do PNG 1:1 do Figma
  * (specs/003-agenda/research.md R1, R8): primeira aula 24 abaixo do seletor, marcador a 16 da
  * borda do seletor, horário 11 depois do marcador, disciplina 8 abaixo, 16 entre aulas.
+ * Sem rolagem própria: a casca rola a tela inteira (specs/004-boletim/research.md R5).
  */
 export default function LessonList({ aulas }: { aulas: Aula[] }) {
   const { sizes, spacing } = useTheme<Theme>();
   return (
     <Animated.View
-      style={styles.fill}
       entering={FadeIn.duration(LESSONS_FADE_MS).reduceMotion(
         ReduceMotion.System,
       )}
     >
-      <ScrollView
+      <View
         testID="agenda-lessons"
-        contentContainerStyle={{
+        style={{
           paddingTop: spacing.screenPadding,
           paddingHorizontal: spacing.screenPadding + spacing.s,
-          paddingBottom: spacing.s,
         }}
       >
         {aulas.map((aula, index) => (
@@ -57,9 +56,7 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
             </Box>
           </Box>
         ))}
-      </ScrollView>
+      </View>
     </Animated.View>
   );
 }
-
-const styles = { fill: { flex: 1 } } as const;

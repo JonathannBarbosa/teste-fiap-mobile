@@ -20,7 +20,25 @@ export type DiaAgenda = {
   aulas: Aula[];
 };
 
-/** Dados do aluno usados pela casca e pela agenda; o boletim fica para a feature 004. */
+export type ResultadoDisciplina = {
+  nome: string;
+  nota: number | null;
+  faltas: number | null;
+};
+
+export type Trimestre = {
+  trimestre: number;
+  disciplinas: ResultadoDisciplina[];
+};
+
+/** Boletim de um ano (004-boletim data-model). */
+export type BoletimAnual = {
+  ano: string;
+  turma: string;
+  trimestres: Trimestre[];
+};
+
+/** Dados do aluno usados pela casca, pela agenda e pelo boletim. */
 export type AlunoPublico = {
   rm: number;
   primeiroNome: string;
@@ -28,6 +46,7 @@ export type AlunoPublico = {
   turma: string;
   periodo: string;
   agenda: DiaAgenda[];
+  boletim: BoletimAnual[];
 };
 
 /** Dados expostos à UI: nunca contém senha nem CPF (FR-010). */
@@ -67,6 +86,46 @@ function isDiaAgenda(value: unknown): boolean {
   return isIsoDate(d.dia) && Array.isArray(d.aulas) && d.aulas.every(isAula);
 }
 
+function isDisciplina(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const d = value as Record<string, unknown>;
+  const notaOk =
+    d.nota === null ||
+    (typeof d.nota === 'number' && d.nota >= 0 && d.nota <= 10);
+  const faltasOk =
+    d.faltas === null ||
+    (Number.isInteger(d.faltas) && (d.faltas as number) >= 0);
+  return isNonEmptyString(d.nome) && notaOk && faltasOk;
+}
+
+function isTrimestre(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const t = value as Record<string, unknown>;
+  return (
+    (t.trimestre === 1 || t.trimestre === 2 || t.trimestre === 3) &&
+    Array.isArray(t.disciplinas) &&
+    t.disciplinas.every(isDisciplina)
+  );
+}
+
+function isBoletimAnual(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const b = value as Record<string, unknown>;
+  return (
+    typeof b.ano === 'string' &&
+    /^\d{4}$/.test(b.ano) &&
+    isNonEmptyString(b.turma) &&
+    Array.isArray(b.trimestres) &&
+    b.trimestres.every(isTrimestre)
+  );
+}
+
 function isAluno(value: unknown): boolean {
   if (typeof value !== 'object' || value === null) {
     return false;
@@ -79,7 +138,9 @@ function isAluno(value: unknown): boolean {
     isNonEmptyString(a.turma) &&
     isNonEmptyString(a.periodo) &&
     Array.isArray(a.agenda) &&
-    a.agenda.every(isDiaAgenda)
+    a.agenda.every(isDiaAgenda) &&
+    Array.isArray(a.boletim) &&
+    a.boletim.every(isBoletimAnual)
   );
 }
 
@@ -133,6 +194,18 @@ export function toPublico(r: Responsavel): ResponsavelPublico {
         aulas: d.aulas.map(aula => ({
           horario: aula.horario,
           disciplina: aula.disciplina,
+        })),
+      })),
+      boletim: a.boletim.map(b => ({
+        ano: b.ano,
+        turma: b.turma,
+        trimestres: b.trimestres.map(t => ({
+          trimestre: t.trimestre,
+          disciplinas: t.disciplinas.map(d => ({
+            nome: d.nome,
+            nota: d.nota,
+            faltas: d.faltas,
+          })),
         })),
       })),
     })),

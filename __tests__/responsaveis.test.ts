@@ -1,5 +1,5 @@
 import { findById, toPublico } from '../src/features/auth/data/responsaveis';
-import { adelaide, bianca, gustavo, rafael } from '../test/fixtures';
+import { adelaide, bianca, gustavo, joana, rafael } from '../test/fixtures';
 
 describe('toPublico com alunos (data-model 002 e 003)', () => {
   it('Gustavo tem Rafael e Joana; Adelaide tem Bianca', () => {
@@ -7,10 +7,10 @@ describe('toPublico com alunos (data-model 002 e 003)', () => {
     expect(toPublico(findById(2)!)).toEqual(adelaide);
   });
 
-  it('não expõe CPF, senha nem boletim', () => {
+  it('não expõe CPF nem senha', () => {
     const publico = toPublico(findById(1)!);
     const json = JSON.stringify(publico);
-    for (const campo of ['cpf', 'senha', 'boletim']) {
+    for (const campo of ['cpf', 'senha']) {
       expect(json).not.toContain(`"${campo}"`);
     }
   });
@@ -48,5 +48,36 @@ describe('agenda do aluno (003-agenda data-model)', () => {
       horario: '13:15 - 14:00',
       disciplina: 'Língua Portuguesa',
     });
+  });
+});
+
+describe('boletim do aluno (004-boletim data-model)', () => {
+  it('Rafael tem 2025 (7EF) e 2024 (6EF); Joana e Bianca só 2025', () => {
+    expect(rafael.boletim.map(b => `${b.turma} - ${b.ano}`)).toEqual([
+      '7EF - 2025',
+      '6EF - 2024',
+    ]);
+    expect(joana.boletim.map(b => b.ano)).toEqual(['2025']);
+    expect(bianca.boletim.map(b => b.ano)).toEqual(['2025']);
+  });
+
+  it('Rafael 2025: 1º trimestre começa por Língua Portuguesa 9.5 / 0; 2º e 3º sem notas', () => {
+    const [t1, t2, t3] = rafael.boletim[0].trimestres;
+    expect(t1.disciplinas[0]).toEqual({
+      nome: 'Língua Portuguesa',
+      nota: 9.5,
+      faltas: 0,
+    });
+    for (const t of [t2, t3]) {
+      expect(
+        t.disciplinas.every(d => d.nota === null && d.faltas === null),
+      ).toBe(true);
+    }
+  });
+
+  it('Bianca tem 11 disciplinas no 1º trimestre e 12 nos demais', () => {
+    expect(bianca.boletim[0].trimestres.map(t => t.disciplinas.length)).toEqual(
+      [11, 12, 12],
+    );
   });
 });

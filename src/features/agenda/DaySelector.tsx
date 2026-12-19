@@ -17,8 +17,7 @@ import { formatDia } from './dates';
 const LIST_FADE_MS = 200;
 const CHEVRON_MS = 200;
 
-// Recorte opaco do PNG do Figma, já turquesa sobre #262626: sem tintColor
-// (specs/003-agenda/research.md R2, R8; P1).
+// Seta do PNG do Figma sem fundo, pintada com tintColor (specs/004-boletim/research.md R2; P1).
 const chevron = require('../../assets/images/chevron-down.png');
 
 type Props = {
@@ -29,7 +28,7 @@ type Props = {
 
 /** Seletor de dia com a lista dos dias da agenda (FR-004 a FR-006, research R1 e R5). */
 export default function DaySelector({ dias, dia, onChange }: Props) {
-  const { sizes, spacing } = useTheme<Theme>();
+  const { colors, sizes, spacing } = useTheme<Theme>();
   const [aberto, setAberto] = useState(false);
   const giro = useSharedValue(0);
 
@@ -68,6 +67,7 @@ export default function DaySelector({ dias, dia, onChange }: Props) {
           <Animated.Image
             source={chevron}
             accessible={false}
+            tintColor={colors.primary}
             style={[
               { width: sizes.chevronWidth, height: sizes.chevronHeight },
               chevronStyle,

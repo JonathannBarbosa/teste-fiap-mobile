@@ -2,7 +2,8 @@ import { createTheme } from '@shopify/restyle';
 
 // Tokens extraídos do Figma: página "Login" (specs/001-login/research.md R1) e casca
 // autenticada (specs/002-cabecalho-rodape/research.md R1); agenda medida no PNG 1:1 da página
-// "Aulas" (specs/003-agenda/research.md R1, R8).
+// "Aulas" (specs/003-agenda/research.md R1, R8) e boletim no PNG 1:1 da página "Boletim"
+// (specs/004-boletim/research.md R1, R8).
 const palette = {
   black: '#000000',
   white: '#FFFFFF',
@@ -10,6 +11,7 @@ const palette = {
   gray777: '#777777',
   gray525: '#525252',
   gray262: '#262626',
+  gray4D: '#4D4D4D',
 };
 
 const fonts = {
@@ -28,6 +30,7 @@ const theme = createTheme({
     lineInactive: palette.gray525,
     tabBarBackground: palette.gray262,
     surface: palette.gray262,
+    card: palette.gray4D,
   },
   spacing: {
     none: 0,
@@ -49,10 +52,21 @@ const theme = createTheme({
     markerGap: 11,
     emptyIllustrationTop: 30,
     emptyTextTop: 24,
+    // Boletim (specs/004-boletim/research.md R1; P3 aprovada).
+    cardInset: 12,
+    yearListInset: 19,
+    subjectInset: 14,
+    contentBottom: 32,
+    subjectListTop: 6,
+    gradeLineGap: 4,
+    gradeBottom: 9,
+    gradeValueGap: 14,
   },
   borderRadii: {
     none: 0,
     s: 8,
+    // Estimado no PNG (specs/004-boletim/research.md R8).
+    card: 6,
   },
   sizes: {
     fieldHeight: 96,
@@ -74,6 +88,8 @@ const theme = createTheme({
     chevronHeight: 8,
     emptyIllustrationWidth: 324,
     emptyIllustrationHeight: 194,
+    trimesterHeight: 90,
+    subjectRowHeight: 37,
   },
   fonts,
   breakpoints: {},
@@ -174,6 +190,26 @@ const theme = createTheme({
       lineHeight: 24,
       color: 'textPrimary' as const,
       textAlign: 'center' as const,
+    },
+    // Boletim: fontes e pesos estimados no PNG, provisórios até P2
+    // (specs/004-boletim/research.md R8).
+    trimesterLabel: {
+      fontFamily: fonts.bold,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'primary' as const,
+    },
+    subjectName: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 15,
+      color: 'textPrimary' as const,
+    },
+    grade: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 15,
+      color: 'textPrimary' as const,
     },
     tabLabel: {
       fontFamily: fonts.bold,

@@ -1,0 +1,57 @@
+import type { AlunoPublico, BoletimAnual } from '../auth/data/responsaveis';
+
+/**
+ * Estado do boletim guardado na casca: vale só para o aluno do `rm`. `abertos` tem as chaves
+ * `t<n>` (trimestre) e `t<n>:<i>` (disciplina de índice `i`) (specs/004-boletim/research.md R4).
+ */
+export type EstadoBoletim = {
+  rm: number;
+  ano: string;
+  abertos: string[];
+} | null;
+
+export type BoletimEfetivo = { ano: string; abertos: string[] };
+
+/** `9.5` → "9,5", `8` → "8,0", `null` → "-" (FR-006, FR-007). */
+export function formatNota(nota: number | null): string {
+  return nota === null ? '-' : nota.toFixed(1).replace('.', ',');
+}
+
+export function formatFaltas(faltas: number | null): string {
+  return faltas === null ? '-' : String(faltas);
+}
+
+/** "1° TRIMESTRE": sinal de grau, como no PNG do Figma (research R3). */
+export function rotuloTrimestre(numero: number): string {
+  return `${numero}\u00B0 TRIMESTRE`;
+}
+
+export function rotuloAno(boletim: BoletimAnual): string {
+  return `${boletim.turma} - ${boletim.ano}`;
+}
+
+/** Anos do mais recente ao mais antigo (FR-008). */
+export function anosDoAluno(aluno: AlunoPublico): BoletimAnual[] {
+  return [...aluno.boletim].sort((a, b) => Number(b.ano) - Number(a.ano));
+}
+
+export function boletimEfetivo(
+  estado: EstadoBoletim,
+  aluno: AlunoPublico | null,
+): BoletimEfetivo | null {
+  if (!aluno) {
+    return null;
+  }
+  const anos = anosDoAluno(aluno);
+  if (anos.length === 0) {
+    return null;
+  }
+  if (
+    estado &&
+    estado.rm === aluno.rm &&
+    anos.some(b => b.ano === estado.ano)
+  ) {
+    return { ano: estado.ano, abertos: estado.abertos };
+  }
+  return { ano: anos[0].ano, abertos: [] };
+}

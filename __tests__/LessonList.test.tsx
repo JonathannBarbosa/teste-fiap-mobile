@@ -25,12 +25,12 @@ describe('LessonList (FR-002, FR-003, FR-009)', () => {
     expect(screen.queryByTestId(`agenda-lesson-${aulas.length}`)).toBeNull();
   });
 
-  it('a lista fica num contêiner rolável', async () => {
+  it('a lista não tem rolagem própria: rola com a tela (FR-009 da 003)', async () => {
     await render(
       <ThemeProvider theme={theme}>
         <LessonList aulas={aulasDoDia(rafael.agenda, '2025-03-17')} />
       </ThemeProvider>,
     );
-    expect(screen.getByTestId('agenda-lessons').type).toBe('RCTScrollView');
+    expect(screen.getByTestId('agenda-lessons').type).toBe('View');
   });
 });

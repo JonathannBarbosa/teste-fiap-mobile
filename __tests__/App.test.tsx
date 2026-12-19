@@ -3,7 +3,12 @@
  */
 
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react-native';
 import App from '../App';
 import { SESSION_KEY } from '../src/features/auth/session/sessionStorage';
 import { SELECTED_STUDENT_KEY } from '../src/features/student/selectedStudentStorage';
@@ -114,5 +119,87 @@ describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
     expect(screen.getByTestId('agenda-lesson-0')).toHaveTextContent(
       '13:15 - 14:00Língua Portuguesa',
     );
+  });
+});
+
+describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
+  it('Gustavo abre trimestres e disciplinas e mantém tudo entre abas', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    expect(screen.getByTestId('boletim-year-selector')).toHaveTextContent(
+      '7EF - 2025',
+    );
+    await fireEvent.press(screen.getByTestId('boletim-trimester-1'));
+    await fireEvent.press(screen.getByTestId('boletim-subject-1-0'));
+    expect(screen.getByTestId('boletim-grade-1-0')).toHaveTextContent(
+      'Nota:9,5',
+    );
+    expect(screen.getByTestId('boletim-absences-1-0')).toHaveTextContent(
+      'Faltas:0',
+    );
+    await fireEvent.press(screen.getByTestId('boletim-trimester-2'));
+    await fireEvent.press(screen.getByTestId('boletim-subject-2-0'));
+    expect(screen.getByTestId('boletim-grade-2-0')).toHaveTextContent('Nota:-');
+    expect(screen.getByTestId('boletim-grade-1-0')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('tab-agenda'));
+    await fireEvent.press(screen.getByTestId('tab-boletim'));
+    expect(screen.getByTestId('boletim-grade-1-0')).toHaveTextContent(
+      'Nota:9,5',
+    );
+    expect(screen.getByTestId('boletim-grade-2-0')).toBeTruthy();
+  });
+
+  it('o cabeçalho rola junto com o conteúdo (FR-010)', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    const scroll = screen.getByTestId('shell-scroll');
+    expect(within(scroll).getByTestId('shell-header')).toBeTruthy();
+    expect(within(scroll).queryByTestId('tab-boletim')).toBeNull();
+  });
+
+  it('reabrir o app volta ao ano mais recente com tudo fechado', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    const { unmount } = await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    await fireEvent.press(screen.getByTestId('boletim-trimester-1'));
+    await unmount();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    expect(screen.getByTestId('boletim-trimester-1')).toBeCollapsed();
+    expect(screen.queryByTestId('boletim-subject-1-0')).toBeNull();
+  });
+
+  it('Rafael escolhe 2024 e o ano continua ao voltar da agenda (bônus)', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    await fireEvent.press(screen.getByTestId('boletim-year-selector'));
+    await fireEvent.press(screen.getByTestId('boletim-year-2024'));
+    expect(screen.getByTestId('boletim-year-selector')).toHaveTextContent(
+      '6EF - 2024',
+    );
+    expect(screen.getByTestId('boletim-trimester-1')).toBeCollapsed();
+    await fireEvent.press(screen.getByTestId('tab-agenda'));
+    await fireEvent.press(screen.getByTestId('tab-boletim'));
+    expect(screen.getByTestId('boletim-year-selector')).toHaveTextContent(
+      '6EF - 2024',
+    );
+  });
+
+  it('Joana só tem 2025', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await storage.setItem(
+      SELECTED_STUDENT_KEY,
+      '{"responsavelId":1,"rm":12568}',
+    );
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    await fireEvent.press(screen.getByTestId('boletim-year-selector'));
+    expect(screen.getByTestId('boletim-year-list')).toHaveTextContent(
+      '2EM - 2025',
+    );
+    expect(screen.queryByTestId('boletim-year-2024')).toBeNull();
   });
 });

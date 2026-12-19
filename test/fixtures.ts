@@ -1,20 +1,29 @@
 import data from '../docs/responsaveis.json';
 import type {
   AlunoPublico,
+  BoletimAnual,
   DiaAgenda,
   ResponsavelPublico,
 } from '../src/features/auth/data/responsaveis';
 
-// Espelho de docs/responsaveis.json sem CPF, senha e boletim. A agenda vem do próprio JSON.
-function agendaDe(rm: number): DiaAgenda[] {
+// Espelho de docs/responsaveis.json sem CPF e senha. Agenda e boletim vêm do próprio JSON.
+function alunoDoJson(rm: number) {
   for (const r of data) {
     for (const a of r.alunos) {
       if (a.rm === rm) {
-        return a.agenda;
+        return a;
       }
     }
   }
   throw new Error(`aluno ${rm} fora do JSON`);
+}
+
+function agendaDe(rm: number): DiaAgenda[] {
+  return alunoDoJson(rm).agenda;
+}
+
+function boletimDe(rm: number): BoletimAnual[] {
+  return alunoDoJson(rm).boletim as BoletimAnual[];
 }
 export const rafael: AlunoPublico = {
   rm: 12567,
@@ -23,6 +32,7 @@ export const rafael: AlunoPublico = {
   turma: '7EF',
   periodo: 'Matutino',
   agenda: agendaDe(12567),
+  boletim: boletimDe(12567),
 };
 
 export const joana: AlunoPublico = {
@@ -32,6 +42,7 @@ export const joana: AlunoPublico = {
   turma: '2EM',
   periodo: 'Matutino',
   agenda: agendaDe(12568),
+  boletim: boletimDe(12568),
 };
 
 export const bianca: AlunoPublico = {
@@ -41,6 +52,7 @@ export const bianca: AlunoPublico = {
   turma: '1EF',
   periodo: 'Tarde',
   agenda: agendaDe(13752),
+  boletim: boletimDe(13752),
 };
 
 export const gustavo: ResponsavelPublico = {
