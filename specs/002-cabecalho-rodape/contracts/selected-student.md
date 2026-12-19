@@ -14,7 +14,7 @@ function useSelectedStudent(): {
 
 function selecaoInicial(alunos: AlunoPublico[]): AlunoPublico | null;
 // 1 aluno: ele (FR-008). Mais de um: o primeiro (FR-009, provisório até a 005).
-// Lista vazia: null; o cabeçalho omite a linha do aluno.
+// Lista vazia: null; o estado fica `ready` com `aluno: null` e o cabeçalho omite a linha do aluno.
 
 // src/features/student/selectedStudentStorage.ts
 function saveSelectedStudent(responsavelId: number, rm: number): Promise<void>;

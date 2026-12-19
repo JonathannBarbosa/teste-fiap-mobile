@@ -20,7 +20,7 @@ Troca `quantidadeAlunos` por `alunos: AlunoPublico[]`. Continua sem `cpf` e `sen
 
 ```text
 { status: 'loading' }
-{ status: 'ready', aluno: AlunoPublico }
+{ status: 'ready', aluno: AlunoPublico | null }   // null: responsável sem alunos
 ```
 
 Ações: `RESTORED(aluno)`, `SELECTED(aluno)`.

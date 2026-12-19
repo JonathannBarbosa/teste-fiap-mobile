@@ -51,7 +51,7 @@ e R3).
 | IV. Performance e animação | OK. Reanimated, ≤ 400 ms, `ReduceMotion.System` (R6). |
 | V. Qualidade | OK. Testes de reducer, armazenamento, cabeçalho, rodapé e fluxo do app (R10). |
 | VI. Segurança | OK. Persiste só `responsavelId` e `rm`; apagado ao sair (R4). |
-| VII. Simplicidade | OK. Navegação por estado (R3); ícones em PNG com `tintColor`, sem `react-native-svg` (R2). |
+| VII. Simplicidade | OK. Navegação por estado (R3, ADR 0002); ícones em PNG com `tintColor`, sem `react-native-svg` (R2). |
 
 Pós-design: sem violações. Sem itens em Complexity Tracking.
 

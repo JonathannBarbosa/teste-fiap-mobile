@@ -75,7 +75,7 @@ O responsável com mais de um aluno acessa a tela de seleção pelo cabeçalho.
 2. **Dado** que entrei como Adelaide, **Quando** vejo o cabeçalho, **Então** não existe o botão
    "TROCAR PERFIL" (FR-003).
 3. **Dado** que vejo "TROCAR PERFIL", **Quando** toco nele, **Então** abre a tela de seleção de
-   aluno (FR-003).
+   aluno (FR-003). *Adiado para a feature 005: até lá o botão aparece sem ação (FR-009).*
 
 ---
 
@@ -127,6 +127,8 @@ O responsável encerra a sessão pelo cabeçalho.
   DEVE exibir a tela de seleção de aluno antes das telas de aulas e boletim (fluxo detalhado na
   feature de seleção de aluno). Até a feature 005 existir, o sistema DEVE selecionar
   provisoriamente o primeiro aluno da lista, e "TROCAR PERFIL" (FR-003) DEVE aparecer sem ação.
+- **FR-010**: A troca de aba no rodapé e a atualização dos dados do aluno no cabeçalho DEVEM
+  ser animadas.
 - **FR-011**: O sistema DEVE lembrar o último aluno selecionado por responsável e, ao reabrir o
   app com sessão válida, exibir as telas autenticadas com esse aluno.
 - **FR-012**: QUANDO o responsável sair (FR-004), o sistema DEVE apagar a seleção de aluno
@@ -134,8 +136,6 @@ O responsável encerra a sessão pelo cabeçalho.
 - **FR-013**: Até as features 003 e 004 serem implementadas, as telas de aulas e boletim DEVEM
   exibir apenas o título ("AGENDA" e "BOLETIM", conforme o Figma) entre o cabeçalho e o rodapé.
   Esta feature substitui a tela provisória pós-login (`docs/adr/0001-destino-provisorio-pos-login.md`).
-- **FR-010**: A troca de aba no rodapé e a atualização dos dados do aluno no cabeçalho DEVEM
-  ser animadas.
 
 ### Entidades Principais
 

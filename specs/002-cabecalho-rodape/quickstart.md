@@ -28,4 +28,5 @@ yarn jest
 | 8 | Fechar e reabrir o app | tela de login |
 | 9 | Entrar como Adelaide | "Olá, ADELAIDE", "BIANCA", "1EF - RM 13752 - Tarde"; sem "TROCAR PERFIL" |
 | 10 | Ativar "Reduzir movimento" e trocar de aba | troca sem animação |
-| 11 | Comparar com `docs/figma/aulas.png` e `docs/figma/boletim.png` | cabeçalho, título e rodapé batem |
+| 11 | Gravar a tela (iOS: `xcrun simctl io booted recordVideo`) e trocar de aba; contar os quadros entre o toque e a mudança de cor | resposta visual em até 100 ms (SC-004) |
+| 12 | Comparar com `docs/figma/aulas.png` e `docs/figma/boletim.png` | cabeçalho, título e rodapé batem |

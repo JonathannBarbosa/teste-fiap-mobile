@@ -27,7 +27,7 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 **Objetivo**: fonte e ícones disponíveis nas duas plataformas.
 
 - [ ] T001 [P] Baixar `Montserrat-Bold.ttf` do repositório JulietaUla/Montserrat (mesma origem da 001) para `src/assets/fonts/Montserrat-Bold.ttf` e rodar `npx react-native-asset` (atualiza `ios/FiapSchool/Info.plist`, `ios/FiapSchool.xcodeproj/project.pbxproj`, `android/app/src/main/assets/fonts/` e os `link-assets-manifest.json`) (research R5)
-- [ ] T002 [P] Obter os SVGs do Figma dos ícones do rodapé (nó 3:180: `calendar-symbol-svgrepo-com 1` e `check-file-svgrepo-com 1`) e rasterizar, sem alterar o desenho, para `src/assets/images/icon-agenda.png`, `icon-agenda@2x.png`, `icon-agenda@3x.png`, `icon-boletim.png`, `icon-boletim@2x.png`, `icon-boletim@3x.png` (24 pt de altura; ícone do calendário mantém a proporção 21,43 × 24), em branco opaco sobre fundo transparente para servir de máscara ao `tintColor`. Ferramenta de rasterização em pasta temporária, sem entrar no `package.json` (research R2, P1)
+- [ ] T002 [P] Rasterizar, sem alterar o desenho, os SVGs do Figma já salvos em `docs/figma/icons/calendar.svg` e `docs/figma/icons/check-file.svg` (nó 3:180) com `npx --yes sharp-cli` rodado numa pasta temporária, para `src/assets/images/icon-agenda.png`, `icon-agenda@2x.png`, `icon-agenda@3x.png`, `icon-boletim.png`, `icon-boletim@2x.png`, `icon-boletim@3x.png` (24 pt de altura; ícone do calendário mantém a proporção 21,43 × 24), fundo transparente; a cor original não importa porque o `tintColor` pinta todo pixel opaco. Ferramenta de rasterização em pasta temporária, sem entrar no `package.json` (research R2, P1)
 - [ ] T003 Verificar que `yarn ios --simulator "iPhone 17"` compila com a fonte nova (sem mudança de dependência nativa nesta feature)
 
 **Checkpoint**: fonte e PNGs no projeto; build iOS ok.
@@ -39,16 +39,16 @@ App RN único na raiz: código em `src/`, testes em `__tests__/`, config na raiz
 **Objetivo**: tokens, dados do aluno, estado do aluno selecionado e a casca vazia no lugar da
 tela provisória.
 
-- [ ] T004 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens da 001: paleta `gray262` `#262626`; cor `tabBarBackground`; fonte `bold: 'Montserrat-Bold'`; espaçamentos `xxs` 4, `xs` 8, `tabIconTop` 11, `s` 16, `actionGap` 24, `titleTop` 64; tamanhos `actionsBarHeight` 48, `tabBarHeight` 64, `tabIcon` 24, `actionIcon` 10, `headerLogoWidth` 100, `headerLogoHeight` 16, `touchTarget` 44; variantes de texto `action` (Regular 12, branco), `greeting` (Regular 24, branco, centro), `greetingName` (Bold 24), `studentName` (Medium 16, branco, centro), `studentInfo` (Regular 16, branco, centro), `pageTitle` (Bold 20, `primary`, centro; provisório até P2), `tabLabel` (Bold 10, centro) (research R1)
+- [ ] T004 Adicionar ao tema em `src/theme/theme.ts`, sem tocar nos tokens da 001: paleta `gray262` `#262626`; cor `tabBarBackground`; fonte `bold: 'Montserrat-Bold'`; espaçamentos `xxs` 4, `xs` 8, `tabIconTop` 11, `s` 16, `actionGap` 24, `titleTop` 64; tamanhos `actionsBarHeight` 48, `tabBarHeight` 64, `tabIcon` 24, `actionIcon` 10, `headerLogoWidth` 100, `headerLogoHeight` 16, `touchTarget` 44; variantes de texto `action` (Regular 12, branco), `greeting` (Regular 24, branco, centro), `greetingName` (Bold 24), `studentName` (Medium 16, branco, centro), `studentInfo` (Regular 16, branco, centro), `pageTitle` (Bold 20, `primary`, centro; provisório até P2, ADR 0002), `tabLabel` (Bold 10, centro) (research R1)
 - [ ] T005 [P] Teste de `toPublico` com alunos em `__tests__/responsaveis.test.ts`: Gustavo devolve 2 alunos (Rafael 12567 7EF Matutino; Joana 12568 2EM Matutino), Adelaide 1 (Bianca 13752 1EF Tarde); nenhum objeto tem `cpf`, `senha`, `agenda` ou `boletim`
 - [ ] T006 Em `src/features/auth/data/responsaveis.ts`: tipo `AlunoPublico` (`rm`, `primeiroNome`, `sobrenome`, `turma`, `periodo`), validação dos alunos em `isResponsavel`, e `ResponsavelPublico.alunos: AlunoPublico[]` no lugar de `quantidadeAlunos`; ajustar usos de `quantidadeAlunos` em `src/` e `__tests__/` (data-model)
 - [ ] T007 [P] Testes de `selectedStudentStorage` em `__tests__/selectedStudentStorage.test.ts`: salvar grava só `{"responsavelId","rm"}` na chave `alunoSelecionado`; restaurar devolve o aluno válido; JSON quebrado, outro responsável ou `rm` fora da lista devolve `null` e apaga a chave; `clearSelectedStudent` apaga (contrato selected-student)
 - [ ] T008 Implementar `src/features/student/selectedStudentStorage.ts` com `saveSelectedStudent`, `restoreSelectedStudent` (nunca lança) e `clearSelectedStudent`, no mesmo banco `fiap-school` da sessão (research R4)
-- [ ] T009 [P] Testes de `selectedStudentReducer` e `selecaoInicial` em `__tests__/selectedStudent.test.ts`: `loading` → `ready` em `RESTORED`; `SELECTED` troca o aluno; `selecaoInicial` com 1 aluno devolve ele (FR-008), com 2 devolve o primeiro (FR-009 provisório), com 0 devolve `null`
+- [ ] T009 [P] Testes de `selectedStudentReducer` e `selecaoInicial` em `__tests__/selectedStudent.test.ts`: `loading` → `ready` em `RESTORED`; `SELECTED` troca o aluno; `selecaoInicial` com 1 aluno devolve ele (FR-008), com 2 devolve o primeiro (FR-009 provisório), com 0 devolve `null` e o estado fica `ready` com `aluno: null`
 - [ ] T010 Implementar `src/features/student/SelectedStudentContext.tsx`: `selectedStudentReducer`, `selecaoInicial`, `SelectedStudentProvider` (restaura na montagem; sem lembrança válida usa `selecaoInicial` e salva), `useSelectedStudent` com `select` (salva e despacha) (contrato selected-student, FR-008, FR-009, FR-011)
 - [ ] T011 Em `src/features/auth/state/AuthContext.tsx`, `signOut` passa a chamar `clearSession` e `clearSelectedStudent` antes de `SIGNED_OUT`; atualizar `__tests__/authReducer.test.ts` ou criar caso em `__tests__/App.test.tsx` que confirma as duas chaves apagadas (FR-012)
 - [ ] T012 Criar `src/features/shell/AuthenticatedShell.tsx` (fundo preto, área segura superior preta, conteúdo flexível) e trocar em `App.tsx` o `AuthenticatedPlaceholderScreen` por `SelectedStudentProvider` + `AuthenticatedShell`; remover `src/features/provisional/` e os casos de placeholder em `__tests__/App.test.tsx` (research R9, FR-013)
-- [ ] T013 Atualizar `docs/adr/0001-destino-provisorio-pos-login.md`: status "substituída pela feature 002-cabecalho-rodape (2026-12-19)"
+- [ ] T013 [P] Conferir `docs/adr/0002-casca-autenticada-provisoria.md` (navegação por estado, seleção provisória, valores provisórios de P2) e atualizar `docs/adr/0001-destino-provisorio-pos-login.md`: status "substituída pela feature 002-cabecalho-rodape (2026-12-19)"
 
 **Checkpoint**: `yarn tsc --noEmit` e `yarn jest` passam; após o login o app mostra a casca vazia.
 
@@ -64,12 +64,12 @@ tela provisória.
 
 ### Testes da US1
 
-- [ ] T014 [P] [US1] Testes de `Header` em `__tests__/Header.test.tsx` com `SelectedStudentProvider` e storage mockado: textos de Gustavo e de Adelaide em maiúsculas nos testIDs `header-greeting`, `header-student-name`, `header-student-info`; com lista de alunos vazia, a linha do aluno não existe (FR-001, FR-002, Casos de Borda)
+- [ ] T014 [P] [US1] Testes de `Header` em `__tests__/Header.test.tsx` com `SelectedStudentProvider` e storage mockado: textos de Gustavo e de Adelaide em maiúsculas nos testIDs `header-greeting`, `header-student-name`, `header-student-info`; com lista de alunos vazia, a linha do aluno não existe; com primeiro nome longo, a saudação continua em uma linha (FR-001, FR-002, Casos de Borda)
 
 ### Implementação da US1
 
 - [ ] T015 [US1] Criar `src/features/shell/HeaderActions.tsx` com a barra "Ações": altura `actionsBarHeight`, logo `src/assets/images/logo.png` em `headerLogoWidth` × `headerLogoHeight` a `s` da esquerda e do topo; lado direito reservado para as ações (preenchido em US3 e US4) (research R1, FR-007)
-- [ ] T016 [US1] Criar `src/features/shell/Header.tsx`: `HeaderActions`; "Olá, " (`greeting`) + primeiro nome (`greetingName`) com `numberOfLines={1}` a `s` abaixo da barra; nome do aluno (`studentName`) e linha "<turma> - RM <rm> - <período>" (`studentInfo`) com o espaçamento do Figma (R1); bloco do aluno com `key={rm}` e `entering={FadeIn.duration(300).reduceMotion(ReduceMotion.System)}` (FR-002, FR-010)
+- [ ] T016 [US1] Criar `src/features/shell/Header.tsx`: `HeaderActions`; "Olá, " (`greeting`) + primeiro nome (`greetingName`) com `numberOfLines={1}` e `adjustsFontSizeToFit` a `s` abaixo da barra; nome do aluno (`studentName`) e linha "<turma> - RM <rm> - <período>" (`studentInfo`) com o espaçamento do Figma (R1); bloco do aluno com `key={rm}` e `entering={FadeIn.duration(300).reduceMotion(ReduceMotion.System)}` (FR-002, FR-010)
 - [ ] T017 [US1] Montar `Header` no topo de `src/features/shell/AuthenticatedShell.tsx` com `testID="shell-header"`, usando `useAuth` e `useSelectedStudent`
 
 **Checkpoint**: Header aparece certo para os dois responsáveis; US1 testável sozinha.
@@ -129,7 +129,7 @@ em AGENDA volta.
 
 ### Implementação da US4
 
-- [ ] T027 [US4] Em `src/features/shell/HeaderActions.tsx`, botão "SAIR" (`action`, `accessibilityRole="button"`, `hitSlop` até `touchTarget`, `testID="header-sign-out"`) na borda direita a `s`, com `actionGap` de "TROCAR PERFIL" quando ele existir; `onPress` chama `signOut` sem aguardar no handler (padrão da 001). Ícone 10 × 10 ao lado só quando P2 entregar o SVG; até lá, só o texto (FR-004, research R7)
+- [ ] T027 [US4] Em `src/features/shell/HeaderActions.tsx`, botão "SAIR" (`action`, `accessibilityRole="button"`, `hitSlop` até `touchTarget`, `testID="header-sign-out"`) na borda direita a `s`, com `actionGap` de "TROCAR PERFIL" quando ele existir; `onPress` chama `signOut` sem aguardar no handler (padrão da 001). Ícone 10 × 10 ao lado só quando P2 entregar o SVG; até lá, só o texto (FR-004, research R7, ADR 0002)
 
 **Checkpoint**: todas as histórias funcionam juntas.
 
@@ -138,9 +138,9 @@ em AGENDA volta.
 ## Fase 7: Polimento e verificação
 
 - [ ] T028 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; corrigir o que falhar
-- [ ] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando
+- [ ] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a medição de SC-004 (passo 11)
 - [ ] T030 Executar o mesmo roteiro no emulador Android (inclui inset inferior do rodapé com edge-to-edge)
-- [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; registrar diferenças e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
+- [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da ADR 0002 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
 - [ ] T032 [P] Atualizar `README.md` (telas autenticadas, troca de aba, aluno lembrado) e a seção "Estado atual" do `CLAUDE.md`
 
 ---
