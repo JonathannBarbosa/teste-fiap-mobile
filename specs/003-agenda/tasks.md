@@ -95,10 +95,10 @@ provisórios só os de research R8 e das pendências P1 a P3 do plano.
 ## Fase 6: Polimento e verificação
 
 - [X] T019 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test`; corrigir o que falhar
-- [ ] T020 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo o passo 11 (lista em até 300 ms, SC-004)
+- [X] T020 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo o passo 11 (lista em até 300 ms, SC-004)
 - [ ] T021 Executar o mesmo roteiro no emulador Android (`yarn android --active-arch-only`)
 - [ ] T022 Comparar os três estados com `docs/figma/aulas.png`; obrigatório antes do merge: conferir valores de research R8 e P3, e trocar os recortes pelo export do Figma quando P1 chegar
-- [ ] T023 [P] Atualizar `README.md` (agenda) e a seção "Estado atual" do `CLAUDE.md`
+- [X] T023 [P] Atualizar `README.md` (agenda) e a seção "Estado atual" do `CLAUDE.md`
 
 ---
 

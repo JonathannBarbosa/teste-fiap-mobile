@@ -29,7 +29,7 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 
 ## Estado atual (2026-12-19)
 
-- Feito: constitution v1.1.0; specs aprovadas 001-login, 002-cabecalho-rodape, 003-agenda,
+- Feito: constitution v1.2.0 (sem ADRs; decisões no research.md de cada feature); specs aprovadas 001-login, 002-cabecalho-rodape, 003-agenda,
   004-boletim; scaffold RN 0.89 com SPM; ambiente iOS e Android instalado.
 - 001-login implementado e validado no iPhone 17 e no emulador Android (2026-12-19).
   Pendentes: T034 (comparação com o Figma) e visual do carregamento no botão (indicador ou
@@ -47,6 +47,11 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   login. Ainda não aprovada.
 - Extra adiado: ícone para ver a senha (implementação no commit b3bb8f4).
 - Pendente: avaliar remoção de `ios/Podfile` (o tooling SPM usa CocoaPods do Gemfile).
-- Próximo: `/speckit-plan` da 003-agenda.
+- 003-agenda implementada e validada no iPhone 17 (2026-12-19). Medidas do PNG 1:1 do Figma
+  (research R8 da 003). Pendentes: T021 (Android), T022 (comparação com o Figma, incluindo a
+  lista de dias aberta), P1 (exportar ilustração "Sem aulas" e seta do seletor), P2 (fontes
+  estimadas) e P3 (recuo 40 e lista sobre as aulas). Restyle não resolve tokens de `sizes` em
+  `width`/`height`: usar `useTheme().sizes`.
+- Próximo: `/speckit-clarify` da 004-boletim.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.
