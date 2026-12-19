@@ -11,4 +11,4 @@
 - [X] T009 `scripts/seed-firebase.mjs` e `yarn seed` (R6)
 - [X] T010 `firestore.rules` (R5)
 - [X] T011 README: passo a passo do Firebase (criar projeto, Auth e-mail/senha, Firestore, regras, `.env`, `yarn seed`, rodar)
-- [ ] T012 `tsc`, `lint`, `jest`; validar no iPhone 17 com o projeto real (quickstart)
+- [X] T012 `tsc`, `lint`, `jest`; validar no iPhone 17 com o projeto real (quickstart)
