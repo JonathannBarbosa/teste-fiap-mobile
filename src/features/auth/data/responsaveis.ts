@@ -9,13 +9,25 @@ export type Responsavel = {
   alunos: AlunoPublico[];
 };
 
-/** Dados do aluno usados pela casca; agenda e boletim ficam para as features 003 e 004. */
+export type Aula = {
+  horario: string;
+  disciplina: string;
+};
+
+/** Um dia da agenda: data ISO `AAAA-MM-DD` e aulas na ordem dos dados (003-agenda data-model). */
+export type DiaAgenda = {
+  dia: string;
+  aulas: Aula[];
+};
+
+/** Dados do aluno usados pela casca e pela agenda; o boletim fica para a feature 004. */
 export type AlunoPublico = {
   rm: number;
   primeiroNome: string;
   sobrenome: string;
   turma: string;
   periodo: string;
+  agenda: DiaAgenda[];
 };
 
 /** Dados expostos à UI: nunca contém senha nem CPF (FR-010). */
@@ -30,6 +42,31 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
 }
 
+function isAula(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const a = value as Record<string, unknown>;
+  return isNonEmptyString(a.horario) && isNonEmptyString(a.disciplina);
+}
+
+function isIsoDate(value: unknown): boolean {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+function isDiaAgenda(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const d = value as Record<string, unknown>;
+  return isIsoDate(d.dia) && Array.isArray(d.aulas) && d.aulas.every(isAula);
+}
+
 function isAluno(value: unknown): boolean {
   if (typeof value !== 'object' || value === null) {
     return false;
@@ -40,7 +77,9 @@ function isAluno(value: unknown): boolean {
     isNonEmptyString(a.primeiroNome) &&
     isNonEmptyString(a.sobrenome) &&
     isNonEmptyString(a.turma) &&
-    isNonEmptyString(a.periodo)
+    isNonEmptyString(a.periodo) &&
+    Array.isArray(a.agenda) &&
+    a.agenda.every(isDiaAgenda)
   );
 }
 
@@ -89,6 +128,13 @@ export function toPublico(r: Responsavel): ResponsavelPublico {
       sobrenome: a.sobrenome,
       turma: a.turma,
       periodo: a.periodo,
+      agenda: a.agenda.map(d => ({
+        dia: d.dia,
+        aulas: d.aulas.map(aula => ({
+          horario: aula.horario,
+          disciplina: aula.disciplina,
+        })),
+      })),
     })),
   };
 }

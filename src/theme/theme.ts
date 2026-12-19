@@ -1,7 +1,8 @@
 import { createTheme } from '@shopify/restyle';
 
 // Tokens extraídos do Figma: página "Login" (specs/001-login/research.md R1) e casca
-// autenticada (specs/002-cabecalho-rodape/research.md R1).
+// autenticada (specs/002-cabecalho-rodape/research.md R1); agenda medida no PNG 1:1 da página
+// "Aulas" (specs/003-agenda/research.md R1, R8).
 const palette = {
   black: '#000000',
   white: '#FFFFFF',
@@ -26,6 +27,7 @@ const theme = createTheme({
     textDisabled: palette.gray777,
     lineInactive: palette.gray525,
     tabBarBackground: palette.gray262,
+    surface: palette.gray262,
   },
   spacing: {
     none: 0,
@@ -41,6 +43,16 @@ const theme = createTheme({
     xl: 48,
     logoToField: 80,
     logoTop: 100,
+    // Agenda (specs/003-agenda/research.md R1).
+    screenPadding: 24,
+    dayListGap: 8,
+    markerGap: 11,
+    emptyIllustrationTop: 30,
+    emptyTextTop: 47,
+  },
+  borderRadii: {
+    none: 0,
+    s: 8,
   },
   sizes: {
     fieldHeight: 96,
@@ -55,6 +67,13 @@ const theme = createTheme({
     headerLogoWidth: 100,
     headerLogoHeight: 16,
     touchTarget: 44,
+    selectorHeight: 45,
+    dayRowHeight: 36,
+    lessonMarker: 6,
+    chevronWidth: 14,
+    chevronHeight: 8,
+    emptyIllustrationWidth: 290,
+    emptyIllustrationHeight: 172,
   },
   fonts,
   breakpoints: {},
@@ -127,6 +146,33 @@ const theme = createTheme({
       fontSize: 20,
       lineHeight: 24,
       color: 'primary' as const,
+      textAlign: 'center' as const,
+    },
+    // Agenda: fontes e pesos estimados pela altura dos glifos no PNG, provisórios até P2
+    // (specs/003-agenda/research.md R8).
+    selector: {
+      fontFamily: fonts.regular,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'textPrimary' as const,
+    },
+    lessonTime: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 15,
+      color: 'textPrimary' as const,
+    },
+    lessonSubject: {
+      fontFamily: fonts.medium,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'textPrimary' as const,
+    },
+    emptyDay: {
+      fontFamily: fonts.regular,
+      fontSize: 20,
+      lineHeight: 24,
+      color: 'textPrimary' as const,
       textAlign: 'center' as const,
     },
     tabLabel: {

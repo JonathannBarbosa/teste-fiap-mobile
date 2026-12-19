@@ -4,8 +4,9 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import TabBar from '../src/features/shell/TabBar';
 import theme from '../src/theme/theme';
 
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default,
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
 );
 
 async function renderTabBar(aba: 'agenda' | 'boletim', onChange = jest.fn()) {

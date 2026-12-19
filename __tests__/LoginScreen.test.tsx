@@ -8,8 +8,9 @@ import { authenticate } from '../src/features/auth/domain/authenticate';
 import type { AuthResult } from '../src/features/auth/domain/authenticate';
 import { gustavo } from '../test/fixtures';
 
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default,
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
 );
 
 jest.mock('../src/features/auth/domain/authenticate', () => ({
@@ -86,7 +87,8 @@ describe('LoginScreen - US1', () => {
     const focus = jest.spyOn(TextInput.prototype, 'focus');
     const senhaFocused = () =>
       focus.mock.contexts.some(
-        c => (c as { props: { testID?: string } }).props.testID === 'login-senha',
+        c =>
+          (c as { props: { testID?: string } }).props.testID === 'login-senha',
       );
     try {
       await renderLogin();

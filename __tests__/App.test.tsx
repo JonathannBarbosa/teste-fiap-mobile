@@ -9,8 +9,9 @@ import { SESSION_KEY } from '../src/features/auth/session/sessionStorage';
 import { SELECTED_STUDENT_KEY } from '../src/features/student/selectedStudentStorage';
 import { appStorage as storage } from '../src/storage/appStorage';
 
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default,
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
 );
 
 beforeEach(() => storage.clear());
@@ -33,9 +34,7 @@ describe('App: abas (FR-005, FR-013)', () => {
   it('AGENDA ao entrar; troca para BOLETIM e volta', async () => {
     await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
     await render(<App />);
-    expect(await screen.findByTestId('page-title')).toHaveTextContent(
-      'AGENDA',
-    );
+    expect(await screen.findByTestId('page-title')).toHaveTextContent('AGENDA');
     await fireEvent.press(screen.getByTestId('tab-boletim'));
     expect(screen.getByTestId('page-title')).toHaveTextContent('BOLETIM');
     await fireEvent.press(screen.getByTestId('tab-agenda'));
@@ -70,6 +69,50 @@ describe('App: SAIR e aluno lembrado (FR-004, FR-011, FR-012, SC-003)', () => {
     );
     expect(screen.getByTestId('header-student-info')).toHaveTextContent(
       '2EM - RM 12568 - Matutino',
+    );
+  });
+});
+
+describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
+  it('Gustavo começa no dia 16 sem aulas, escolhe 17 e mantém o dia entre abas', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    await render(<App />);
+    expect(await screen.findByTestId('agenda-day-selector')).toHaveTextContent(
+      '16 de março, domingo',
+    );
+    expect(screen.getByTestId('agenda-empty')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('agenda-day-selector'));
+    await fireEvent.press(screen.getByTestId('agenda-day-2025-03-17'));
+    expect(screen.getByTestId('agenda-lesson-0')).toHaveTextContent(
+      '07:15 - 08:00Matemática I',
+    );
+    await fireEvent.press(screen.getByTestId('tab-boletim'));
+    expect(screen.queryByTestId('agenda-day-selector')).toBeNull();
+    await fireEvent.press(screen.getByTestId('tab-agenda'));
+    expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
+      '17 de março, segunda-feira',
+    );
+  });
+
+  it('reabrir o app volta ao dia inicial', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
+    const { unmount } = await render(<App />);
+    await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
+    await fireEvent.press(screen.getByTestId('agenda-day-2025-03-17'));
+    await unmount();
+    await render(<App />);
+    expect(await screen.findByTestId('agenda-day-selector')).toHaveTextContent(
+      '16 de março, domingo',
+    );
+  });
+
+  it('Adelaide vê Bianca em 17/03 começando por Língua Portuguesa às 13:15', async () => {
+    await storage.setItem(SESSION_KEY, '{"responsavelId":2}');
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
+    await fireEvent.press(screen.getByTestId('agenda-day-2025-03-17'));
+    expect(screen.getByTestId('agenda-lesson-0')).toHaveTextContent(
+      '13:15 - 14:00Língua Portuguesa',
     );
   });
 });

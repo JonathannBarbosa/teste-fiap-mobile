@@ -1,4 +1,8 @@
-import { formatCpf, isValidCpf, onlyDigits } from '../src/features/auth/domain/cpf';
+import {
+  formatCpf,
+  isValidCpf,
+  onlyDigits,
+} from '../src/features/auth/domain/cpf';
 import responsaveis from '../docs/responsaveis.json';
 
 describe('onlyDigits (FR-002)', () => {
