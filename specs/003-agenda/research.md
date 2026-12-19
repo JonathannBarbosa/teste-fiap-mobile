@@ -40,8 +40,8 @@ código usa o recuo da primeira linha.
 
 | Elemento | Valor |
 |---|---|
-| Ilustração | 290 × 172, centrada, 30 abaixo do seletor |
-| Texto | "Sem aulas neste dia", branco, centrado, Montserrat Regular 20*, 47 abaixo da ilustração |
+| Ilustração | conteúdo de x 55 a 368 e y 372 a 565 do frame; recorte 324 × 194 centrado no frame (x 45 a 368, fundo preto), 30 abaixo do seletor. Medição revista em 2026-12-19: a primeira (290 × 172) cortava o degradê à direita e embaixo |
+| Texto | "Sem aulas neste dia", branco, centrado, Montserrat Regular 20*, caixa 24 abaixo da ilustração (topo 590 do frame) |
 
 - **Decisão**: tokens novos no tema com esses valores; nenhum número solto nos componentes.
 - **Motivo**: princípios I e III; a origem (PNG 1:1) fica registrada em R8.
