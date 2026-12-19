@@ -39,6 +39,10 @@ Joana faz o cabeçalho mostrar "JOANA" e "2EM - RM 12568 - Matutino".
    aluno selecionado e volto à tela anterior (FR-004, FR-005).
 3. **Dado** que Rafael está selecionado, **Quando** abro a tela, **Então** o cartão de Rafael
    aparece destacado conforme o Figma (FR-003).
+4. **Dado** que a tela está aberta, **Quando** olho para ela, **Então** não vejo cabeçalho nem
+   rodapé AGENDA / BOLETIM (FR-009).
+5. **Dado** que abro ou fecho a tela, **Quando** ela entra ou sai, **Então** a tela e os cartões
+   aparecem com animação; com "Reduzir movimento" ativo, sem animação (FR-010).
 
 ---
 
@@ -81,6 +85,14 @@ abre a agenda.
    aparece e nenhum cartão está destacado (FR-012).
 5. **Dado** que estou na seleção após o login no Android, **Quando** uso o voltar do sistema,
    **Então** a sessão é encerrada e vejo o login (FR-013).
+
+---
+
+### Conformidade visual
+
+1. **Dado** a tela aberta por "TROCAR PERFIL" no simulador, **Quando** comparo com o frame
+   "Mudança de aluno" do Figma (`docs/figma/mudanca-aluno.png`), **Então** posições, tamanhos,
+   cores e textos batem (FR-011).
 
 ---
 
