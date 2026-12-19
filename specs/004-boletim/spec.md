@@ -12,6 +12,18 @@ fechado", "Boletim - Dropdown de ano aberto", "Boletim - Dropdown de trimestre a
 "Boletim - Detalhes das notas e faltas") e campo `boletim` de cada aluno em
 `docs/responsaveis.json`.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Ao rolar o boletim, o cabeçalho e o título ficam fixos ou sobem com o conteúdo? → A: sobem
+  com o conteúdo; só o rodapé fica fixo. Vale também para a agenda (003), para as telas serem
+  consistentes.
+- Q: Ao ir para AGENDA e voltar para BOLETIM, o boletim mantém o ano e o que estava aberto? →
+  A: mantém ano, trimestres e disciplinas abertos enquanto o app estiver aberto; volta ao
+  estado inicial (ano mais recente, tudo fechado) ao trocar de aluno ou reabrir o app. Não é
+  salvo no aparelho.
+
 ## Cenários de Usuário e Testes *(obrigatório)*
 
 ### História de Usuário 1 - Ver o boletim do ano (Prioridade: P1)
@@ -52,6 +64,18 @@ O responsável abre um trimestre, vê as disciplinas e abre uma disciplina para 
    fecha (FR-004, FR-005).
 5. **Dado** que um trimestre está aberto, **Quando** abro outro trimestre, **Então** os dois ficam
    abertos (FR-004).
+6. **Dado** que abri o 1º trimestre e "LÍNGUA PORTUGUESA", **Quando** vou para AGENDA e volto
+   para BOLETIM, **Então** os dois continuam abertos (FR-013).
+7. **Dado** que abri trimestres ou disciplinas, **Quando** fecho e reabro o app, **Então** o
+   boletim mostra o ano mais recente com tudo fechado (FR-013).
+8. **Dado** que um trimestre está aberto, **Quando** o aluno selecionado muda, **Então** vejo o
+   ano mais recente do novo aluno com tudo fechado (FR-009; verificável pela interface quando a
+   005 der ação a "TROCAR PERFIL").
+9. **Dado** que abri o 1º trimestre, **Quando** rolo a tela, **Então** cabeçalho, título e
+   trimestres sobem juntos e o rodapé continua visível (FR-010).
+10. **Dado** que toco em um trimestre, disciplina ou no seletor de ano, **Quando** ele abre ou
+    fecha, **Então** a mudança é animada, e sem animação com "Reduzir movimento" ativo
+    (FR-011).
 
 ---
 
@@ -72,6 +96,8 @@ O responsável escolhe outro ano no seletor, quando houver dados.
    fecha e vejo os trimestres de 2024 (FR-008).
 3. **Dado** que Joana tem apenas 2025, **Quando** vejo o boletim, **Então** o seletor mostra só
    "2EM - 2025" (FR-008).
+4. **Dado** que escolhi "6EF - 2024", **Quando** vou para AGENDA e volto para BOLETIM, **Então** o
+   seletor continua em "6EF - 2024" (FR-013).
 
 ---
 
@@ -82,15 +108,19 @@ O responsável escolhe outro ano no seletor, quando houver dados.
 - Nota inteira (ex.: 8): exibida com uma casa decimal, "8,0" (FR-006).
 - Troca de aluno no cabeçalho: o boletim passa a mostrar o ano mais recente do novo aluno, com os
   trimestres fechados (FR-009).
-- Conteúdo maior que a tela: a tela rola sem cortar conteúdo (FR-010).
+- Troca de aba: ao ir para AGENDA e voltar, o boletim mostra o mesmo ano e o que estava aberto
+  (FR-013).
+- Reabrir o app: o boletim começa no ano mais recente, com tudo fechado (FR-013).
+- Conteúdo maior que a tela: a tela rola sem cortar conteúdo, levando junto o cabeçalho e o
+  título; o rodapé continua visível (FR-010).
 
 ## Requisitos *(obrigatório)*
 
 ### Requisitos Funcionais
 
 - **FR-001**: A tela DEVE exibir o cabeçalho e o rodapé (feature 002) e o título "BOLETIM".
-- **FR-002**: Ao abrir, o sistema DEVE exibir o boletim de 2025 do aluno selecionado, com o
-  seletor no formato "<turma> - <ano>" (ex.: "7EF - 2025").
+- **FR-002**: Ao abrir, o sistema DEVE exibir o boletim do ano mais recente do aluno
+  selecionado (2025 nos dados), com o seletor no formato "<turma> - <ano>" (ex.: "7EF - 2025").
 - **FR-003**: O sistema DEVE exibir os trimestres do ano escolhido ("1º TRIMESTRE",
   "2º TRIMESTRE", "3º TRIMESTRE"), inicialmente fechados.
 - **FR-004**: Ao tocar em um trimestre, o sistema DEVE abri-lo ou fechá-lo, invertendo a seta;
@@ -105,12 +135,16 @@ O responsável escolhe outro ano no seletor, quando houver dados.
 - **FR-008**: O seletor de ano DEVE listar os anos disponíveis do aluno no formato
   "<turma> - <ano>", do mais recente ao mais antigo; ao escolher um ano, DEVE fechar a lista e
   exibir os trimestres desse ano.
-- **FR-009**: QUANDO o aluno selecionado mudar, o sistema DEVE exibir o boletim de 2025 do novo
-  aluno, com os trimestres fechados.
-- **FR-010**: O conteúdo DEVE permitir rolagem quando exceder a área visível.
+- **FR-009**: QUANDO o aluno selecionado mudar, o sistema DEVE exibir o boletim do ano mais
+  recente do novo aluno, com os trimestres fechados.
+- **FR-010**: O conteúdo DEVE permitir rolagem quando exceder a área visível; cabeçalho,
+  título e trimestres rolam juntos e só o rodapé fica fixo. A agenda (003) segue a mesma regra.
 - **FR-011**: A abertura e o fechamento do seletor, dos trimestres e das disciplinas DEVEM ser
   animados.
 - **FR-012**: A tela DEVE reproduzir o Figma (página "Boletim") nos quatro estados desenhados.
+- **FR-013**: O sistema DEVE manter o ano escolhido e os trimestres e disciplinas abertos ao
+  alternar entre BOLETIM e AGENDA enquanto o app estiver aberto; esse estado não é salvo no
+  aparelho e volta ao inicial ao reabrir o app ou ao trocar de aluno (FR-009).
 
 ### Entidades Principais
 

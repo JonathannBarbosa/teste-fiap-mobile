@@ -116,7 +116,9 @@ dia".
   texto "Sem aulas neste dia" conforme o Figma.
 - **FR-008**: QUANDO o aluno selecionado mudar, o sistema DEVE exibir a agenda do novo aluno a
   partir do dia inicial.
-- **FR-009**: A lista de aulas DEVE permitir rolagem quando exceder a área visível.
+- **FR-009**: A lista de aulas DEVE permitir rolagem quando exceder a área visível; cabeçalho,
+  título, seletor e aulas rolam juntos e só o rodapé fica fixo (decisão de 2026-12-19 no
+  clarify da 004, FR-010).
 - **FR-010**: A abertura e o fechamento do seletor, a troca de dia e o estado sem aulas DEVEM ser
   animados.
 - **FR-011**: A tela DEVE reproduzir o Figma (página "Aulas") nos três estados: sem aulas, seletor
