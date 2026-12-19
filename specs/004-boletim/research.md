@@ -116,7 +116,7 @@ frame. Valores marcados com * são estimados e ficam provisórios (R8).
 
 - **Decisão**: posições, tamanhos e cores medidos no PNG 1:1; fontes, pesos e raios marcados com *
   são estimados.
-- **Inconsistências do próprio Figma** (pendência P3, a aprovar):
+- **Inconsistências do próprio Figma** (pendência P3, propostas aprovadas em 2026-12-19):
   - Intervalo entre cartões fechados: 16 no frame "Dropdown de ano fechado" e 24 nos frames com
     trimestre aberto. Proposta: 16 entre cartões e 24 depois de uma lista de disciplinas aberta.
   - Fim do conteúdo até o rodapé: 28 no frame curto e 32 nos longos. Proposta: 32.

@@ -55,9 +55,8 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
   fundo. Mesma pendência P1 da 003.
 - **P2** (R1): confirmar fontes e pesos marcados com * (seletor Regular 16, trimestre Bold 16,
   disciplina e nota Regular 12) e raios (seletor 8, cartão 6).
-- **P3** (R8): inconsistências do próprio Figma. Proposta: 16 entre cartões fechados e 24 depois
-  de uma lista de disciplinas aberta; 32 do fim do conteúdo até o rodapé; texto da lista de anos
-  a 19 da borda, como desenhado.
+- **P3** (R8): **aprovada em 2026-12-19**: 16 entre cartões fechados e 24 depois de uma lista
+  de disciplinas aberta; 32 do fim do conteúdo até o rodapé; texto da lista de anos a 19 da borda.
 
 ## Estrutura do Projeto
 
@@ -98,25 +97,23 @@ __tests__/                                  # testes novos (R7)
 
 | Requisito | Spec | Onde | Tasks | Teste |
 |---|---|---|---|---|
-| FR-001 | US1 c1 | BoletimScreen, PageTitle | ver tasks.md | `App.test.tsx` |
-| FR-002 | US1 c1 | YearSelector, anosDoAluno | ver tasks.md | `format.test.ts`, `App.test.tsx` |
-| FR-003 | US1 c1 | TrimesterCard | ver tasks.md | `TrimesterCard.test.tsx` |
-| FR-004 | US2 c1, c4, c5 | TrimesterCard | ver tasks.md | `TrimesterCard.test.tsx` |
-| FR-005 | US2 c2, c4 | SubjectRow | ver tasks.md | `SubjectRow.test.tsx` |
-| FR-006 | US2 c2 | formatNota, formatFaltas | ver tasks.md | `format.test.ts` |
-| FR-007 | US2 c3 | formatNota, formatFaltas | ver tasks.md | `format.test.ts`, `SubjectRow.test.tsx` |
-| FR-008 | US3 c1 a c3 | YearSelector | ver tasks.md | `YearSelector.test.tsx`, `App.test.tsx` |
-| FR-009 | US2 c8 | boletimEfetivo | ver tasks.md | `format.test.ts` (interface na 005) |
-| FR-010 | US2 c9 | AuthenticatedShell (ScrollView) | ver tasks.md | `App.test.tsx`, quickstart 6 e 11 |
-| FR-011 | US2 c10 | YearSelector, TrimesterCard, SubjectRow | ver tasks.md | quickstart 2 e 12 |
-| FR-012 | — | tema, assets, comparação | ver tasks.md | quickstart 13 |
-| FR-013 | US2 c6, c7; US3 c4 | AuthenticatedShell | ver tasks.md | `App.test.tsx`, quickstart 7 e 9 |
-| SC-001 | — | validação e formatação | ver tasks.md | `format.test.ts`, `responsaveis.test.ts` |
-| SC-002 | — | TrimesterCard, SubjectRow | ver tasks.md | `App.test.tsx` |
-| SC-003 | — | YearSelector | ver tasks.md | `App.test.tsx` |
-| SC-004 | — | TrimesterCard, SubjectRow | ver tasks.md | quickstart 2 |
-
-As colunas de tasks são preenchidas pelo `/speckit-tasks`.
+| FR-001 | US1 c1 | BoletimScreen, PageTitle | T008, T012 | `App.test.tsx` |
+| FR-002 | US1 c1 | YearSelector, anosDoAluno | T005, T006, T010, T012 | `format.test.ts`, `App.test.tsx` |
+| FR-003 | US1 c1 | TrimesterCard | T011, T012 | `TrimesterCard.test.tsx` |
+| FR-004 | US2 c1, c4, c5 | TrimesterCard | T013, T015, T017 | `TrimesterCard.test.tsx` |
+| FR-005 | US2 c2, c4 | SubjectRow | T013, T016, T017 | `SubjectRow.test.tsx` |
+| FR-006 | US2 c2 | formatNota, formatFaltas | T005, T006, T016 | `format.test.ts` |
+| FR-007 | US2 c3 | formatNota, formatFaltas | T005, T006, T016 | `format.test.ts`, `SubjectRow.test.tsx` |
+| FR-008 | US3 c1 a c3 | YearSelector | T018–T021 | `YearSelector.test.tsx`, `App.test.tsx` |
+| FR-009 | US2 c8 | boletimEfetivo | T005, T006, T008 | `format.test.ts` (interface na 005) |
+| FR-010 | US2 c9 | AuthenticatedShell (ScrollView) | T007, T014 | `App.test.tsx`, quickstart 6 e 11 |
+| FR-011 | US2 c10 | YearSelector, TrimesterCard, SubjectRow | T015, T016, T020 | quickstart 2 e 12 |
+| FR-012 | — | tema, assets, comparação | T001, T002, T025 | quickstart 13 |
+| FR-013 | US2 c6, c7; US3 c4 | AuthenticatedShell | T008, T014, T019, T021 | `App.test.tsx`, quickstart 7 e 9 |
+| SC-001 | — | validação e formatação | T003–T006 | `format.test.ts`, `responsaveis.test.ts` |
+| SC-002 | — | TrimesterCard, SubjectRow | T014 | `App.test.tsx` |
+| SC-003 | — | YearSelector | T019 | `App.test.tsx` |
+| SC-004 | — | TrimesterCard, SubjectRow | T023 | quickstart 2 |
 
 ## Complexity Tracking
 
