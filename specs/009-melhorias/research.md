@@ -118,3 +118,23 @@
 - **Barra**: o responsável escolheu uma barra sobre as disciplinas, com VER TODAS e ordenar, em vez
   de ícones dentro do cartão. O cartão volta a ter só a seta, como no Figma.
 
+## R14 - Atalho no dia sem aulas (FR-021)
+
+- **Decisão**: texto de ação na variante `actionAccent`, 16 abaixo da mensagem do Figma. O próximo
+  dia vem de `proximoDiaComAulas` (o primeiro dia depois do atual que tem aulas).
+- **Figma**: acréscimo à tela, aprovado pelo responsável na lista de propostas de 2026-12-20.
+
+## R15 - Fonte grande (FR-022)
+
+- **Decisão**: `height` vira `minHeight` nos blocos de altura fixa; as listas dos seletores ficam
+  em `top: '100%'` do seletor, que pode crescer. Rodapé e ações do cabeçalho mantêm a altura do
+  Figma com `maxFontSizeMultiplier` 1,3.
+- **Limite**: nos maiores tamanhos de acessibilidade, uma palavra mais larga que a linha (como
+  "INTERPRETAÇÃO") passa um pouco da margem; não dá para quebrar no meio da palavra.
+
+## R16 - Área de toque nas listas (proposta não implementada)
+
+- **Constatação**: as linhas de disciplina (37) e de dia (36) são coladas umas às outras. Aumentar
+  só a área de toque (`hitSlop`) faria uma linha invadir a vizinha. Chegar a 44 exige linhas mais
+  altas, o que muda o espaçamento do Figma; fica para decisão do responsável.
+

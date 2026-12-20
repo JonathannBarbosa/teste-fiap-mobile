@@ -41,6 +41,15 @@ export function diaInicial(agenda: DiaAgenda[]): string | null {
   return agenda[0]?.dia ?? null;
 }
 
+/** Próximo dia, depois de `dia`, que tem aulas; null se não houver (009 FR-021). */
+export function proximoDiaComAulas(
+  agenda: DiaAgenda[],
+  dia: string | null,
+): string | null {
+  const i = agenda.findIndex(d => d.dia === dia);
+  return agenda.slice(i + 1).find(d => d.aulas.length > 0)?.dia ?? null;
+}
+
 export function aulasDoDia(agenda: DiaAgenda[], dia: string | null): Aula[] {
   return agenda.find(d => d.dia === dia)?.aulas ?? [];
 }

@@ -71,7 +71,7 @@ export default function SubjectRow({
         onPress={onToggle}
       >
         <Box
-          height={sizes.subjectRowHeight}
+          minHeight={sizes.subjectRowHeight}
           paddingLeft="subjectInset"
           paddingRight="cardInset"
           flexDirection="row"

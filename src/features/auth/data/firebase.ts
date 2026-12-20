@@ -95,6 +95,10 @@ export async function entrar(
     return { ok: true, responsavel };
   } catch (error) {
     const c = codigo(error);
+    // Bloqueio temporário do Firebase por excesso de tentativas (009 FR-024).
+    if (c === 'auth/too-many-requests') {
+      return { ok: false, reason: 'too_many_attempts' };
+    }
     if (ERROS_DE_CREDENCIAL.has(c)) {
       return { ok: false, reason: 'invalid_credentials' };
     }

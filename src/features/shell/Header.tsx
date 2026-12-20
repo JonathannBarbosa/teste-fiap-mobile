@@ -64,7 +64,7 @@ export default function Header({
               testID="header-student-info"
               variant="studentInfo"
               marginTop="xs"
-              numberOfLines={1}
+              // Quebra em vez de cortar com fonte grande; na padrão cabe numa linha (009 FR-022).
             >
               {linhaAluno(aluno)}
             </Text>

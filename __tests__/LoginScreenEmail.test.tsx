@@ -130,6 +130,19 @@ describe('login por e-mail no modo firebase (008 FR-001, FR-004)', () => {
       'Sem conexão. Tente novamente.',
     );
   });
+
+  it('muitas tentativas mostra a mensagem própria (009 FR-024)', async () => {
+    mockedEntrar.mockResolvedValue({ ok: false, reason: 'too_many_attempts' });
+    await renderLogin();
+    await escolherEmail();
+    await preencher('gustavo@example.com', '123456');
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('login-submit'));
+    });
+    expect(screen.getByTestId('login-error')).toHaveTextContent(
+      'Muitas tentativas.\nAguarde alguns minutos e tente novamente.',
+    );
+  });
 });
 
 describe('lembrar o tipo de login (009 FR-018)', () => {

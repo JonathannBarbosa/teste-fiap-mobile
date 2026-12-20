@@ -69,13 +69,14 @@ export default function DaySelector({
     <Box marginTop="m" marginHorizontal="screenPadding" style={styles.top}>
       <Pressable
         testID="agenda-day-selector"
-        accessibilityRole="button"
+        // Lista de escolha com o valor atual (009 FR-023).
+        accessibilityRole="combobox"
         accessibilityLabel={`Dia: ${formatado}`}
         accessibilityState={{ expanded: aberto }}
         onPress={() => setAberto(!aberto)}
       >
         <Box
-          height={sizes.selectorHeight}
+          minHeight={sizes.selectorHeight}
           backgroundColor="surface"
           borderRadius="s"
           paddingHorizontal="s"
@@ -104,17 +105,14 @@ export default function DaySelector({
           exiting={FadeOut.duration(LIST_FADE_MS).reduceMotion(
             ReduceMotion.System,
           )}
-          style={[
-            styles.list,
-            { top: sizes.selectorHeight + spacing.dayListGap },
-          ]}
+          style={[styles.list, { marginTop: spacing.dayListGap }]}
         >
           <Box backgroundColor="surface" borderRadius="s" paddingVertical="xs">
             {dias.map(d => (
               <Pressable
                 key={d}
                 testID={`agenda-day-${d}`}
-                accessibilityRole="button"
+                accessibilityRole="menuitem"
                 accessibilityState={{ selected: d === dia }}
                 onPress={() => {
                   setAberto(false);
@@ -124,7 +122,7 @@ export default function DaySelector({
                 }}
               >
                 <Box
-                  height={sizes.dayRowHeight}
+                  minHeight={sizes.dayRowHeight}
                   paddingHorizontal="s"
                   justifyContent="center"
                 >
@@ -143,5 +141,13 @@ export default function DaySelector({
 // zIndex/elevation para o Android.
 const styles = StyleSheet.create({
   top: { zIndex: 2, elevation: 2 },
-  list: { position: 'absolute', left: 0, right: 0, zIndex: 1, elevation: 1 },
+  // Logo abaixo do seletor, mesmo se a fonte grande o deixar mais alto (009 FR-022).
+  list: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    zIndex: 1,
+    elevation: 1,
+  },
 });

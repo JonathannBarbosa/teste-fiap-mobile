@@ -84,8 +84,9 @@ export default function StudentSelectScreen({
                 >
                   <Box
                     marginTop={i === 0 ? 'none' : 's'}
-                    height={sizes.trimesterHeight}
+                    minHeight={sizes.trimesterHeight}
                     paddingTop="s"
+                    paddingBottom="s"
                     paddingHorizontal="cardTextInset"
                     backgroundColor="card"
                     borderRadius="card"

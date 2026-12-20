@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 import { BackHandler } from 'react-native';
 import { ThemeProvider } from '@shopify/restyle';
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import DaySelector from '../src/features/agenda/DaySelector';
 import { formatDia } from '../src/features/agenda/dates';
 import theme from '../src/theme/theme';
@@ -94,5 +89,18 @@ describe('DaySelector (FR-004, FR-005, FR-006)', () => {
     expect(screen.queryByTestId('agenda-day-list')).toBeNull();
     expect(handlers).toHaveLength(0);
     spy.mockRestore();
+  });
+});
+
+describe('seletor de dia como lista de escolha (009 FR-023)', () => {
+  it('o seletor é combobox e os dias são opções', async () => {
+    await renderSelector();
+    const selector = screen.getByTestId('agenda-day-selector');
+    expect(selector.props.accessibilityRole).toBe('combobox');
+    await fireEvent.press(selector);
+    expect(
+      screen.getByTestId('agenda-day-2025-03-16').props.accessibilityRole,
+    ).toBe('menuitem');
+    expect(screen.getByTestId('agenda-day-2025-03-16')).toBeSelected();
   });
 });

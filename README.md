@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 30 suítes, 237 testes, todos passando.
+Medição de 2026-12-20: 30 suítes, 245 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 94,24% |
-| Ramificações | 89,69% |
-| Funções | 91,26% |
-| Linhas | 94,42% |
+| Instruções | 94,31% |
+| Ramificações | 89,98% |
+| Funções | 91,4% |
+| Linhas | 94,48% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -147,7 +147,10 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
   nota, mais faltas ou nome; a troca de aluno é anunciada ("Mostrando Joana"); na agenda, o leitor de tela lê
   um resumo do dia ("6 aulas, das 07:15 às 12:15") e cada aula de uma vez; o login aceita o
   preenchimento pelo gerenciador de senhas; no Firebase, o login abre no último tipo usado (CPF ou
-  e-mail) e uma sessão encerrada fora do app volta ao login.
+  e-mail) e uma sessão encerrada fora do app volta ao login; num dia sem aulas, "VER PRÓXIMO DIA COM
+  AULAS" pula para o próximo; com a fonte do sistema aumentada, os textos crescem sem ser
+  cortados; o leitor de tela anuncia os seletores de dia e de ano como lista de escolha; no
+  Firebase, o bloqueio por excesso de tentativas tem mensagem própria.
 - **Últimos dados sem internet** (spec 010, modo Firebase): cada leitura do Firestore guarda uma
   cópia criptografada (Keychain no iOS, AES-GCM com chave no Keystore no Android, via
   `react-native-keychain`); sem rede, o app reabre com ela. SAIR apaga a cópia.

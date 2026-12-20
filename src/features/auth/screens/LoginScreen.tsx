@@ -34,6 +34,8 @@ const CPF_LENGTH = 11;
 const CPF_MASKED_LENGTH = 14;
 const ERROR_MESSAGE = 'Usuário ou senha inválida.\nPode tentar novamente?';
 const NETWORK_MESSAGE = 'Sem conexão. Tente novamente.';
+const TOO_MANY_MESSAGE =
+  'Muitas tentativas.\nAguarde alguns minutos e tente novamente.';
 
 // Animações (FR-012, research R10): até 400 ms, respeitando redução de movimento.
 const ENTER_MS = 300;
@@ -45,7 +47,7 @@ const enter = (index: number) =>
     .delay(index * ENTER_STAGGER_MS)
     .reduceMotion(ReduceMotion.System);
 
-type Status = 'idle' | 'loading' | 'error' | 'network';
+type Status = 'idle' | 'loading' | 'error' | 'network' | 'blocked';
 
 export default function LoginScreen() {
   const theme = useTheme<Theme>();
@@ -83,8 +85,14 @@ export default function LoginScreen() {
     ? isValidEmail(email)
     : cpf.length === CPF_LENGTH;
   const canSubmit = identificadorOk && senha.length > 0 && status !== 'loading';
-  const temErro = status === 'error' || status === 'network';
-  const mensagemErro = status === 'network' ? NETWORK_MESSAGE : ERROR_MESSAGE;
+  const temErro =
+    status === 'error' || status === 'network' || status === 'blocked';
+  const mensagemErro =
+    status === 'network'
+      ? NETWORK_MESSAGE
+      : status === 'blocked'
+      ? TOO_MANY_MESSAGE
+      : ERROR_MESSAGE;
 
   useEffect(() => {
     if (temErro && Platform.OS === 'ios') {
@@ -131,7 +139,13 @@ export default function LoginScreen() {
         }
         await signIn(result.responsavel);
       } else {
-        setStatus(result.reason === 'network' ? 'network' : 'error');
+        setStatus(
+          result.reason === 'network'
+            ? 'network'
+            : result.reason === 'too_many_attempts'
+            ? 'blocked'
+            : 'error',
+        );
       }
     } finally {
       submitting.current = false;

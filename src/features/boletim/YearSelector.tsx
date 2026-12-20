@@ -51,13 +51,14 @@ export default function YearSelector({ anos, ano, onChange }: Props) {
     <Box marginTop="s" marginHorizontal="s" style={styles.top}>
       <Pressable
         testID="boletim-year-selector"
-        accessibilityRole="button"
+        // Lista de escolha com o valor atual (009 FR-023).
+        accessibilityRole="combobox"
         accessibilityLabel={`Ano: ${rotulo}`}
         accessibilityState={{ expanded: aberto }}
         onPress={() => setAberto(a => !a)}
       >
         <Box
-          height={sizes.selectorHeight}
+          minHeight={sizes.selectorHeight}
           backgroundColor="surface"
           borderRadius="s"
           paddingHorizontal="cardInset"
@@ -86,17 +87,14 @@ export default function YearSelector({ anos, ano, onChange }: Props) {
           exiting={FadeOut.duration(LIST_FADE_MS).reduceMotion(
             ReduceMotion.System,
           )}
-          style={[
-            styles.list,
-            { top: sizes.selectorHeight + spacing.dayListGap },
-          ]}
+          style={[styles.list, { marginTop: spacing.dayListGap }]}
         >
           <Box backgroundColor="surface" borderRadius="s" paddingVertical="xs">
             {anos.map(b => (
               <Pressable
                 key={b.ano}
                 testID={`boletim-year-${b.ano}`}
-                accessibilityRole="button"
+                accessibilityRole="menuitem"
                 accessibilityState={{ selected: b.ano === atual.ano }}
                 onPress={() => {
                   setAberto(false);
@@ -106,7 +104,7 @@ export default function YearSelector({ anos, ano, onChange }: Props) {
                 }}
               >
                 <Box
-                  height={sizes.dayRowHeight}
+                  minHeight={sizes.dayRowHeight}
                   paddingHorizontal="yearListInset"
                   justifyContent="center"
                 >
@@ -124,5 +122,13 @@ export default function YearSelector({ anos, ano, onChange }: Props) {
 // A lista sobrepõe o primeiro trimestre (research R1); zIndex/elevation para o Android.
 const styles = StyleSheet.create({
   top: { zIndex: 1, elevation: 1 },
-  list: { position: 'absolute', left: 0, right: 0, zIndex: 1, elevation: 1 },
+  // Logo abaixo do seletor, mesmo se a fonte grande o deixar mais alto (009 FR-022).
+  list: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    zIndex: 1,
+    elevation: 1,
+  },
 });

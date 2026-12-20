@@ -52,7 +52,9 @@ export default function HeaderActions({
             hitSlop={hitSlop}
             onPress={onTrocarPerfil}
           >
-            <Text variant="action">TROCAR PERFIL</Text>
+            <Text variant="action" maxFontSizeMultiplier={1.3}>
+              TROCAR PERFIL
+            </Text>
           </Pressable>
         ) : null}
         <Box marginLeft={mostrarTrocarPerfil ? 'actionGap' : 'none'}>
@@ -63,7 +65,9 @@ export default function HeaderActions({
             hitSlop={hitSlop}
             onPress={onSair}
           >
-            <Text variant="action">SAIR</Text>
+            <Text variant="action" maxFontSizeMultiplier={1.3}>
+              SAIR
+            </Text>
           </Pressable>
         </Box>
       </Box>

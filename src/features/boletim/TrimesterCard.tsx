@@ -137,7 +137,7 @@ export default function TrimesterCard({
           }}
         >
           <Box
-            height={sizes.trimesterHeight}
+            minHeight={sizes.trimesterHeight}
             backgroundColor="card"
             borderRadius="card"
             paddingHorizontal="cardInset"

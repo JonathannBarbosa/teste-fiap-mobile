@@ -158,6 +158,21 @@ describe('App: agenda (003-agenda FR-001, FR-006, FR-007, FR-012)', () => {
     );
   });
 
+  it('no dia sem aulas, VER PRÓXIMO DIA COM AULAS vai para 17 (009 FR-021)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('agenda-next-day'));
+    expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
+      '17 de março, segunda-feira',
+    );
+    expect(screen.getByTestId('agenda-lesson-0')).toBeTruthy();
+    // No último dia (22, sábado) não há próximo dia com aulas: sem atalho.
+    await fireEvent.press(screen.getByTestId('agenda-day-selector'));
+    await fireEvent.press(screen.getByTestId('agenda-day-2025-03-22'));
+    expect(screen.getByTestId('agenda-empty')).toBeTruthy();
+    expect(screen.queryByTestId('agenda-next-day')).toBeNull();
+  });
+
   it('reabrir o app volta ao dia inicial', async () => {
     await gustavoComRafael();
     const { unmount } = await render(<App />);

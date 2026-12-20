@@ -4,7 +4,7 @@ import Box from '../../components/Box';
 import EmptyMessage from '../../components/EmptyMessage';
 import type { AlunoPublico } from '../auth/data/responsaveis';
 import PageTitle from '../shell/PageTitle';
-import { aulasDoDia } from './dates';
+import { aulasDoDia, proximoDiaComAulas } from './dates';
 import DaySelector from './DaySelector';
 import EmptyDay from './EmptyDay';
 import LessonList from './LessonList';
@@ -27,6 +27,7 @@ export default function AgendaScreen({
 }: Props) {
   const aulas = aluno ? aulasDoDia(aluno.agenda, dia) : [];
   const [listaAberta, setListaAberta] = useState(false);
+  const proximo = aluno ? proximoDiaComAulas(aluno.agenda, dia) : null;
   return (
     <Box flexGrow={1} paddingTop="titleTop">
       <PageTitle>AGENDA</PageTitle>
@@ -42,7 +43,10 @@ export default function AgendaScreen({
           {aulas.length > 0 ? (
             <LessonList key={`${aluno.rm}-${dia}`} aulas={aulas} />
           ) : (
-            <EmptyDay key={`${aluno.rm}-${dia}`} />
+            <EmptyDay
+              key={`${aluno.rm}-${dia}`}
+              onProximoDia={proximo ? () => onChangeDia(proximo) : undefined}
+            />
           )}
         </>
       ) : aluno ? (

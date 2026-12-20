@@ -1,6 +1,7 @@
 import data from '../docs/responsaveis.json';
 import {
   aulasDoDia,
+  proximoDiaComAulas,
   horarioFalado,
   resumoDoDia,
   diaEfetivo,
@@ -111,5 +112,23 @@ describe('resumo do dia para o leitor de tela (009 FR-016)', () => {
 
   it('troca o hífen do horário por "às"', () => {
     expect(horarioFalado('07:15 - 08:00')).toBe('07:15 às 08:00');
+  });
+});
+
+describe('proximoDiaComAulas (009 FR-021)', () => {
+  const agenda = [
+    { dia: '2025-03-16', aulas: [] },
+    {
+      dia: '2025-03-17',
+      aulas: [{ horario: '07:15 - 08:00', disciplina: 'X' }],
+    },
+    { dia: '2025-03-22', aulas: [] },
+  ];
+  it('acha o próximo dia com aulas depois do atual', () => {
+    expect(proximoDiaComAulas(agenda, '2025-03-16')).toBe('2025-03-17');
+  });
+  it('sem próximo com aulas, null', () => {
+    expect(proximoDiaComAulas(agenda, '2025-03-17')).toBeNull();
+    expect(proximoDiaComAulas(agenda, '2025-03-22')).toBeNull();
   });
 });

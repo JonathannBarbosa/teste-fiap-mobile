@@ -103,6 +103,8 @@ function Tab({
           },
           labelStyle,
         ]}
+        // Altura do rodapé fixa no Figma: a fonte cresce até 1,3x (009 FR-022).
+        maxFontSizeMultiplier={MAX_ESCALA_FONTE}
       >
         {label}
       </Animated.Text>
@@ -118,6 +120,8 @@ type Props = {
 };
 
 /** Rodapé do Figma (nó 3:180): AGENDA e BOLETIM, aba ativa em turquesa (FR-005, FR-006). */
+const MAX_ESCALA_FONTE = 1.3;
+
 export default function TabBar({ aba, onChange, onReselect }: Props) {
   const insets = useSafeAreaInsets();
   return (

@@ -23,4 +23,9 @@
   simulador usa o teclado do Mac) e FR-019 (exige desativar o usuário no Firebase e esperar até 1 hora)
 - [X] T020 Testes e implementação: barra do trimestre com VER TODAS e ordenar pelo menu nativo
   (FR-014 revisto, FR-020, R13); validado no emulador Android e no iPhone 17 (2026-12-20)
+- [X] T021 Testes e implementação: atalho no dia sem aulas (FR-021, R14); validado no iPhone 17
+- [X] T022 Implementação: fonte grande sem cortar (FR-022, R15); validado no iPhone 17 com o tamanho
+  de acessibilidade "accessibility-large"
+- [X] T023 Testes e implementação: seletores como lista de escolha (FR-023)
+- [X] T024 Testes e implementação: mensagem para muitas tentativas (FR-024)
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`

@@ -96,6 +96,14 @@ describe('entrar (008 FR-001, FR-004, FR-008)', () => {
     });
   });
 
+  it('bloqueio por excesso de tentativas tem motivo próprio (009 FR-024)', async () => {
+    mockSignIn.mockRejectedValue({ code: 'auth/too-many-requests' });
+    expect(await entrar('x@y.z', '1')).toEqual({
+      ok: false,
+      reason: 'too_many_attempts',
+    });
+  });
+
   it('sem documento válido sai da conta e trata como credencial inválida', async () => {
     mockSignIn.mockResolvedValue({ user: { uid: 'u1' } });
     mockGetDoc.mockResolvedValue(snap(undefined));

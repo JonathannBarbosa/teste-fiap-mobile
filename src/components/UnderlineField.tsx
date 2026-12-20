@@ -54,7 +54,7 @@ const UnderlineField = forwardRef<ComponentRef<typeof TextInput>, Props>(
     } as const;
 
     return (
-      <Box height={theme.sizes.fieldHeight} justifyContent="space-between">
+      <Box minHeight={theme.sizes.fieldHeight} justifyContent="space-between">
         <Text variant="label">{label}</Text>
         <Box justifyContent="center">
           <TextInput

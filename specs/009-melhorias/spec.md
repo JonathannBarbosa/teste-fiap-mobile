@@ -115,6 +115,20 @@
   faltas e nome (A a Z). A ordem vale só para aquele trimestre e só enquanto o app está aberto.
   Sem nota ou sem faltas informadas vai para o fim; empate mantém a ordem dos dados (ajuste na
   004).
+- **FR-021**: Na AGENDA, num dia sem aulas, abaixo de "Sem aulas neste dia" DEVE aparecer o texto
+  "VER PRÓXIMO DIA COM AULAS" em turquesa, que muda para o próximo dia com aulas; sem próximo dia
+  com aulas, não aparece (ajuste na 003; acréscimo ao Figma aprovado pelo responsável em
+  2026-12-20).
+- **FR-022**: Com a fonte do sistema aumentada, nenhum texto DEVE ser cortado: seletores, linhas
+  das listas, cartões do trimestre e de aluno, campos e botão do login usam altura mínima em vez
+  de fixa; a linha do aluno no cabeçalho quebra em vez de cortar. Rodapé e ações do cabeçalho
+  mantêm a altura do Figma e limitam a fonte a 1,3x. Com a fonte padrão, nada muda (ajuste
+  transversal).
+- **FR-023**: O leitor de tela DEVE anunciar os seletores de dia e de ano como lista de escolha
+  (com o valor atual no rótulo) e os itens como opções, com o atual marcado (ajuste na 003 e 004).
+- **FR-024**: No modo Firebase, o bloqueio temporário por excesso de tentativas DEVE mostrar
+  "Muitas tentativas. Aguarde alguns minutos e tente novamente." no lugar da mensagem de senha
+  errada (ajuste na 008).
 
 ## Critérios de Sucesso *(obrigatório)*
 

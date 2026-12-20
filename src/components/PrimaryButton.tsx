@@ -74,7 +74,7 @@ export default function PrimaryButton({
         accessibilityState={{ disabled: inactive, busy: loading }}
       >
         <Box
-          height={theme.sizes.buttonHeight}
+          minHeight={theme.sizes.buttonHeight}
           justifyContent="center"
           alignItems="center"
         >

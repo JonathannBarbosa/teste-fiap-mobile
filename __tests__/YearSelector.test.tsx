@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { ThemeProvider } from '@shopify/restyle';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import YearSelector from '../src/features/boletim/YearSelector';
@@ -48,5 +49,29 @@ describe('YearSelector (FR-002, FR-008)', () => {
     await fireEvent.press(screen.getByTestId('boletim-year-selector'));
     expect(screen.queryByTestId('boletim-year-list')).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('seletor de ano como lista de escolha (009 FR-023)', () => {
+  it('o seletor é combobox e os anos são opções, com o atual marcado', async () => {
+    await renderSelector();
+    const selector = screen.getByTestId('boletim-year-selector');
+    expect(selector.props.accessibilityRole).toBe('combobox');
+    await fireEvent.press(selector);
+    expect(
+      screen.getByTestId('boletim-year-2025').props.accessibilityRole,
+    ).toBe('menuitem');
+    expect(screen.getByTestId('boletim-year-2025')).toBeSelected();
+    expect(screen.getByTestId('boletim-year-2024')).not.toBeSelected();
+  });
+
+  it('o seletor usa altura mínima, não fixa, para a fonte grande (009 FR-022)', async () => {
+    await renderSelector();
+    const caixa = screen.getByTestId('boletim-year-selector').children[0];
+    const estilo = StyleSheet.flatten(
+      typeof caixa === 'string' ? undefined : caixa.props.style,
+    ) as { minHeight?: number; height?: number };
+    expect(estilo.minHeight).toBe(45);
+    expect(estilo.height).toBeUndefined();
   });
 });
