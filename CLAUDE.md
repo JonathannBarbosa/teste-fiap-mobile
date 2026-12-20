@@ -70,7 +70,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   Figma está sem cota no plano Starter): valores e assets reais aplicados em todas as telas
   (research.md de cada spec, seção "Conferência com o Figma"). Fonte SemiBold adicionada. Splash: "Capa" do Figma (FIAP rosa, sem SCHOOL), confirmada pelo
   responsável em 2026-12-20.
-- Próximo: validar a splash nova no iOS (006 T008), README com prints, bundle id do iOS (ainda o
+- Splash da Capa validada no iPhone 17 (006 T008, 2026-12-20).
+- Próximo: README com prints, bundle id do iOS (ainda o
   do template), merge na `main` e repositório público (privado hoje; publicar só ao final, com o
   usuário). Propostas de melhoria: artefato https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só

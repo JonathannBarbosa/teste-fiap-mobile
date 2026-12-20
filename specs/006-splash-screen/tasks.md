@@ -9,6 +9,6 @@
 - [X] T005 Android: `RNBootSplash.init(this, R.style.BootTheme)` em `MainActivity.kt` (`onCreate`)
 - [X] T006 Teste em `__tests__/App.test.tsx`: `hide` chamado uma vez após ler a sessão, `fade: true`; com "Reduzir movimento", `fade: false` (FR-003 a FR-005); mock em `jest.setup.ts`
 - [X] T007 `App.tsx`: chamar `BootSplash.hide({ fade })` na primeira saída de `restoring` (research R4)
-- [ ] T008 `yarn tsc --noEmit`, `yarn lint`, `yarn jest`; build iOS e validar quickstart 1, 3, 4, 5
+- [X] T008 `yarn tsc --noEmit`, `yarn lint`, `yarn jest`; build iOS e validar quickstart 1, 3, 4, 5 (validado no iPhone 17 em 2026-12-20: splash da Capa, sem tela branca, abre na agenda)
 - [X] T009 Build Android e validar quickstart 2 (validado pelo responsável no emulador Android API 37 em 2026-12-19)
 - [X] T010 Comparar com o frame "Capa" (P1, P2); atualizar `README.md` e `CLAUDE.md` (feito em 2026-12-19 com os nós do Figma; ver research.md, "Conferência com o Figma")
