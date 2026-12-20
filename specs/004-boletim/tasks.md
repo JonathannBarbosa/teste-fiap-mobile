@@ -99,7 +99,7 @@ provisórios só os de research R8 e das pendências P1 e P2; P3 aprovada. Taman
 
 - [X] T022 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn test`; corrigir o que falhar
 - [X] T023 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a agenda rolando inteira (passo 11) e o passo 14 (resposta ao toque em até 100 ms, SC-004)
-- [ ] T024 Executar o mesmo roteiro no emulador Android (`yarn android --active-arch-only`)
+- [X] T024 Executar o mesmo roteiro no emulador Android (`yarn android --active-arch-only`) (validado pelo responsável no emulador Android API 37 em 2026-12-19)
 - [ ] T025 Comparar os quatro estados com `docs/figma/boletim.png`; obrigatório antes do merge: conferir valores de research R8 e conferir o símbolo "°" de "1° TRIMESTRE" contra o PNG; trocar a seta pelo export do Figma quando P1 chegar
 - [X] T026 [P] Atualizar `README.md` (boletim, rolagem) e a seção "Estado atual" do `CLAUDE.md`
 

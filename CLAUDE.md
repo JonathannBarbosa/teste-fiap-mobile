@@ -64,7 +64,10 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   Firestore (`responsaveis/{uid}`), sem `.env` volta ao JSON com CPF. Projeto `teste-fiap-aluno`,
   seed `yarn seed` (gustavo@example.com / adelaide@example.com). Login por e-mail validado no
   iPhone 17. Pendente: seção de cobertura de testes no README.
-- Próximo: rodada final: Android (003 T021, 004 T024, 005 T017), comparação com o Figma
-  (001 T034, 002 T031, 003 T022, 004 T025, 005 T018) e entrega.
+- Android validado em 2026-12-19 (emulador API 37, igual ao iOS): 003 T021, 004 T024, 005 T017,
+  006 T009. README com seção de cobertura (182 testes, 95% de linhas).
+- Próximo: comparação com o Figma (001 T034, 002 T031, 003 T022, 004 T025, 005 T018, 006 T010),
+  README com prints, bundle id do iOS (ainda o do template), merge na `main` e repositório
+  público (privado hoje; publicar só ao final, com o usuário).
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.
