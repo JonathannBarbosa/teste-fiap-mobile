@@ -82,8 +82,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   Barra do trimestre aberto com VER TODAS e ordenar pelo menu nativo (FR-020,
   `@react-native-menu/menu`), validada no Android e no iPhone 17.
   Atalho no dia sem aulas (FR-021), fonte grande sem cortar (FR-022), seletores como lista de
-  escolha (FR-023) e mensagem de muitas tentativas (FR-024). Área de toque 44 nas listas não feita:
-  exige mudar o espaçamento do Figma (research R16).
+  escolha (FR-023) e mensagem de muitas tentativas (FR-024). Área de toque 44 nas listas recusada pelo
+  responsável: exigiria mudar o espaçamento do Figma (research R16).
 - 010-dados-offline implementada (2026-12-20): cópia criptografada do responsável
   (react-native-keychain 11.0.0) para reabrir sem internet no Firebase. Coberta por testes; o teste
   sem rede no emulador não roda em debug (o bundle vem do Metro pela rede).

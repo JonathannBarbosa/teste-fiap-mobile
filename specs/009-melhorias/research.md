@@ -136,5 +136,6 @@
 
 - **Constatação**: as linhas de disciplina (37) e de dia (36) são coladas umas às outras. Aumentar
   só a área de toque (`hitSlop`) faria uma linha invadir a vizinha. Chegar a 44 exige linhas mais
-  altas, o que muda o espaçamento do Figma; fica para decisão do responsável.
+  altas, o que muda o espaçamento do Figma.
+- **Decisão do responsável (2026-12-20)**: não aumentar as linhas; o espaçamento do Figma fica.
 
