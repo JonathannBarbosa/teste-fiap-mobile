@@ -10,7 +10,7 @@ Figma. Além deles:
 - **Bônus**: navegação entre anos anteriores no boletim.
 - **Extras**:
   - splash screen e ícone do app;
-  - 283 testes unitários (96% de cobertura de linhas);
+  - testes unitários;
   - cenários de erro tratados (sem alunos, sem dados, arquivo inválido), com "TENTAR NOVAMENTE";
   - Firebase (Authentication e Firestore), com login por CPF ou e-mail em abas animadas, regras
     de segurança e script de carga dos dados;
