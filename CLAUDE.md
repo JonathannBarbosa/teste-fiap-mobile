@@ -73,7 +73,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - Splash da Capa validada no iPhone 17 (006 T008, 2026-12-20).
 - 009-melhorias implementada (2026-12-20): confirmação de SAIR e do voltar da seleção, voltar do
   BOLETIM vai à AGENDA, puxar para atualizar no Firebase, ErrorBoundary e "TENTAR NOVAMENTE" na
-  restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora.
+  restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora,
+  leitura completa da disciplina no leitor de tela (FR-011).
   Validada no emulador Android e pelo responsável (2026-12-20).
 - Próximo: README com prints, bundle id do iOS (ainda o
   do template), merge na `main` e repositório público (privado hoje; publicar só ao final, com o

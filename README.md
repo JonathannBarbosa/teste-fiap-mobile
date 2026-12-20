@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 28 suítes, 196 testes, todos passando.
+Medição de 2026-12-20: 28 suítes, 202 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 95,75% |
-| Ramificações | 90,76% |
-| Funções | 94,5% |
-| Linhas | 95,92% |
+| Instruções | 95,77% |
+| Ramificações | 90,92% |
+| Funções | 94,52% |
+| Linhas | 95,94% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -140,7 +140,8 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
   Android no BOLETIM vai à AGENDA e nunca encerra a sessão; no modo Firebase, puxar a tela para
   baixo relê os dados do Firestore; um erro inesperado ou a falta de rede ao reabrir no Firebase
   mostra "TENTAR NOVAMENTE"; tocar na aba ativa volta ao topo; a lista de dias fecha pelo voltar
-  ou por um toque fora.
+  ou por um toque fora; no boletim, o leitor de tela (VoiceOver/TalkBack) lê cada disciplina
+  com nota e faltas ("Matemática I, nota 7,5, 2 faltas").
 
 ## Android 17 (API 37) em modo de desenvolvimento
 

@@ -21,6 +21,23 @@ export function formatFaltas(faltas: number | null): string {
   return faltas === null ? '-' : String(faltas);
 }
 
+/**
+ * Leitura completa para o leitor de tela: "Matemática I, nota 7,5, 2 faltas"; sem valor, "sem
+ * nota" e "faltas não informadas" (specs/009-melhorias FR-011).
+ */
+export function rotuloDisciplina(
+  nome: string,
+  nota: number | null,
+  faltas: number | null,
+): string {
+  const n = nota === null ? 'sem nota' : `nota ${formatNota(nota)}`;
+  const f =
+    faltas === null
+      ? 'faltas não informadas'
+      : `${faltas} ${faltas === 1 ? 'falta' : 'faltas'}`;
+  return `${nome}, ${n}, ${f}`;
+}
+
 /** "1º TRIMESTRE": indicador ordinal (U+00BA), como no texto do nó do Figma. */
 export function rotuloTrimestre(numero: number): string {
   return `${numero}\u00BA TRIMESTRE`;

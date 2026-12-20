@@ -5,6 +5,7 @@ import {
   formatFaltas,
   formatNota,
   rotuloAno,
+  rotuloDisciplina,
   rotuloTrimestre,
 } from '../src/features/boletim/format';
 import { joana, rafael } from '../test/fixtures';
@@ -90,5 +91,16 @@ describe('boletimEfetivo (FR-009, FR-013)', () => {
   it('sem aluno ou sem boletim → null', () => {
     expect(boletimEfetivo(null, null)).toBeNull();
     expect(boletimEfetivo(null, { ...rafael, boletim: [] })).toBeNull();
+  });
+});
+
+describe('rotuloDisciplina (009 FR-011)', () => {
+  it.each([
+    ['Matemática I', 7.5, 2, 'Matemática I, nota 7,5, 2 faltas'],
+    ['Arte', 8, 1, 'Arte, nota 8,0, 1 falta'],
+    ['Inglês', 10, 0, 'Inglês, nota 10,0, 0 faltas'],
+    ['Física', null, null, 'Física, sem nota, faltas não informadas'],
+  ])('%s', (nome, nota, faltas, esperado) => {
+    expect(rotuloDisciplina(nome, nota, faltas)).toBe(esperado);
   });
 });

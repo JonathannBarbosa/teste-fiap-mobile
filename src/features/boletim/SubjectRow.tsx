@@ -13,7 +13,7 @@ import Box from '../../components/Box';
 import Text from '../../components/Text';
 import type { Theme } from '../../theme/theme';
 import type { ResultadoDisciplina } from '../auth/data/responsaveis';
-import { formatFaltas, formatNota } from './format';
+import { formatFaltas, formatNota, rotuloDisciplina } from './format';
 
 const FADE_MS = 200;
 const CHEVRON_MS = 200;
@@ -58,7 +58,15 @@ export default function SubjectRow({
       <Pressable
         testID={`boletim-subject-${id}`}
         accessibilityRole="button"
-        accessibilityLabel={nome}
+        // Nome, nota e faltas numa leitura só, mesmo fechada (009 FR-011).
+        accessibilityLabel={rotuloDisciplina(
+          disciplina.nome,
+          disciplina.nota,
+          disciplina.faltas,
+        )}
+        accessibilityHint={
+          aberta ? 'Fecha nota e faltas' : 'Mostra nota e faltas'
+        }
         accessibilityState={{ expanded: aberta }}
         onPress={onToggle}
       >
@@ -84,6 +92,9 @@ export default function SubjectRow({
       </Pressable>
       {aberta ? (
         <Animated.View
+          // Já lidos no rótulo da linha: o leitor de tela não repete (009 FR-011).
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
           entering={FadeIn.duration(FADE_MS).reduceMotion(ReduceMotion.System)}
           exiting={FadeOut.duration(FADE_MS).reduceMotion(ReduceMotion.System)}
         >

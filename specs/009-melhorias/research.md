@@ -46,3 +46,10 @@
   `surface`), voltar no BOLETIM vai à AGENDA. Voltar ao topo coberto por teste (o boletim fechado
   cabe na tela).
 - Validado também pelo responsável do projeto em 2026-12-20.
+
+## R5. Leitura completa da disciplina
+
+- **Decisão**: `rotuloDisciplina` em `boletim/format.ts` monta o `accessibilityLabel` com o nome
+  original (não em maiúsculas, que alguns leitores soletram). `accessibilityHint` diz o que o toque
+  faz. A área de nota e faltas aberta fica oculta para o leitor (`accessibilityElementsHidden` e
+  `importantForAccessibility="no-hide-descendants"`), porque o rótulo já a contém.

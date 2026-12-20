@@ -6,7 +6,7 @@
 
 **Status**: Aprovada (2026-12-20)
 
-**Entrada**: propostas 1, 3, 5, "tocar na aba ativa volta ao topo" e "fechar a lista de dias" do artefato de melhorias
+**Entrada**: propostas 1, 3, 5, "tocar na aba ativa volta ao topo" e "fechar a lista de dias" e "leitura completa da disciplina" do artefato de melhorias
 (https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa), escolhidas pelo responsável do projeto em
 2026-12-20. Sem mudar cores nem layout do Figma; o que o Figma não tem usa componentes nativos.
 
@@ -61,6 +61,9 @@
 2. **Dado** a lista de dias aberta, **Quando** uso o voltar do Android ou toco fora dela, **Então** a
    lista fecha e o dia não muda (FR-010).
 
+3. **Dado** o VoiceOver ou TalkBack ligado, **Quando** o foco chega a uma disciplina, **Então** ouço
+   nome, nota e faltas e o que o toque faz (FR-011).
+
 ## Requisitos *(obrigatório)*
 
 - **FR-001**: SAIR do cabeçalho DEVE pedir confirmação com alerta nativo: título "Sair da conta?",
@@ -82,6 +85,10 @@
 - **FR-009**: Tocar na aba já ativa DEVE rolar a tela ao topo (ajuste na 002).
 - **FR-010**: Com a lista de dias aberta, o voltar do Android e o toque fora dela DEVEM fechar a lista
   sem trocar o dia (ajuste na 003).
+- **FR-011**: Cada disciplina do boletim DEVE ser lida pelo leitor de tela como "Matemática I, nota
+  7,5, 2 faltas" ("sem nota" e "faltas não informadas" sem valor; "1 falta" no singular), aberta ou
+  fechada, com o hint "Mostra nota e faltas" ou "Fecha nota e faltas"; nota e faltas abertas não são
+  lidas de novo (ajuste na 004).
 
 ## Critérios de Sucesso *(obrigatório)*
 

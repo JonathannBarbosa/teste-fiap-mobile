@@ -191,22 +191,30 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
     );
     await fireEvent.press(screen.getByTestId('boletim-trimester-1'));
     await fireEvent.press(screen.getByTestId('boletim-subject-1-0'));
-    expect(screen.getByTestId('boletim-grade-1-0')).toHaveTextContent(
-      'Nota:9,5',
-    );
-    expect(screen.getByTestId('boletim-absences-1-0')).toHaveTextContent(
-      'Faltas: 0',
-    );
+    expect(
+      screen.getByTestId('boletim-grade-1-0', { includeHiddenElements: true }),
+    ).toHaveTextContent('Nota:9,5');
+    expect(
+      screen.getByTestId('boletim-absences-1-0', {
+        includeHiddenElements: true,
+      }),
+    ).toHaveTextContent('Faltas: 0');
     await fireEvent.press(screen.getByTestId('boletim-trimester-2'));
     await fireEvent.press(screen.getByTestId('boletim-subject-2-0'));
-    expect(screen.getByTestId('boletim-grade-2-0')).toHaveTextContent('Nota:-');
-    expect(screen.getByTestId('boletim-grade-1-0')).toBeTruthy();
+    expect(
+      screen.getByTestId('boletim-grade-2-0', { includeHiddenElements: true }),
+    ).toHaveTextContent('Nota:-');
+    expect(
+      screen.getByTestId('boletim-grade-1-0', { includeHiddenElements: true }),
+    ).toBeTruthy();
     await fireEvent.press(screen.getByTestId('tab-agenda'));
     await fireEvent.press(screen.getByTestId('tab-boletim'));
-    expect(screen.getByTestId('boletim-grade-1-0')).toHaveTextContent(
-      'Nota:9,5',
-    );
-    expect(screen.getByTestId('boletim-grade-2-0')).toBeTruthy();
+    expect(
+      screen.getByTestId('boletim-grade-1-0', { includeHiddenElements: true }),
+    ).toHaveTextContent('Nota:9,5');
+    expect(
+      screen.getByTestId('boletim-grade-2-0', { includeHiddenElements: true }),
+    ).toBeTruthy();
   });
 
   it('o cabeçalho rola junto com o conteúdo (FR-010)', async () => {
