@@ -183,21 +183,24 @@ No modo JSON o login é só por CPF, como no Figma.
 - **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
   formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste
   não tem esses casos).
-- **Melhorias de uso** (spec 009): "SAIR" pede confirmação ("Sair da conta?"); o voltar do
-  Android no BOLETIM vai à AGENDA e nunca encerra a sessão; no modo Firebase, puxar a tela para
-  baixo relê os dados do Firestore; um erro inesperado ou a falta de rede ao reabrir no Firebase
-  mostra "TENTAR NOVAMENTE"; tocar na aba ativa volta ao topo; a lista de dias fecha pelo voltar
-  ou por um toque fora; no boletim, o leitor de tela (VoiceOver/TalkBack) lê cada disciplina
-  com nota e faltas ("Matemática I, nota 7,5, 2 faltas"); abrir um trimestre rola a tela até
-  mostrar as disciplinas, com uma barra sobre elas: "VER TODAS" abre todas de uma vez (fechar o
-  trimestre recolhe todas) e o ícone de filtro abre o menu nativo para ordenar por maior ou menor
-  nota, mais faltas ou nome; a troca de aluno é anunciada ("Mostrando Joana"); na agenda, o leitor de tela lê
-  um resumo do dia ("6 aulas, das 07:15 às 12:15") e cada aula de uma vez; o login aceita o
-  preenchimento pelo gerenciador de senhas; no Firebase, o login abre no último tipo usado (CPF ou
-  e-mail) e uma sessão encerrada fora do app volta ao login; num dia sem aulas, "VER PRÓXIMO DIA COM
-  AULAS" pula para o próximo; com a fonte do sistema aumentada, os textos crescem sem ser
-  cortados; o leitor de tela anuncia os seletores de dia e de ano como lista de escolha; no
-  Firebase, o bloqueio por excesso de tentativas tem mensagem própria.
+- **Melhorias de uso** (spec 009):
+  - **Sessão e navegação**: "SAIR" pede confirmação ("Sair da conta?"). O voltar do Android
+    nunca encerra a sessão: no BOLETIM vai para a AGENDA. Tocar na aba ativa volta ao topo.
+  - **Login**: aceita o preenchimento pelo gerenciador de senhas. No modo Firebase, abas "CPF" e
+    "E-MAIL" com traço animado, abrindo no último tipo usado, e mensagem própria quando há
+    tentativas demais.
+  - **Agenda**: a lista de dias fecha pelo voltar ou por um toque fora. Num dia sem aulas,
+    "VER PRÓXIMO DIA COM AULAS" leva ao próximo dia com aulas.
+  - **Boletim**: abrir um trimestre rola a tela até as disciplinas. Uma barra sobre elas traz
+    "VER TODAS" (abre todas de uma vez) e o menu nativo para ordenar por maior ou menor nota,
+    mais faltas ou nome. Fechar o trimestre recolhe as disciplinas.
+  - **Erros e dados**: um erro inesperado mostra "TENTAR NOVAMENTE" em vez de fechar o app. No
+    modo Firebase, puxar a tela para baixo relê os dados, a falta de rede ao reabrir também
+    oferece "TENTAR NOVAMENTE" e uma sessão encerrada fora do app volta ao login.
+  - **Acessibilidade**: o leitor de tela (VoiceOver/TalkBack) lê cada disciplina com nota e
+    faltas ("Matemática I, nota 7,5, 2 faltas"), lê um resumo do dia na agenda ("6 aulas, das
+    07:15 às 12:15"), anuncia a troca de aluno ("Mostrando Joana") e trata os seletores de dia e
+    de ano como lista de escolha. Com a fonte do sistema aumentada, os textos crescem sem cortar.
 - **Últimos dados sem internet** (spec 010, modo Firebase): cada leitura do Firestore guarda uma
   cópia criptografada (Keychain no iOS, AES-GCM com chave no Keystore no Android, via
   `react-native-keychain`); sem rede, o app reabre com ela. SAIR apaga a cópia.
