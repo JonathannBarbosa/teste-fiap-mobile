@@ -53,7 +53,7 @@ anual (notas e faltas), seguindo o layout do Figma e os dados do JSON do teste.
 | Bônus: anos anteriores | [004](../specs/004-boletim/spec.md) (história 3) | `YearSelector` |
 | Escolha do aluno (fora do rodapé, oculta com um aluno) | [005](../specs/005-selecionar-aluno/spec.md) | `StudentSelectScreen`, `selectedStudent` |
 | Animações em todas as telas | 001 a 006 (requisito de cada spec) e [009](../specs/009-melhorias/spec.md) (FR-026 a FR-031) | `TrimesterReveal`, `TrimesterCard`, `revelar` |
-| Desenvolvido com IA e SDD | `.specify/`, `.claude/skills`, `CLAUDE.md`, `specs/` | — |
+| Desenvolvido com IA e SDD | `.specify/`, `AGENTS.md`, `CLAUDE.md`, `.claude/skills`, `specs/` | — |
 | Tecnologias: React Native CLI, TypeScript, Restyle, yarn | seção 2 (restrições) | `tsc`, `lint` |
 | Extra: splash screen | [006](../specs/006-splash-screen/spec.md) | `App` |
 | Extra: cenários de erro | [007](../specs/007-cenarios-de-erro/spec.md) | `missing-data`, `data-error` |
@@ -265,8 +265,9 @@ Spec-Driven Development com o GitHub Spec Kit. Cada funcionalidade passa por:
 | Verificação | `/speckit-analyze`, testes, quickstart | `checklists/`, `quickstart.md` |
 | Gestão de configuração | Conventional Commits citando a spec | histórico do git |
 
-Princípios do projeto em `.specify/memory/constitution.md`; configuração da IA em
-`.claude/skills`.
+Princípios do projeto em `.specify/memory/constitution.md`; instruções para qualquer agente de IA
+em `AGENTS.md` (importado pelo `CLAUDE.md`); comandos do Spec Kit em `.claude/skills`, e para outras
+ferramentas via `specify integration install <nome>`.
 
 ## 9. Decisões de arquitetura
 

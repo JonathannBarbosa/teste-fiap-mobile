@@ -264,6 +264,11 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement`, com artefatos em
 `specs/<nnn-nome>/`.
 
+As instruções para agentes de IA ficam em [`AGENTS.md`](AGENTS.md), que vale para qualquer
+ferramenta (o `CLAUDE.md` só o importa). Os comandos do Spec Kit vêm instalados para o Claude
+Code; para outra IA, `specify integration install <nome>` (ex.: `codex`, `cursor-agent`,
+`copilot`, `gemini`).
+
 | Feature | Status |
 |---|---|
 | 001-login | implementada, validada em iOS e Android, conferida com o Figma |
