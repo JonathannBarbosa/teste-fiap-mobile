@@ -40,4 +40,8 @@
   iPhone 17 em 2026-12-20
 - [X] T029 Implementação: fade dos trimestres ao trocar de ano (FR-029)
 - [X] T030 Implementação: linhas deslizam ao abrir ou fechar uma disciplina (FR-030)
+- [X] T031 Testes e implementação: lista encolhe ao fechar o trimestre (FR-031); conferido no
+  emulador Android em 2026-12-20
+- [X] T032 Implementação: tema escuro do Android para menu e alertas (FR-032); conferido no
+  emulador Android em 2026-12-20
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`

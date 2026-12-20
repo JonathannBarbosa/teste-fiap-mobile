@@ -29,7 +29,7 @@ anual (notas e faltas), seguindo o layout do Figma e os dados do JSON do teste.
 | 2 | Usabilidade e acessibilidade | Fiel ao Figma; leitor de tela, fonte grande e "reduzir movimento" respeitados. |
 | 3 | Eficiência de desempenho | Animações na UI thread (Reanimated), sem travar a navegação. |
 | 4 | Segurança | Cada responsável vê só os próprios dados; nada sensível em texto puro no aparelho. |
-| 5 | Manutenibilidade | Código por funcionalidade, TypeScript strict, 249 testes e 94% de cobertura de linhas. |
+| 5 | Manutenibilidade | Código por funcionalidade, TypeScript strict, 250 testes e 94% de cobertura de linhas. |
 | 6 | Portabilidade | Mesmo código em iOS e Android, validado nos dois. |
 
 ### 1.3 Partes interessadas (ISO/IEC/IEEE 42010)
@@ -188,6 +188,8 @@ Android nunca encerra a sessão.
 | Cópia offline | Keychain, `WHEN_UNLOCKED_THIS_DEVICE_ONLY` | AES-GCM com chave no Keystore |
 | Rede em release | ATS sem exceções arbitrárias | tráfego sem criptografia bloqueado |
 | Backup | — | `allowBackup="false"` |
+| Ícone | `AppIcon.png` 1024 universal | adaptativo (`mipmap-anydpi-v26`) e versões por densidade |
+| Tema nativo | escuro (sistema) | `Theme.AppCompat.NoActionBar`, menu `#262626` e acento turquesa |
 
 Firebase: projeto com Authentication (e-mail e senha, cadastro público desligado) e Firestore com
 as regras de `firestore.rules`. Passo a passo no README.
@@ -199,13 +201,17 @@ as regras de `firestore.rules`. Passo a passo no README.
 Todas as medidas, cores e fontes vêm do Figma, lidas nos nós do arquivo e registradas no
 `research.md` de cada spec (seção "Conferência com o Figma"). Componentes usam só tokens do tema.
 Acréscimos ao Figma aprovados: abas CPF / E-MAIL (modo Firebase), barra VER TODAS / ordenar no
-trimestre aberto e "VER PRÓXIMO DIA COM AULAS".
+trimestre aberto, "VER PRÓXIMO DIA COM AULAS", três pontos no botão durante o login e o ícone do
+app (FIAP SCHOOL no fundo preto).
 
 ### 8.2 Animação
 
-Reanimated 4 em todas as telas: entrada escalonada do login, traço das abas, linha dos campos,
-abertura de listas, trimestres e disciplinas, troca de título e fade da splash. Todas respeitam
-"reduzir movimento" do sistema.
+Reanimated 4 em todas as telas, na thread de interface: entrada escalonada do login, traço das
+abas, linha dos campos, três pontos no botão durante o login, abertura de listas, disciplinas em
+cascata ao abrir o trimestre, lista que encolhe ao fechar, linhas que deslizam ao abrir uma
+disciplina, fade na troca de ano e de aluno, troca de título e fade da splash. Todas respeitam
+"reduzir movimento" do sistema. As propostas de animação foram avaliadas pelo responsável em
+duas rodadas (009 research R18 e R19).
 
 ### 8.3 Acessibilidade
 
@@ -237,8 +243,8 @@ aos apps, proteção contra enumeração de e-mail e App Check.
 | Integração | Fluxos do `App` (login, sessão, troca de aluno, erros), com Firebase simulado | Jest + mocks |
 | Sistema (manual) | Roteiros do `quickstart.md` de cada spec no iPhone 17 e no emulador Android API 37 | simulador e emulador |
 
-Resultado em 20/12/2026: 31 suítes, 249 testes, todos passando; cobertura de 94,32% das
-instruções, 89,98% das ramificações, 91,22% das funções e 94,49% das linhas. Fora da cobertura
+Resultado em 20/12/2026: 31 suítes, 250 testes, todos passando; cobertura de 94,34% das
+instruções, 89,72% das ramificações, 91,07% das funções e 94,49% das linhas. Fora da cobertura
 automática: o SDK real do Firebase e o layout nativo, validados nos aparelhos.
 
 Portões de qualidade antes de cada commit: `yarn tsc --noEmit`, `yarn lint` e `yarn test`.
@@ -300,6 +306,7 @@ principais:
 | Token de sessão do Firebase no AsyncStorage | Entra no backup do iOS | Padrão do SDK; avaliar persistência criptografada |
 | App Check não configurado | Outros clientes podem usar a chave de API | Ativar App Check antes de produção |
 | Abrir sem internet não testado no iOS | Validado no Android e por testes | Testar num build release |
+| Campo de senha sem `secureTextEntry` (asteriscos desenhados por cima, 001 R9b) | Serviços de acessibilidade e automação leem o valor digitado | Usar `secureTextEntry` com o visual do Figma, se o design permitir |
 | Área de toque das listas menor que 44 | Mais difícil para algumas pessoas | Exige mudar o espaçamento do Figma (decisão do design) |
 
 ## 12. Glossário

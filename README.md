@@ -35,7 +35,7 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 31 suítes, 249 testes, todos passando.
+Medição de 2026-12-20: 31 suítes, 250 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
@@ -195,8 +195,8 @@ No modo JSON o login é só por CPF, como no Figma.
   - **Boletim**: abrir um trimestre rola a tela até as disciplinas. Uma barra sobre elas traz
     "VER TODAS" (abre todas de uma vez) e o menu nativo para ordenar por maior ou menor nota,
     mais faltas ou nome. Fechar o trimestre recolhe as disciplinas, que entram em cascata ao
-    abrir. Abrir uma disciplina faz as linhas de baixo deslizarem; trocar de ano traz os
-    trimestres com fade.
+    abrir e encolhem ao fechar. Abrir uma disciplina faz as linhas de baixo deslizarem; trocar
+    de ano traz os trimestres com fade. No Android, o menu de ordenar usa as cores do app.
   - **Erros e dados**: um erro inesperado mostra "TENTAR NOVAMENTE" em vez de fechar o app. No
     modo Firebase, puxar a tela para baixo relê os dados, a falta de rede ao reabrir também
     oferece "TENTAR NOVAMENTE" e uma sessão encerrada fora do app volta ao login.
@@ -241,7 +241,7 @@ Fonte Montserrat Regular, Medium, SemiBold e Bold (SIL OFL) em `src/assets/fonts
 [docs/arquitetura.md](docs/arquitetura.md): arquitetura no modelo arc42, com rastreabilidade
 dos requisitos (ISO/IEC/IEEE 29148), metas e cenários de qualidade (ISO/IEC 25010), visões e
 decisões (ISO/IEC/IEEE 42010), estratégia de testes (ISO/IEC/IEEE 29119) e processo SDD
-(ISO/IEC/IEEE 12207).
+(ISO/IEC/IEEE 12207). Versão em PDF: [docs/arquitetura.pdf](docs/arquitetura.pdf).
 
 ## Decisões
 
@@ -255,7 +255,7 @@ a conferência com o Figma, como no Spec Kit:
 
 Acréscimos ao Figma, todos aprovados e registrados na spec: abas "CPF | E-MAIL" no login
 (modo Firebase), barra "VER TODAS" / ordenar no trimestre aberto e "VER PRÓXIMO DIA COM AULAS"
-no dia sem aulas, e os três pontos no botão durante o login.
+no dia sem aulas, os três pontos no botão durante o login e o ícone do app (FIAP SCHOOL no fundo preto).
 
 ## Processo (Spec-Driven Development)
 

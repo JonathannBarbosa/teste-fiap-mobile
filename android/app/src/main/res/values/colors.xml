@@ -1,3 +1,7 @@
 <resources>
     <color name="bootsplash_background">#000000</color>
+    <!-- Cores do app (src/theme/theme.ts) para menus e alertas nativos (009 FR-032). -->
+    <color name="turquesa">#29F4D5</color>
+    <color name="superficie">#262626</color>
+    <color name="ic_launcher_background">#000000</color>
 </resources>

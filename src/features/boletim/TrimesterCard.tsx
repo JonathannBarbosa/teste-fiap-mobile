@@ -1,10 +1,16 @@
-import React, { useEffect, useRef } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Image,
+  type LayoutChangeEvent,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { MenuView } from '@react-native-menu/menu';
 import Animated, {
+  Easing,
   FadeIn,
   FadeInDown,
-  FadeOut,
   LinearTransition,
   ReduceMotion,
   useAnimatedStyle,
@@ -27,6 +33,8 @@ import { useRevelar } from '../shell/revelar';
 
 const FADE_MS = 200;
 const CHEVRON_MS = 200;
+/** Fechar o trimestre: a lista encolhe até sumir (009 FR-031). */
+const FECHAR_MS = 250;
 /** Cascata das disciplinas (009 FR-026). */
 const CASCATA_MS = 200;
 const CASCATA_PASSO_MS = 30;
@@ -69,6 +77,43 @@ export default function TrimesterCard({
     });
   }, [aberto, giro]);
 
+  // Fechar: a lista fica montada enquanto encolhe e esmaece; depois sai (009 FR-031).
+  const [listaMontada, setListaMontada] = useState(aberto);
+  const alturaMedida = useRef(0);
+  const alturaLista = useSharedValue(-1); // -1: altura automática
+  const opacidadeLista = useSharedValue(1);
+  useEffect(() => {
+    if (aberto) {
+      alturaLista.value = -1;
+      opacidadeLista.value = 1;
+      setListaMontada(true);
+      return;
+    }
+    if (!listaMontada) {
+      return;
+    }
+    const opcoes = {
+      duration: FECHAR_MS,
+      easing: Easing.inOut(Easing.cubic),
+      reduceMotion: ReduceMotion.System,
+    };
+    alturaLista.value = alturaMedida.current;
+    alturaLista.value = withTiming(0, opcoes);
+    opacidadeLista.value = withTiming(0, opcoes);
+    const timer = setTimeout(() => setListaMontada(false), FECHAR_MS);
+    return () => clearTimeout(timer);
+  }, [aberto, listaMontada, alturaLista, opacidadeLista]);
+  // Sempre devolve height e overflow: o Reanimated não desfaz uma chave que some do estilo,
+  // e a altura 0 do fechamento ficaria presa ao reabrir.
+  const listaStyle = useAnimatedStyle(() => {
+    const auto = alturaLista.value < 0;
+    return {
+      height: auto ? 'auto' : alturaLista.value,
+      overflow: auto ? 'visible' : 'hidden',
+      opacity: opacidadeLista.value,
+    };
+  });
+
   const chevronStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${giro.value}deg` }],
   }));
@@ -109,12 +154,10 @@ export default function TrimesterCard({
     return () => clearTimeout(timer);
   }, [aberto, revelar]);
 
+  // Sem transição de layout no cartão: ela brigava com a altura animada do fechamento e
+  // escondia os trimestres de baixo durante a animação (009 FR-031).
   return (
-    <Animated.View
-      layout={LinearTransition.duration(FADE_MS).reduceMotion(
-        ReduceMotion.System,
-      )}
-    >
+    <Animated.View>
       <Box
         ref={cartaoRef}
         collapsable={false}
@@ -161,113 +204,127 @@ export default function TrimesterCard({
             />
           </Box>
         </Pressable>
-        {aberto ? (
+        {aberto || listaMontada ? (
+          // Entrada no invólucro; altura e opacidade do fechamento no filho (Reanimated não
+          // mistura animação de layout com estilo animado no mesmo componente).
           <Animated.View
             entering={FadeIn.duration(FADE_MS).reduceMotion(
               ReduceMotion.System,
             )}
-            exiting={FadeOut.duration(FADE_MS).reduceMotion(
-              ReduceMotion.System,
-            )}
           >
-            {/* Figma: 1ª disciplina 16 abaixo do cartão; 34 da última até o próximo cartão. */}
-            <Box paddingTop="subjectListTop" marginBottom="subjectListBottom">
-              {chavesDisciplinas.length > 1 ? (
-                // Barra da lista: VER TODAS à esquerda, ordenar à direita (009 FR-014, FR-020).
-                <Box
-                  testID={`boletim-toolbar-${trimestre.trimestre}`}
-                  flexDirection="row"
-                  alignItems="center"
-                  justifyContent="space-between"
-                  paddingLeft="subjectInset"
-                  paddingRight="cardInset"
-                  paddingVertical="xs"
-                >
-                  <Pressable
-                    testID={`boletim-all-${trimestre.trimestre}`}
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      todasAbertas
-                        ? `Fechar todas as disciplinas do ${rotulo.toLowerCase()}`
-                        : `Ver todas as disciplinas do ${rotulo.toLowerCase()}`
-                    }
-                    hitSlop={alvo}
-                    onPress={alternarTodas}
+            <Animated.View
+              testID={`boletim-trimester-${trimestre.trimestre}-lista`}
+              onLayout={(e: LayoutChangeEvent) => {
+                if (aberto) {
+                  alturaMedida.current = e.nativeEvent.layout.height;
+                }
+              }}
+              style={listaStyle}
+            >
+              {/* Figma: 1ª disciplina 16 abaixo do cartão; 34 da última até o próximo cartão. */}
+              <Box paddingTop="subjectListTop" marginBottom="subjectListBottom">
+                {chavesDisciplinas.length > 1 ? (
+                  // Barra da lista: VER TODAS à esquerda, ordenar à direita (009 FR-014, FR-020).
+                  <Box
+                    testID={`boletim-toolbar-${trimestre.trimestre}`}
+                    flexDirection="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    paddingLeft="subjectInset"
+                    paddingRight="cardInset"
+                    paddingVertical="xs"
                   >
-                    <Text variant="actionAccent">
-                      {todasAbertas ? 'FECHAR TODAS' : 'VER TODAS'}
-                    </Text>
-                  </Pressable>
-                  <MenuView
-                    testID={`boletim-sort-${trimestre.trimestre}`}
-                    title="Ordenar disciplinas"
-                    isAnchoredToRight
-                    themeVariant="dark"
-                    hitSlop={alvo}
-                    actions={ORDENS.map(o => ({
-                      id: o.id,
-                      title: o.titulo,
-                      state: o.id === ordem ? 'on' : 'off',
-                    }))}
-                    onPressAction={({ nativeEvent }) => {
-                      const escolhida = ORDENS.find(
-                        o => o.id === nativeEvent.event,
-                      );
-                      if (escolhida) {
-                        onOrdenar?.(escolhida.id);
-                      }
-                    }}
-                  >
-                    <View
-                      accessible
+                    <Pressable
+                      testID={`boletim-all-${trimestre.trimestre}`}
                       accessibilityRole="button"
-                      accessibilityLabel={`Ordenar disciplinas do ${rotulo.toLowerCase()}`}
-                      accessibilityValue={{
-                        text: ORDENS.find(o => o.id === ordem)?.titulo,
-                      }}
-                      style={styles.ordenar}
+                      accessibilityLabel={
+                        todasAbertas
+                          ? `Fechar todas as disciplinas do ${rotulo.toLowerCase()}`
+                          : `Ver todas as disciplinas do ${rotulo.toLowerCase()}`
+                      }
+                      hitSlop={alvo}
+                      onPress={alternarTodas}
                     >
-                      <Image
-                        source={filtro}
-                        accessible={false}
-                        tintColor={colors.primary}
-                        style={{ width: sizes.chevron, height: sizes.chevron }}
-                      />
-                      <Text variant="actionAccent" marginLeft="xs">
-                        {ORDENS.find(o => o.id === ordem)?.rotulo}
+                      <Text variant="actionAccent">
+                        {todasAbertas ? 'FECHAR TODAS' : 'VER TODAS'}
                       </Text>
-                    </View>
-                  </MenuView>
-                </Box>
-              ) : null}
-              {ordenarDisciplinas(trimestre.disciplinas, ordem).map(
-                ({ disciplina: d, indice: i }, posicao) => {
-                  const chaveDisciplina = `${chave}:${i}`;
-                  // Cascata ao abrir o trimestre (009 FR-026): só na montagem; reordenar
-                  // mantém as chaves e não repete a entrada.
-                  return (
-                    <Animated.View
-                      key={`${i}-${d.nome}`}
-                      entering={FadeInDown.duration(CASCATA_MS)
-                        .delay(posicao * CASCATA_PASSO_MS)
-                        .reduceMotion(ReduceMotion.System)}
-                      // Abrir ou fechar uma disciplina: as linhas de baixo deslizam (009 FR-030).
-                      layout={LinearTransition.duration(FADE_MS).reduceMotion(
-                        ReduceMotion.System,
-                      )}
+                    </Pressable>
+                    <MenuView
+                      testID={`boletim-sort-${trimestre.trimestre}`}
+                      title="Ordenar disciplinas"
+                      isAnchoredToRight
+                      themeVariant="dark"
+                      hitSlop={alvo}
+                      actions={ORDENS.map(o => ({
+                        id: o.id,
+                        title: o.titulo,
+                        // Android: texto branco sobre o fundo escuro do menu (009 FR-032).
+                        titleColor: colors.textPrimary,
+                        state: o.id === ordem ? 'on' : 'off',
+                      }))}
+                      onPressAction={({ nativeEvent }) => {
+                        const escolhida = ORDENS.find(
+                          o => o.id === nativeEvent.event,
+                        );
+                        if (escolhida) {
+                          onOrdenar?.(escolhida.id);
+                        }
+                      }}
                     >
-                      <SubjectRow
-                        trimestre={trimestre.trimestre}
-                        indice={i}
-                        disciplina={d}
-                        aberta={abertos.includes(chaveDisciplina)}
-                        onToggle={() => onToggle(chaveDisciplina)}
-                      />
-                    </Animated.View>
-                  );
-                },
-              )}
-            </Box>
+                      <View
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel={`Ordenar disciplinas do ${rotulo.toLowerCase()}`}
+                        accessibilityValue={{
+                          text: ORDENS.find(o => o.id === ordem)?.titulo,
+                        }}
+                        style={styles.ordenar}
+                      >
+                        <Image
+                          source={filtro}
+                          accessible={false}
+                          tintColor={colors.primary}
+                          style={{
+                            width: sizes.chevron,
+                            height: sizes.chevron,
+                          }}
+                        />
+                        <Text variant="actionAccent" marginLeft="xs">
+                          {ORDENS.find(o => o.id === ordem)?.rotulo}
+                        </Text>
+                      </View>
+                    </MenuView>
+                  </Box>
+                ) : null}
+                {ordenarDisciplinas(trimestre.disciplinas, ordem).map(
+                  ({ disciplina: d, indice: i }, posicao) => {
+                    const chaveDisciplina = `${chave}:${i}`;
+                    // Cascata ao abrir o trimestre (009 FR-026): só na montagem; reordenar
+                    // mantém as chaves e não repete a entrada.
+                    return (
+                      <Animated.View
+                        key={`${i}-${d.nome}`}
+                        entering={FadeInDown.duration(CASCATA_MS)
+                          .delay(posicao * CASCATA_PASSO_MS)
+                          .reduceMotion(ReduceMotion.System)}
+                        // Abrir ou fechar uma disciplina: as linhas de baixo deslizam (009 FR-030).
+                        layout={LinearTransition.duration(FADE_MS).reduceMotion(
+                          ReduceMotion.System,
+                        )}
+                      >
+                        <SubjectRow
+                          trimestre={trimestre.trimestre}
+                          indice={i}
+                          disciplina={d}
+                          aberta={abertos.includes(chaveDisciplina)}
+                          onToggle={() => onToggle(chaveDisciplina)}
+                        />
+                      </Animated.View>
+                    );
+                  },
+                )}
+              </Box>
+            </Animated.View>
           </Animated.View>
         ) : null}
       </Box>

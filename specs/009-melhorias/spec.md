@@ -147,6 +147,11 @@
   respeitando "reduzir movimento".
 - **FR-030**: Ao abrir ou fechar uma disciplina, as linhas abaixo DEVEM deslizar até a nova
   posição (200 ms) em vez de pular, respeitando "reduzir movimento".
+- **FR-031**: Ao fechar um trimestre, a lista de disciplinas DEVE encolher até sumir (250 ms,
+  com fade) e os trimestres de baixo DEVEM subir junto, sem pulo, respeitando "reduzir
+  movimento".
+- **FR-032**: No Android, o menu de ordenar e os alertas nativos DEVEM seguir as cores do app:
+  fundo escuro `#262626`, texto branco e marcação turquesa `#29F4D5`.
 
 ## Critérios de Sucesso *(obrigatório)*
 

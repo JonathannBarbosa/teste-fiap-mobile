@@ -1,6 +1,6 @@
 import React from 'react';
 import { ThemeProvider } from '@shopify/restyle';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import TrimesterCard from '../src/features/boletim/TrimesterCard';
 import theme from '../src/theme/theme';
 import { rafael } from '../test/fixtures';
@@ -154,5 +154,31 @@ describe('ordenar as disciplinas (009 FR-020)', () => {
       'MAIOR NOTA',
       { exact: false },
     );
+  });
+
+  it('ao fechar, a lista encolhe e só sai depois da animação (009 FR-031)', async () => {
+    jest.useFakeTimers();
+    try {
+      const props = {
+        trimestre: t1,
+        onToggle: jest.fn(),
+        onSetAbertos: jest.fn(),
+      };
+      const card = (abertos: string[]) => (
+        <ThemeProvider theme={theme}>
+          <TrimesterCard abertos={abertos} {...props} />
+        </ThemeProvider>
+      );
+      const view = await render(card(['t1']));
+      expect(screen.getByTestId('boletim-subject-1-0')).toBeTruthy();
+      await view.rerender(card([]));
+      expect(screen.getByTestId('boletim-trimester-1-lista')).toBeTruthy();
+      await act(async () => {
+        jest.advanceTimersByTime(300);
+      });
+      expect(screen.queryByTestId('boletim-trimester-1-lista')).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

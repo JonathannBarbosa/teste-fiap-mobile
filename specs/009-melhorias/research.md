@@ -172,3 +172,15 @@
 - **Como**: `FadeIn` com `key` no ano para os trimestres; `LinearTransition` (200 ms) em cada
   linha de disciplina, junto com o `FadeIn` / `FadeOut` que já existia no detalhe.
 
+## R20 - Fechar o trimestre e menu do Android (2026-12-20)
+
+- **Fechar o trimestre (FR-031)**: o `exiting` do Reanimated tira a lista do layout na hora, e os
+  trimestres de baixo pulavam. Agora a lista fica montada, a altura medida vai a 0 com fade em
+  250 ms e só então sai. O cartão perdeu a transição de layout (`LinearTransition`), que brigava
+  com a altura animada e escondia os trimestres de baixo durante a animação. O estilo animado
+  sempre devolve `height` e `overflow`, porque o Reanimated não desfaz uma chave que some do
+  estilo (a altura 0 ficava presa ao reabrir).
+- **Menu do Android (FR-032)**: o app usava `Theme.AppCompat.DayNight`, e o `PopupMenu` nativo
+  saía branco. Agora `Theme.AppCompat.NoActionBar` (escuro), `colorAccent` turquesa e
+  `android:popupMenuStyle` com fundo `#262626` e cantos de 8; o texto branco vem de
+  `titleColor` em cada ação. Os alertas nativos (ex.: "Sair da conta?") também ficam escuros.

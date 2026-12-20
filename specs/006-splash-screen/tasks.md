@@ -12,3 +12,5 @@
 - [X] T008 `yarn tsc --noEmit`, `yarn lint`, `yarn jest`; build iOS e validar quickstart 1, 3, 4, 5 (validado no iPhone 17 em 2026-12-20: splash da Capa, sem tela branca, abre na agenda)
 - [X] T009 Build Android e validar quickstart 2 (validado pelo responsável no emulador Android API 37 em 2026-12-19)
 - [X] T010 Comparar com o frame "Capa" (P1, P2); atualizar `README.md` e `CLAUDE.md` (feito em 2026-12-19 com os nós do Figma; ver research.md, "Conferência com o Figma")
+- [X] T011 Ícone do app no iOS (1024 universal) e no Android (adaptativo, comum e redondo)
+  (FR-007); conferido no emulador Android em 2026-12-20

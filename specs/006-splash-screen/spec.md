@@ -69,6 +69,9 @@ preto, sem tela branca, e depois o login (ou a casca, com sessão).
   movimento" ativo.
 - **FR-006**: A splash DEVE reproduzir o frame "Capa" do Figma.
   (Atualizado em 2026-12-20 pelo responsável: usa o logo FIAP SCHOOL do login, largura 306, no fundo preto.)
+- **FR-007**: O ícone do app DEVE mostrar o logo FIAP SCHOOL no fundo preto: "FIAP" grande em
+  turquesa e a tarja rosa "SCHOOL" menor logo abaixo (pedido do responsável em 2026-12-20;
+  acréscimo, o Figma não define ícone).
 
 ## Critérios de Sucesso *(obrigatório)*
 
