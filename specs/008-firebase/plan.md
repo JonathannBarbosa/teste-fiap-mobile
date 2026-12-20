@@ -42,7 +42,7 @@ src/features/auth/data/dataSource.ts       # modo firebase/json (R8)
 src/features/auth/state/AuthContext.tsx    # usa a fonte de dados
 src/features/auth/screens/LoginScreen.tsx  # modo e-mail (R7)
 scripts/seed-firebase.mjs, firestore.rules (R5, R6)
-README.md (passo a passo)
+README.md (aponta para o guia) e docs/firebase.md (passo a passo)
 ```
 
 ## Matriz de Rastreabilidade

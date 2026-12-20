@@ -100,3 +100,12 @@ Firebase com `yarn seed` já recebe senhas próprias.
 - https://firebase.google.com/docs/auth/web/password-auth
 - https://firebase.google.com/docs/firestore/security/get-started
 - https://github.com/goatandsheep/react-native-dotenv
+
+## R10. Passo a passo do Firebase fora do README (2026-12-20)
+
+- **Decisão**: o passo a passo, a segurança e as credenciais do modo Firebase saem do README para
+  `docs/firebase.md`; o README explica que o padrão é o JSON e liga para o guia.
+- **Motivo**: o modo Firebase é opcional e quem avalia usa o JSON; o README fica mais curto e sem
+  repetições. Decisão do responsável.
+- **Alternativas**: manter tudo no README (como pedia a história 2 da spec), recusada pelo tamanho.
+
