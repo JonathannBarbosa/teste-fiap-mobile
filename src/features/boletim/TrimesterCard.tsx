@@ -251,6 +251,10 @@ export default function TrimesterCard({
                       entering={FadeInDown.duration(CASCATA_MS)
                         .delay(posicao * CASCATA_PASSO_MS)
                         .reduceMotion(ReduceMotion.System)}
+                      // Abrir ou fechar uma disciplina: as linhas de baixo deslizam (009 FR-030).
+                      layout={LinearTransition.duration(FADE_MS).reduceMotion(
+                        ReduceMotion.System,
+                      )}
                     >
                       <SubjectRow
                         trimestre={trimestre.trimestre}

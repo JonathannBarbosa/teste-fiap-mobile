@@ -143,6 +143,10 @@
 - **FR-028**: Durante o login, o botão "FAZER LOGIN" DEVE mostrar três pontos pulsando no lugar do
   texto, ocultos ao leitor de tela (o botão já se anuncia ocupado). Acréscimo ao Figma aprovado
   pelo responsável em 2026-12-20; substitui o botão vazio da 001.
+- **FR-029**: Ao trocar de ano no boletim, os trimestres DEVEM voltar com fade (200 ms),
+  respeitando "reduzir movimento".
+- **FR-030**: Ao abrir ou fechar uma disciplina, as linhas abaixo DEVEM deslizar até a nova
+  posição (200 ms) em vez de pular, respeitando "reduzir movimento".
 
 ## Critérios de Sucesso *(obrigatório)*
 

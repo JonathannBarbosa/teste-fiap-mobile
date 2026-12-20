@@ -1,4 +1,5 @@
 import React from 'react';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import Box from '../../components/Box';
 import EmptyMessage from '../../components/EmptyMessage';
 import type { AlunoPublico } from '../auth/data/responsaveis';
@@ -23,6 +24,9 @@ type Props = {
 };
 
 /** Aba BOLETIM: título, seletor de ano e trimestres (004-boletim). */
+/** Fade dos trimestres ao trocar de ano (009 FR-029). */
+const TROCA_ANO_MS = 200;
+
 export default function BoletimScreen({
   aluno,
   semAlunos = false,
@@ -41,19 +45,28 @@ export default function BoletimScreen({
       {aluno && estado && atual ? (
         <>
           <YearSelector anos={anos} ano={atual.ano} onChange={onChangeAno} />
-          {atual.trimestres.map(t => (
-            <TrimesterCard
-              key={`${aluno.rm}-${atual.ano}-${t.trimestre}`}
-              trimestre={t}
-              abertos={estado.abertos}
-              onToggle={onToggle}
-              onSetAbertos={onSetAbertos}
-              ordem={ordens[`${aluno.rm}-${atual.ano}-${t.trimestre}`]}
-              onOrdenar={ordem =>
-                onOrdenar?.(`${aluno.rm}-${atual.ano}-${t.trimestre}`, ordem)
-              }
-            />
-          ))}
+          {/* Troca de ano: os trimestres voltam com fade (009 FR-029). */}
+          <Animated.View
+            key={`${aluno.rm}-${atual.ano}`}
+            testID="boletim-trimestres"
+            entering={FadeIn.duration(TROCA_ANO_MS).reduceMotion(
+              ReduceMotion.System,
+            )}
+          >
+            {atual.trimestres.map(t => (
+              <TrimesterCard
+                key={`${aluno.rm}-${atual.ano}-${t.trimestre}`}
+                trimestre={t}
+                abertos={estado.abertos}
+                onToggle={onToggle}
+                onSetAbertos={onSetAbertos}
+                ordem={ordens[`${aluno.rm}-${atual.ano}-${t.trimestre}`]}
+                onOrdenar={ordem =>
+                  onOrdenar?.(`${aluno.rm}-${atual.ano}-${t.trimestre}`, ordem)
+                }
+              />
+            ))}
+          </Animated.View>
         </>
       ) : aluno ? (
         <EmptyMessage>Boletim indisponível.</EmptyMessage>

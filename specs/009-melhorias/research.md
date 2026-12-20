@@ -164,3 +164,11 @@
   espera visível para ele: os dados chegam junto com o login e, ao reabrir, a splash cobre a
   leitura. Aguarda decisão do responsável sobre onde mostrá-lo.
 
+## R19 - Animações aprovadas na rodada 2 (2026-12-20)
+
+- **Decisão**: aprovadas a troca de ano com fade (FR-029) e a disciplina que abre com as linhas de
+  baixo deslizando (FR-030). Recusadas: trimestres em cascata, troca de aba deslizando, troca de
+  perfil subindo de baixo, ilustração flutuando, destaque no aluno escolhido e seta no atalho.
+- **Como**: `FadeIn` com `key` no ano para os trimestres; `LinearTransition` (200 ms) em cada
+  linha de disciplina, junto com o `FadeIn` / `FadeOut` que já existia no detalhe.
+

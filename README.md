@@ -185,7 +185,8 @@ No modo JSON o login é só por CPF, como no Figma.
   não tem esses casos).
 - **Melhorias de uso** (spec 009):
   - **Sessão e navegação**: "SAIR" pede confirmação ("Sair da conta?"). O voltar do Android
-    nunca encerra a sessão: no BOLETIM vai para a AGENDA. Tocar na aba ativa volta ao topo.
+    nunca encerra a sessão: no BOLETIM vai para a AGENDA. Tocar na aba ativa volta ao topo. Ao
+    trocar de aluno, o conteúdo volta com fade.
   - **Login**: aceita o preenchimento pelo gerenciador de senhas. No modo Firebase, abas "CPF" e
     "E-MAIL" com traço animado, abrindo no último tipo usado, e mensagem própria quando há
     tentativas demais. Durante o login, três pontos pulsam no botão.
@@ -194,7 +195,8 @@ No modo JSON o login é só por CPF, como no Figma.
   - **Boletim**: abrir um trimestre rola a tela até as disciplinas. Uma barra sobre elas traz
     "VER TODAS" (abre todas de uma vez) e o menu nativo para ordenar por maior ou menor nota,
     mais faltas ou nome. Fechar o trimestre recolhe as disciplinas, que entram em cascata ao
-    abrir.
+    abrir. Abrir uma disciplina faz as linhas de baixo deslizarem; trocar de ano traz os
+    trimestres com fade.
   - **Erros e dados**: um erro inesperado mostra "TENTAR NOVAMENTE" em vez de fechar o app. No
     modo Firebase, puxar a tela para baixo relê os dados, a falta de rede ao reabrir também
     oferece "TENTAR NOVAMENTE" e uma sessão encerrada fora do app volta ao login.

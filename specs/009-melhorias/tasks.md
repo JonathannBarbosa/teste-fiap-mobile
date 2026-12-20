@@ -38,4 +38,6 @@
 - [X] T027 Implementação: fade do conteúdo ao trocar de aluno (FR-027)
 - [X] T028 Testes e implementação: três pontos no botão durante o login (FR-028); conferido no
   iPhone 17 em 2026-12-20
+- [X] T029 Implementação: fade dos trimestres ao trocar de ano (FR-029)
+- [X] T030 Implementação: linhas deslizam ao abrir ou fechar uma disciplina (FR-030)
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`
