@@ -80,7 +80,7 @@ O app escolhe a fonte de dados pelo arquivo `.env`:
 - **Sem `.env`** (padrão): dados de `docs/responsaveis.json` e login por CPF. Não precisa
   configurar nada.
 - **Com `.env` preenchido**: Firebase Authentication e Firestore. O login aceita CPF ou e-mail,
-  escolhidos em duas abas, "CPF" e "E-MAIL", com traço animado (acréscimo ao Figma). A sessão fica salva pelo Firebase.
+  em duas abas, "CPF" e "E-MAIL". A sessão fica salva pelo Firebase.
 
 Segurança no modo Firebase:
 
@@ -156,9 +156,7 @@ A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
 
 ## Telas
 
-Prints do iPhone 17 no modo Firebase. No Android as telas são iguais. As abas "CPF | E-MAIL"
-do login só aparecem no modo Firebase; ao trocar, o traço turquesa desliza até a aba escolhida.
-No modo JSON o login é só por CPF, como no Figma.
+Prints do iPhone 17 no modo Firebase. No Android as telas são iguais.
 
 <table>
   <tr>
@@ -186,9 +184,8 @@ No modo JSON o login é só por CPF, como no Figma.
   </tr>
 </table>
 
-- **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável). No
-  modo Firebase, abas "CPF" e "E-MAIL" com traço animado. Sem recuperação de senha nem cadastro,
-  como pede o teste.
+- **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável). Sem
+  recuperação de senha nem cadastro, como pede o teste.
 - **Casca autenticada**: cabeçalho com saudação e aluno selecionado, "TROCAR PERFIL" (para quem
   tem mais de um aluno), "SAIR" e rodapé AGENDA / BOLETIM.
   O último aluno selecionado é lembrado ao reabrir o app; "SAIR" apaga sessão e aluno lembrado.
@@ -207,30 +204,9 @@ No modo JSON o login é só por CPF, como no Figma.
 - **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
   formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste
   não tem esses casos).
-- **Melhorias de uso** (spec 009):
-  - **Sessão e navegação**: "SAIR" pede confirmação ("Sair da conta?"). O voltar do Android
-    nunca encerra a sessão: no BOLETIM vai para a AGENDA. Tocar na aba ativa volta ao topo. Ao
-    trocar de aluno, o conteúdo volta com fade.
-  - **Login**: aceita o preenchimento pelo gerenciador de senhas. No modo Firebase, abas "CPF" e
-    "E-MAIL" com traço animado, abrindo no último tipo usado, e mensagem própria quando há
-    tentativas demais. Durante o login, três pontos pulsam no botão.
-  - **Agenda**: a lista de dias fecha pelo voltar ou por um toque fora. Num dia sem aulas,
-    "VER PRÓXIMO DIA COM AULAS" leva ao próximo dia com aulas.
-  - **Boletim**: abrir um trimestre rola a tela até as disciplinas. Uma barra sobre elas traz
-    "VER TODAS" (abre todas de uma vez) e o menu nativo para ordenar por maior ou menor nota,
-    mais faltas ou nome. Fechar o trimestre recolhe as disciplinas, que entram em cascata ao
-    abrir e encolhem ao fechar. Abrir uma disciplina faz as linhas de baixo deslizarem; trocar
-    de ano traz os trimestres com fade. No Android, o menu de ordenar usa as cores do app.
-  - **Erros e dados**: um erro inesperado mostra "TENTAR NOVAMENTE" em vez de fechar o app. No
-    modo Firebase, puxar a tela para baixo relê os dados, a falta de rede ao reabrir também
-    oferece "TENTAR NOVAMENTE" e uma sessão encerrada fora do app volta ao login.
-  - **Acessibilidade**: o leitor de tela (VoiceOver/TalkBack) lê cada disciplina com nota e
-    faltas ("Matemática I, nota 7,5, 2 faltas"), lê um resumo do dia na agenda ("6 aulas, das
-    07:15 às 12:15"), anuncia a troca de aluno ("Mostrando Joana") e trata os seletores de dia e
-    de ano como lista de escolha. Com a fonte do sistema aumentada, os textos crescem sem cortar.
-- **Últimos dados sem internet** (spec 010, modo Firebase): cada leitura do Firestore guarda uma
-  cópia criptografada (Keychain no iOS, AES-GCM com chave no Keystore no Android, via
-  `react-native-keychain`); sem rede, o app reabre com ela. SAIR apaga a cópia.
+
+Os extras estão resumidos em [Funcionalidades Adicionais](#funcionalidades-adicionais) e
+detalhados nas specs 009 (melhorias de uso) e 010 (dados sem internet).
 
 ## Android 17 (API 37) em modo de desenvolvimento
 
