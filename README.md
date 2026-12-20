@@ -2,7 +2,7 @@
 
 App React Native para responsáveis acompanharem aulas e boletim dos alunos.
 
-## Além do que o teste pede
+## Funcionalidades Adicionais
 
 Todos os requisitos do teste foram atendidos, validados em iOS e Android e conferidos com o
 Figma. Além deles:
