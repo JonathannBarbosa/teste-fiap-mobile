@@ -11,6 +11,7 @@ const mockAuth: {
   authStateReady: jest.fn(() => Promise.resolve()),
 };
 const mockGetDoc = jest.fn();
+let mockObservador: ((user: unknown) => void) | undefined;
 
 jest.mock('firebase/app', () => ({
   getApps: () => [],
@@ -23,6 +24,10 @@ jest.mock('@firebase/auth', () => ({
   getReactNativePersistence: () => ({}),
   signInWithEmailAndPassword: (...args: unknown[]) => mockSignIn(...args),
   signOut: (...args: unknown[]) => mockSignOut(...args),
+  onAuthStateChanged: (_auth: unknown, cb: (user: unknown) => void) => {
+    mockObservador = cb;
+    return () => undefined;
+  },
 }));
 jest.mock('firebase/firestore', () => ({
   getFirestore: () => ({}),
@@ -32,6 +37,7 @@ jest.mock('firebase/firestore', () => ({
 
 import {
   entrar,
+  observarSaida,
   recarregar,
   restaurar,
   sair,
@@ -251,5 +257,17 @@ describe('últimos dados sem internet (010)', () => {
     );
     mockGetDoc.mockRejectedValueOnce(new Error('offline'));
     await expect(restaurar()).rejects.toThrow('offline');
+  });
+});
+
+describe('observarSaida (009 FR-019)', () => {
+  it('avisa só quando a sessão termina', () => {
+    const aoSair = jest.fn();
+    const cancelar = observarSaida(aoSair);
+    mockObservador?.({ uid: 'u1' });
+    expect(aoSair).not.toHaveBeenCalled();
+    mockObservador?.(null);
+    expect(aoSair).toHaveBeenCalledTimes(1);
+    cancelar();
   });
 });

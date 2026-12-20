@@ -10,7 +10,7 @@ Figma. Além deles:
 - **Bônus**: navegação entre anos anteriores no boletim.
 - **Extras**:
   - splash screen e ícone do app;
-  - 250 testes unitários (94% de cobertura de linhas);
+  - 283 testes unitários (96% de cobertura de linhas);
   - cenários de erro tratados (sem alunos, sem dados, arquivo inválido), com "TENTAR NOVAMENTE";
   - Firebase (Authentication e Firestore), com login por CPF ou e-mail em abas animadas, regras
     de segurança e script de carga dos dados;
@@ -67,14 +67,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 31 suítes, 250 testes, todos passando.
+Medição de 2026-12-20: 33 suítes, 283 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 94,32% |
-| Ramificações | 89,98% |
-| Funções | 91,22% |
-| Linhas | 94,49% |
+| Instruções | 96,30% |
+| Ramificações | 92,07% |
+| Funções | 92,13% |
+| Linhas | 96,53% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
