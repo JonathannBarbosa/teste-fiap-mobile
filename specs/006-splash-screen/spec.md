@@ -68,6 +68,7 @@ preto, sem tela branca, e depois o login (ou a casca, com sessão).
 - **FR-005**: A saída da splash DEVE ser um fade de no máximo 400 ms, sem animação com "Reduzir
   movimento" ativo.
 - **FR-006**: A splash DEVE reproduzir o frame "Capa" do Figma.
+  (Atualizado em 2026-12-20 pelo responsável: usa o logo FIAP SCHOOL do login, largura 306, no fundo preto.)
 
 ## Critérios de Sucesso *(obrigatório)*
 

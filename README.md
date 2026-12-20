@@ -131,7 +131,7 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
 - **Seleção do aluno**: "Escolha o perfil que você quer visualizar" com um cartão por aluno.
   Abre logo após o login para quem tem mais de um aluno e nenhum lembrado (sem "FECHAR"; o voltar
   do Android pede confirmação para sair) e por "TROCAR PERFIL" (com "FECHAR" e o aluno atual destacado).
-- **Splash screen**: logo "FIAP" da capa do Figma no fundo preto, nativa (iOS e Android), some com
+- **Splash screen**: logo "FIAP SCHOOL" do login no fundo preto, nativa (iOS e Android), some com
   fade quando a sessão termina de ser lida.
 - **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
   formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste

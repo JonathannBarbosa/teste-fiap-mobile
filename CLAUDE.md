@@ -68,9 +68,9 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   006 T009. README com seção de cobertura (182 testes, 95% de linhas).
 - Comparação com o Figma feita em 2026-12-19 lendo os nós pelo Plugin API no Chrome (o MCP do
   Figma está sem cota no plano Starter): valores e assets reais aplicados em todas as telas
-  (research.md de cada spec, seção "Conferência com o Figma"). Fonte SemiBold adicionada. Splash: "Capa" do Figma (FIAP rosa, sem SCHOOL), confirmada pelo
-  responsável em 2026-12-20.
-- Splash da Capa validada no iPhone 17 (006 T008, 2026-12-20).
+  (research.md de cada spec, seção "Conferência com o Figma"). Fonte SemiBold adicionada. Splash: logo FIAP SCHOOL do login (largura 306), decidido pelo
+  responsável em 2026-12-20 (substitui a "Capa").
+- Splash validada no iPhone 17 (006 T008, 2026-12-20); depois trocada para o logo FIAP SCHOOL.
 - 009-melhorias implementada (2026-12-20): confirmação de SAIR e do voltar da seleção, voltar do
   BOLETIM vai à AGENDA, puxar para atualizar no Firebase, ErrorBoundary e "TENTAR NOVAMENTE" na
   restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora,
