@@ -66,8 +66,11 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   iPhone 17. Pendente: seção de cobertura de testes no README.
 - Android validado em 2026-12-19 (emulador API 37, igual ao iOS): 003 T021, 004 T024, 005 T017,
   006 T009. README com seção de cobertura (182 testes, 95% de linhas).
-- Próximo: comparação com o Figma (001 T034, 002 T031, 003 T022, 004 T025, 005 T018, 006 T010),
-  README com prints, bundle id do iOS (ainda o do template), merge na `main` e repositório
-  público (privado hoje; publicar só ao final, com o usuário).
+- Comparação com o Figma feita em 2026-12-19 lendo os nós pelo Plugin API no Chrome (o MCP do
+  Figma está sem cota no plano Starter): valores e assets reais aplicados em todas as telas
+  (research.md de cada spec, seção "Conferência com o Figma"). Fonte SemiBold adicionada.
+- Próximo: validar a splash nova no iOS (006 T008), README com prints, bundle id do iOS (ainda o
+  do template), merge na `main` e repositório público (privado hoje; publicar só ao final, com o
+  usuário). Propostas de melhoria: artefato https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa.
 - Branch `feat/sdd-specs` enviada ao GitHub em 2026-12-17 (sem PR); commits depois disso só
   locais.

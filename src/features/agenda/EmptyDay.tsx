@@ -8,7 +8,7 @@ import type { Theme } from '../../theme/theme';
 
 const EMPTY_FADE_MS = 300;
 
-// Recorte 1:1 do PNG do Figma até o export (P1, specs/003-agenda/research.md R2, R8).
+// Imagem original do Figma (docs/figma/no-classroom-original.png) com o recorte do nó: 328 × 208 do topo.
 const ilustracao = require('../../assets/images/empty-day.png');
 
 /** Estado "Sem aulas neste dia" do Figma (FR-007). */

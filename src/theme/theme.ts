@@ -18,6 +18,7 @@ const palette = {
 const fonts = {
   regular: 'Montserrat-Regular',
   medium: 'Montserrat-Medium',
+  semiBold: 'Montserrat-SemiBold',
   bold: 'Montserrat-Bold',
 };
 
@@ -54,8 +55,9 @@ const theme = createTheme({
     // Lista aberta a 7 do seletor (Figma: seletor termina em 342/326, lista em 349/333).
     dayListGap: 7,
     markerGap: 10,
-    emptyIllustrationTop: 30,
-    emptyTextTop: 24,
+    // Figma: ilustração 20 abaixo do seletor e texto 20 abaixo dela.
+    emptyIllustrationTop: 20,
+    emptyTextTop: 20,
     // Boletim (specs/004-boletim/research.md R1; P3 aprovada).
     cardInset: 12,
     // Seleção de aluno: valores do nó do Figma "Mudança de aluno" (frame 24 do X, FECHAR a 8).
@@ -101,8 +103,8 @@ const theme = createTheme({
     lessonMarker: 6,
     // Frame 14 × 14 da seta no Figma (down-arrow-svgrepo-com 1).
     chevron: 14,
-    emptyIllustrationWidth: 324,
-    emptyIllustrationHeight: 194,
+    emptyIllustrationWidth: 328,
+    emptyIllustrationHeight: 208,
     trimesterHeight: 90,
     subjectRowHeight: 37,
   },
@@ -179,8 +181,7 @@ const theme = createTheme({
       color: 'primary' as const,
       textAlign: 'center' as const,
     },
-    // Agenda: fontes conferidas nos nós do Figma "Aulas". A disciplina da aula é SemiBold no
-    // Figma; fica Medium até o arquivo Montserrat-SemiBold entrar no projeto.
+    // Agenda: fontes conferidas nos nós do Figma "Aulas" (disciplina da aula em SemiBold 16).
     selector: {
       fontFamily: fonts.regular,
       fontSize: 16,
@@ -194,7 +195,7 @@ const theme = createTheme({
       color: 'textPrimary' as const,
     },
     lessonSubject: {
-      fontFamily: fonts.medium,
+      fontFamily: fonts.semiBold,
       fontSize: 16,
       lineHeight: 20,
       color: 'textPrimary' as const,

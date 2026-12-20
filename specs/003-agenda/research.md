@@ -132,5 +132,6 @@ Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Fi
 
 - Seta do seletor: SVG exportado (`docs/figma/icons/chevron-down.svg`), frame 14 × 14; PNGs 1x/2x/3x gerados dele.
 - Lista de dias a 7 do seletor (era 8); marcador da aula com borda #CCCCCC (era branca) e 10 até o texto (era 11).
-- Pendentes: a disciplina da aula é Montserrat SemiBold 16 no Figma (o projeto só tem Regular, Medium e Bold); a ilustração "Sem aulas" é 328 × 208 a 20 do seletor e 20 do texto, e o app ainda usa o recorte de 324 × 194 (precisa do arquivo original do Figma).
+- Disciplina da aula em Montserrat SemiBold 16: `Montserrat-SemiBold.ttf` adicionado, do mesmo repositório oficial das outras fontes (JulietaUla/Montserrat, OFL).
+- Ilustração "Sem aulas": imagem original do Figma (328 × 290, em `docs/figma/no-classroom-original.png`) com o recorte do nó (328 × 208 do topo); 20 abaixo do seletor e texto 20 abaixo dela.
 - O Figma tem pequenos desalinhamentos de 2 a 6 px entre itens repetidos (lista de dias em x 26, aulas em x 43 e 46); o app mantém o alinhamento do primeiro item.
