@@ -5,6 +5,7 @@ import React, {
   useEffect,
   useMemo,
   useReducer,
+  useState,
 } from 'react';
 import type { ResponsavelPublico } from '../data/responsaveis';
 import {
@@ -13,15 +14,24 @@ import {
   saveSession,
 } from '../session/sessionStorage';
 import { clearSelectedStudent } from '../../student/selectedStudentStorage';
-import { modoDados, restaurarFirebase, sairFirebase } from '../data/dataSource';
+import {
+  modoDados,
+  recarregarFirebase,
+  restaurarFirebase,
+  sairFirebase,
+} from '../data/dataSource';
 
 export type AuthState =
   | { status: 'restoring' }
   | { status: 'signedOut' }
+  // Firebase: erro de rede ao ler a sessão salva; tela com "TENTAR NOVAMENTE" (009 FR-007).
+  | { status: 'restoreError' }
   | { status: 'signedIn'; responsavel: ResponsavelPublico };
 
 export type AuthAction =
   | { type: 'RESTORED'; responsavel: ResponsavelPublico | null }
+  | { type: 'RESTORE_FAILED' }
+  | { type: 'RETRY_RESTORE' }
   | { type: 'SIGNED_IN'; responsavel: ResponsavelPublico }
   | { type: 'SIGNED_OUT' };
 
@@ -33,6 +43,10 @@ export function authReducer(state: AuthState, action: AuthAction): AuthState {
       return action.responsavel
         ? { status: 'signedIn', responsavel: action.responsavel }
         : { status: 'signedOut' };
+    case 'RESTORE_FAILED':
+      return { status: 'restoreError' };
+    case 'RETRY_RESTORE':
+      return { status: 'restoring' };
     case 'SIGNED_IN':
       return { status: 'signedIn', responsavel: action.responsavel };
     case 'SIGNED_OUT':
@@ -46,6 +60,10 @@ type AuthContextValue = {
   state: AuthState;
   signIn: (responsavel: ResponsavelPublico) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Relê o responsável no Firestore; rejeita se falhar e mantém o estado (009 FR-004). */
+  refresh: () => Promise<void>;
+  /** Refaz a restauração após erro de rede (009 FR-007). */
+  retryRestore: () => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -53,19 +71,42 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(authReducer, initialAuthState);
 
+  const [tentativa, setTentativa] = useState(0);
+
   useEffect(() => {
     let active = true;
     // Firebase guarda a própria sessão; o JSON usa a sessão local da 001 (008 FR-005).
-    (modoDados() === 'firebase' ? restaurarFirebase() : restoreSession())
-      .catch(() => null)
-      .then(responsavel => {
+    const firebase = modoDados() === 'firebase';
+    (firebase ? restaurarFirebase() : restoreSession()).then(
+      responsavel => {
         if (active) {
           dispatch({ type: 'RESTORED', responsavel });
         }
-      });
+      },
+      () => {
+        if (active) {
+          // Só o Firebase tem rede para tentar de novo; no JSON, sem sessão (009 FR-007).
+          dispatch(
+            firebase
+              ? { type: 'RESTORE_FAILED' }
+              : { type: 'RESTORED', responsavel: null },
+          );
+        }
+      },
+    );
     return () => {
       active = false;
     };
+  }, [tentativa]);
+
+  const retryRestore = useCallback(() => {
+    dispatch({ type: 'RETRY_RESTORE' });
+    setTentativa(t => t + 1);
+  }, []);
+
+  const refresh = useCallback(async () => {
+    const responsavel = await recarregarFirebase();
+    dispatch({ type: 'SIGNED_IN', responsavel });
   }, []);
 
   const signIn = useCallback(async (responsavel: ResponsavelPublico) => {
@@ -85,8 +126,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, signIn, signOut }),
-    [state, signIn, signOut],
+    () => ({ state, signIn, signOut, refresh, retryRestore }),
+    [state, signIn, signOut, refresh, retryRestore],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

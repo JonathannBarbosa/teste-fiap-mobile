@@ -10,6 +10,7 @@ import BootSplash from 'react-native-bootsplash';
 import { ThemeProvider } from '@shopify/restyle';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Box from './src/components/Box';
+import ErrorBoundary from './src/components/ErrorBoundary';
 import { dadosDisponiveis } from './src/features/auth/data/responsaveis';
 import DataErrorScreen from './src/features/auth/screens/DataErrorScreen';
 import LoginScreen from './src/features/auth/screens/LoginScreen';
@@ -24,7 +25,7 @@ export const SPLASH_MIN_MS = 0;
 const abertura = Date.now();
 
 function Root() {
-  const { state } = useAuth();
+  const { state, retryRestore } = useAuth();
   const restoring = state.status === 'restoring';
   // A splash some na primeira saída de restoring, com fade nativo; sem fade com
   // "Reduzir movimento" (specs/006-splash-screen/research.md R4).
@@ -50,6 +51,10 @@ function Root() {
   if (!dadosDisponiveis()) {
     return <DataErrorScreen />;
   }
+  if (state.status === 'restoreError') {
+    // Firebase sem rede ao reabrir com sessão (009 FR-007).
+    return <DataErrorScreen onRetry={retryRestore} />;
+  }
   if (state.status === 'signedOut') {
     return <LoginScreen />;
   }
@@ -68,9 +73,11 @@ export default function App() {
     <SafeAreaProvider>
       <ThemeProvider theme={theme}>
         <StatusBar barStyle="light-content" />
-        <AuthProvider>
-          <Root />
-        </AuthProvider>
+        <ErrorBoundary>
+          <AuthProvider>
+            <Root />
+          </AuthProvider>
+        </ErrorBoundary>
       </ThemeProvider>
     </SafeAreaProvider>
   );

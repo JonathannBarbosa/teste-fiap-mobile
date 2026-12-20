@@ -19,5 +19,7 @@ describe('dados que não carregam (007 FR-006)', () => {
       'Não foi possível carregar os dados.',
     );
     expect(screen.queryByTestId('login-cpf')).toBeNull();
+    // Tentar de novo não muda o arquivo: sem botão (009 FR-008).
+    expect(screen.queryByTestId('data-error-retry')).toBeNull();
   });
 });

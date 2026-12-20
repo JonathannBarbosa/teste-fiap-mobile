@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Pressable, StyleSheet } from 'react-native';
 import Box from '../../components/Box';
 import EmptyMessage from '../../components/EmptyMessage';
 import type { AlunoPublico } from '../auth/data/responsaveis';
@@ -25,6 +26,7 @@ export default function AgendaScreen({
   onChangeDia,
 }: Props) {
   const aulas = aluno ? aulasDoDia(aluno.agenda, dia) : [];
+  const [listaAberta, setListaAberta] = useState(false);
   return (
     <Box flexGrow={1} paddingTop="titleTop">
       <PageTitle>AGENDA</PageTitle>
@@ -34,6 +36,8 @@ export default function AgendaScreen({
             dias={aluno.agenda.map(d => d.dia)}
             dia={dia}
             onChange={onChangeDia}
+            aberto={listaAberta}
+            onAbertoChange={setListaAberta}
           />
           {aulas.length > 0 ? (
             <LessonList key={`${aluno.rm}-${dia}`} aulas={aulas} />
@@ -47,6 +51,27 @@ export default function AgendaScreen({
       ) : semAlunos ? (
         <EmptyMessage>Nenhum aluno vinculado a este responsável.</EmptyMessage>
       ) : null}
+      {listaAberta ? (
+        // Toque fora da lista de dias fecha a lista (009 FR-010); fica abaixo do seletor.
+        <Pressable
+          testID="agenda-day-backdrop"
+          accessible={false}
+          style={styles.fora}
+          onPress={() => setListaAberta(false)}
+        />
+      ) : null}
     </Box>
   );
 }
+
+const styles = StyleSheet.create({
+  fora: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 1,
+    elevation: 1,
+  },
+});

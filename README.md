@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-19: 26 suítes, 182 testes, todos passando.
+Medição de 2026-12-20: 28 suítes, 196 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 95,18% |
-| Ramificações | 89,97% |
-| Funções | 93,47% |
-| Linhas | 95,37% |
+| Instruções | 95,75% |
+| Ramificações | 90,76% |
+| Funções | 94,5% |
+| Linhas | 95,92% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -130,12 +130,17 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
   itens abertos continuam ao trocar de aba e voltam ao inicial ao trocar de aluno ou reabrir o app.
 - **Seleção do aluno**: "Escolha o perfil que você quer visualizar" com um cartão por aluno.
   Abre logo após o login para quem tem mais de um aluno e nenhum lembrado (sem "FECHAR"; o voltar
-  do Android encerra a sessão) e por "TROCAR PERFIL" (com "FECHAR" e o aluno atual destacado).
+  do Android pede confirmação para sair) e por "TROCAR PERFIL" (com "FECHAR" e o aluno atual destacado).
 - **Splash screen**: logo "FIAP" da capa do Figma no fundo preto, nativa (iOS e Android), some com
   fade quando a sessão termina de ser lida.
 - **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
   formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste
   não tem esses casos).
+- **Melhorias de uso** (spec 009): "SAIR" pede confirmação ("Sair da conta?"); o voltar do
+  Android no BOLETIM vai à AGENDA e nunca encerra a sessão; no modo Firebase, puxar a tela para
+  baixo relê os dados do Firestore; um erro inesperado ou a falta de rede ao reabrir no Firebase
+  mostra "TENTAR NOVAMENTE"; tocar na aba ativa volta ao topo; a lista de dias fecha pelo voltar
+  ou por um toque fora.
 
 ## Android 17 (API 37) em modo de desenvolvimento
 

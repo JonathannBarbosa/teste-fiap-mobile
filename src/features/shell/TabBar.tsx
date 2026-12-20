@@ -113,10 +113,12 @@ function Tab({
 type Props = {
   aba: Aba;
   onChange: (aba: Aba) => void;
+  /** Toque na aba já ativa: a casca volta ao topo (009 FR-009). */
+  onReselect?: () => void;
 };
 
 /** Rodapé do Figma (nó 3:180): AGENDA e BOLETIM, aba ativa em turquesa (FR-005, FR-006). */
-export default function TabBar({ aba, onChange }: Props) {
+export default function TabBar({ aba, onChange, onReselect }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <Box
@@ -136,7 +138,9 @@ export default function TabBar({ aba, onChange }: Props) {
             icon={tab.icon}
             selected={selected}
             onPress={() => {
-              if (!selected) {
+              if (selected) {
+                onReselect?.();
+              } else {
                 onChange(tab.aba);
               }
             }}

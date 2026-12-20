@@ -1,0 +1,47 @@
+# Pesquisa: Melhorias de uso
+
+## R1. Confirmação de saída
+
+- **Decisão**: `Alert.alert('Sair da conta?', undefined, [Cancelar (cancel), Sair (destructive)])`
+  num helper `confirmarSaida(onSair)` em `src/features/shell/confirmarSaida.ts`. Alerta nativo
+  não mexe no layout do Figma.
+- **Voltar nas abas**: `BackHandler` na casca: BOLETIM → `setAba('agenda')` e `true`; AGENDA →
+  `false` (padrão do sistema). Com o Modal de troca aberto, o `onRequestClose` do Modal já fecha.
+
+## R2. Puxar para atualizar
+
+- **Decisão**: `RefreshControl` no `ScrollView` da casca, só com `modoDados() === 'firebase'`.
+  Cores do tema: `tintColor`/`colors` = `primary`, fundo do Android = `surface`.
+- **Releitura**: `recarregarFirebase()` em `dataSource.ts` relê `responsaveis/{uid}` do usuário
+  atual; `AuthContext.refresh()` troca o responsável no estado (`SIGNED_IN`). O
+  `SelectedStudentProvider` reage à troca do objeto e relê o aluno lembrado com os dados novos
+  (mesma chave `id`, sem remontar).
+- **Falha**: exceção ou documento ausente → alerta "Não foi possível atualizar. Tente novamente.";
+  estado intacto.
+
+## R3. Tentar novamente
+
+- **ErrorBoundary**: classe em `src/components/ErrorBoundary.tsx`, dentro do `ThemeProvider` e
+  em volta do `AuthProvider`; o botão troca a `key` do filho para remontar.
+- **Restauração no Firebase**: `restaurar()` deixa de engolir o erro do Firestore; `AuthContext`
+  ganha o estado `restoreError` e a ação `retryRestore()`. Sem usuário ou sem documento → `null`
+  (login).
+- **Visual**: `DataErrorScreen` ganha `onRetry?`; com ele, mostra o `PrimaryButton`
+  "TENTAR NOVAMENTE" no rodapé, igual ao "FAZER LOGIN" do Figma.
+
+## R4. Atalhos de navegação
+
+- **Topo**: `TabBar` chama `onReselect` na aba ativa; a casca faz `scrollTo({ y: 0, animated: true })`
+  no `ScrollView` (ref).
+- **Lista de dias**: `aberto` sobe para a `AgendaScreen`. Uma camada `Pressable` transparente
+  (`absolute`, `zIndex` 1) cobre a aba e fica abaixo do seletor (`zIndex` 2): toque fora fecha. No
+  Android, um filho fora dos limites do pai não recebe toques, por isso a camada fica na
+  `AgendaScreen` e não dentro do seletor. `BackHandler` registrado só com a lista aberta; o último
+  registrado responde primeiro, antes do da casca.
+
+## Validação (2026-12-20)
+
+- Emulador Android API 37, modo Firebase: alerta de SAIR (Cancelar, voltar e toque fora cancelam),
+  voltar com a lista aberta, toque fora da lista, puxar para atualizar (indicador turquesa sobre
+  `surface`), voltar no BOLETIM vai à AGENDA. Voltar ao topo coberto por teste (o boletim fechado
+  cabe na tela).

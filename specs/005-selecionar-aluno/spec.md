@@ -126,6 +126,7 @@ abre a agenda.
 - **FR-013**: QUANDO a tela for aberta logo após o login, o voltar do sistema no Android DEVE
   encerrar a sessão e levar ao login, como "SAIR" (feature 002, FR-004). Aberta por
   "TROCAR PERFIL", o voltar do sistema DEVE equivaler a "FECHAR".
+  (Atualizado pela 009 FR-002 em 2026-12-20: pede confirmação antes de sair.)
 
 ### Entidades Principais
 

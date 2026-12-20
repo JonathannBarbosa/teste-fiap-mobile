@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { BackHandler } from 'react-native';
 import { ThemeProvider } from '@shopify/restyle';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react-native';
 import DaySelector from '../src/features/agenda/DaySelector';
 import { formatDia } from '../src/features/agenda/dates';
 import theme from '../src/theme/theme';
@@ -8,10 +14,24 @@ import { rafael } from '../test/fixtures';
 
 const dias = rafael.agenda.map(d => d.dia);
 
+// O aberto fica com quem usa o seletor (009 FR-010).
+function Seletor({ onChange }: { onChange: (dia: string) => void }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <DaySelector
+      dias={dias}
+      dia="2025-03-16"
+      onChange={onChange}
+      aberto={aberto}
+      onAbertoChange={setAberto}
+    />
+  );
+}
+
 async function renderSelector(onChange = jest.fn()) {
   await render(
     <ThemeProvider theme={theme}>
-      <DaySelector dias={dias} dia="2025-03-16" onChange={onChange} />
+      <Seletor onChange={onChange} />
     </ThemeProvider>,
   );
   return onChange;
@@ -52,5 +72,27 @@ describe('DaySelector (FR-004, FR-005, FR-006)', () => {
     await fireEvent.press(screen.getByTestId('agenda-day-selector'));
     expect(screen.queryByTestId('agenda-day-list')).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('voltar do Android com a lista aberta só fecha a lista (009 FR-010)', async () => {
+    type Handler = Parameters<typeof BackHandler.addEventListener>[1];
+    const handlers: Handler[] = [];
+    const spy = jest
+      .spyOn(BackHandler, 'addEventListener')
+      .mockImplementation((_e, h) => {
+        handlers.push(h);
+        return { remove: () => handlers.splice(handlers.indexOf(h), 1) };
+      });
+    await renderSelector();
+    await fireEvent.press(screen.getByTestId('agenda-day-selector'));
+    expect(handlers).toHaveLength(1);
+    let tratado = false;
+    await act(async () => {
+      tratado = handlers[0]({} as Parameters<Handler>[0]) === true;
+    });
+    expect(tratado).toBe(true);
+    expect(screen.queryByTestId('agenda-day-list')).toBeNull();
+    expect(handlers).toHaveLength(0);
+    spy.mockRestore();
   });
 });

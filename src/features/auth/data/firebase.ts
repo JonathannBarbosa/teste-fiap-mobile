@@ -91,7 +91,10 @@ export async function entrar(
   }
 }
 
-/** Sessão salva pelo Firebase Auth; sem sessão ou sem documento válido, null (FR-005). */
+/**
+ * Sessão salva pelo Firebase Auth; sem sessão ou sem documento válido, null (FR-005). Erro ao
+ * ler o Firestore (rede) sobe para a tela de "TENTAR NOVAMENTE" (009 FR-007).
+ */
 export async function restaurar(): Promise<ResponsavelPublico | null> {
   const a = iniciar();
   await a.authStateReady();
@@ -99,11 +102,20 @@ export async function restaurar(): Promise<ResponsavelPublico | null> {
   if (!user) {
     return null;
   }
-  try {
-    return await lerResponsavel(user.uid);
-  } catch {
-    return null;
+  return lerResponsavel(user.uid);
+}
+
+/** Relê o documento do usuário atual para o puxar para atualizar (009 FR-004, FR-005). */
+export async function recarregar(): Promise<ResponsavelPublico> {
+  const user = iniciar().currentUser;
+  if (!user) {
+    throw new Error('sem sessão');
   }
+  const responsavel = await lerResponsavel(user.uid);
+  if (!responsavel) {
+    throw new Error('documento inválido');
+  }
+  return responsavel;
 }
 
 export async function sair(): Promise<void> {

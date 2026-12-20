@@ -116,6 +116,7 @@ O responsável encerra a sessão pelo cabeçalho.
   mais de um aluno vinculado; ao ser tocado, DEVE abrir a tela de seleção de aluno.
 - **FR-004**: O cabeçalho DEVE exibir o botão "SAIR"; ao ser tocado, o sistema DEVE encerrar a
   sessão e exibir a tela de login.
+  (Atualizado pela 009 FR-001 em 2026-12-20: pede confirmação antes de sair.)
 - **FR-005**: O sistema DEVE exibir no rodapé a navegação entre "AGENDA" e "BOLETIM", com ícone
   e rótulo, conforme o Figma.
 - **FR-006**: O rodapé DEVE destacar a aba da tela atual conforme o Figma.

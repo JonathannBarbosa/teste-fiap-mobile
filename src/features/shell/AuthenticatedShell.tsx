@@ -1,10 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Modal, ScrollView, StyleSheet } from 'react-native';
+import {
+  Alert,
+  BackHandler,
+  Modal,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 import Box from '../../components/Box';
 import type { Theme } from '../../theme/theme';
 import { useAuth } from '../auth/state/AuthContext';
+import { modoDados } from '../auth/data/modo';
 import type { ResponsavelPublico } from '../auth/data/responsaveis';
 import AgendaScreen from '../agenda/AgendaScreen';
 import { diaEfetivo } from '../agenda/dates';
@@ -15,6 +23,7 @@ import type { EstadoBoletim } from '../boletim/format';
 import { useSelectedStudent } from '../student/SelectedStudentContext';
 import StudentSelectScreen from '../student/StudentSelectScreen';
 import type { AlunoPublico } from '../auth/data/responsaveis';
+import { confirmarSaida } from './confirmarSaida';
 import Header from './Header';
 import TabBar from './TabBar';
 import type { Aba } from './TabBar';
@@ -29,8 +38,8 @@ export default function AuthenticatedShell({
   responsavel: ResponsavelPublico;
 }) {
   const insets = useSafeAreaInsets();
-  const { spacing } = useTheme<Theme>();
-  const { signOut } = useAuth();
+  const { spacing, colors } = useTheme<Theme>();
+  const { signOut, refresh } = useAuth();
   // Navegação por estado: duas abas sem pilha (specs/002-cabecalho-rodape/research.md R3, R11).
   const [aba, setAba] = useState<Aba>('agenda');
   // Dia da agenda e estado do boletim ficam aqui para continuar ao trocar de aba e voltam ao
@@ -71,18 +80,45 @@ export default function AuthenticatedShell({
     [select, fecharTroca],
   );
 
-  // Após o login, voltar do Android na seleção encerra a sessão, como "SAIR" (005 FR-013).
+  const sair = useCallback(() => confirmarSaida(() => signOut()), [signOut]);
+
+  // Voltar do Android (009 FR-002, FR-003): na seleção após o login pede confirmação para sair;
+  // no BOLETIM vai para a AGENDA; na AGENDA segue o sistema (fecha o app, sessão mantida).
   const escolhendo = state.status === 'escolhendo';
   useEffect(() => {
-    if (!escolhendo) {
-      return;
-    }
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      signOut();
-      return true;
+      if (escolhendo) {
+        sair();
+        return true;
+      }
+      if (aba === 'boletim') {
+        setAba('agenda');
+        return true;
+      }
+      return false;
     });
     return () => sub.remove();
-  }, [escolhendo, signOut]);
+  }, [escolhendo, aba, sair]);
+
+  // Toque na aba ativa volta ao topo (009 FR-009).
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const voltarAoTopo = useCallback(
+    () => scrollRef.current?.scrollTo({ y: 0, animated: true }),
+    [],
+  );
+
+  // Puxar para atualizar só no Firebase; falha mantém os dados (009 FR-004, FR-005).
+  const [atualizando, setAtualizando] = useState(false);
+  const atualizar = useCallback(async () => {
+    setAtualizando(true);
+    try {
+      await refresh();
+    } catch {
+      Alert.alert('Não foi possível atualizar. Tente novamente.');
+    } finally {
+      setAtualizando(false);
+    }
+  }, [refresh]);
 
   if (escolhendo) {
     // Sem cabeçalho nem rodapé (005 FR-009, FR-012).
@@ -106,7 +142,20 @@ export default function AuthenticatedShell({
     >
       <ScrollView
         key={aba}
+        ref={scrollRef}
         testID="shell-scroll"
+        refreshControl={
+          modoDados() === 'firebase' ? (
+            <RefreshControl
+              testID="shell-refresh"
+              refreshing={atualizando}
+              onRefresh={atualizar}
+              tintColor={colors.primary}
+              colors={[colors.primary]}
+              progressBackgroundColor={colors.surface}
+            />
+          ) : undefined
+        }
         style={styles.fill}
         contentContainerStyle={[
           styles.grow,
@@ -115,9 +164,7 @@ export default function AuthenticatedShell({
       >
         <Header
           responsavel={responsavel}
-          onSignOut={() => {
-            signOut();
-          }}
+          onSignOut={sair}
           onTrocarPerfil={abrirTroca}
         />
         {aba === 'agenda' ? (
@@ -153,7 +200,7 @@ export default function AuthenticatedShell({
           />
         )}
       </ScrollView>
-      <TabBar aba={aba} onChange={setAba} />
+      <TabBar aba={aba} onChange={setAba} onReselect={voltarAoTopo} />
       <Modal
         testID="student-select-modal"
         visible={trocaAberta}

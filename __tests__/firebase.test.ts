@@ -29,7 +29,12 @@ jest.mock('firebase/firestore', () => ({
   getDoc: (ref: string) => mockGetDoc(ref),
 }));
 
-import { entrar, restaurar, sair } from '../src/features/auth/data/firebase';
+import {
+  entrar,
+  recarregar,
+  restaurar,
+  sair,
+} from '../src/features/auth/data/firebase';
 
 // Documento do Firestore: mesmo formato do JSON, sem CPF e senha (research R4).
 const documento = {
@@ -122,14 +127,40 @@ describe('restaurar e sair (008 FR-005)', () => {
     );
   });
 
-  it('erro ao ler o documento devolve null', async () => {
+  it('erro ao ler o documento sobe para tentar de novo (009 FR-007)', async () => {
     mockAuth.currentUser = { uid: 'u1' };
     mockGetDoc.mockRejectedValue(new Error('offline'));
+    await expect(restaurar()).rejects.toThrow('offline');
+  });
+
+  it('sem documento devolve null (vai ao login)', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValue(snap(undefined));
     expect(await restaurar()).toBeNull();
   });
 
   it('sair encerra a sessão do Firebase', async () => {
     await sair();
     expect(mockSignOut).toHaveBeenCalledWith(mockAuth);
+  });
+});
+
+describe('recarregar (009 FR-004, FR-005)', () => {
+  it('relê o documento do usuário atual', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValue(snap(documento));
+    expect(await recarregar()).toEqual(
+      expect.objectContaining({ id: gustavo.id }),
+    );
+    expect(mockGetDoc).toHaveBeenCalledWith('responsaveis/u1');
+  });
+
+  it('sem sessão, sem documento ou sem rede rejeita', async () => {
+    await expect(recarregar()).rejects.toThrow();
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValue(snap(undefined));
+    await expect(recarregar()).rejects.toThrow();
+    mockGetDoc.mockRejectedValue(new Error('offline'));
+    await expect(recarregar()).rejects.toThrow('offline');
   });
 });

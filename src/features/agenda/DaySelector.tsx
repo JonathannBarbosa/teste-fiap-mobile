@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { BackHandler, Pressable, StyleSheet } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -24,13 +24,33 @@ type Props = {
   dias: string[];
   dia: string;
   onChange: (dia: string) => void;
+  /** Aberto fica na AgendaScreen, que fecha a lista no toque fora (009 FR-010). */
+  aberto: boolean;
+  onAbertoChange: (aberto: boolean) => void;
 };
 
 /** Seletor de dia com a lista dos dias da agenda (FR-004 a FR-006, research R1 e R5). */
-export default function DaySelector({ dias, dia, onChange }: Props) {
+export default function DaySelector({
+  dias,
+  dia,
+  onChange,
+  aberto,
+  onAbertoChange: setAberto,
+}: Props) {
   const { colors, sizes, spacing } = useTheme<Theme>();
-  const [aberto, setAberto] = useState(false);
   const giro = useSharedValue(0);
+
+  // Voltar do Android com a lista aberta só fecha a lista (009 FR-010).
+  useEffect(() => {
+    if (!aberto) {
+      return;
+    }
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setAberto(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [aberto, setAberto]);
 
   useEffect(() => {
     giro.value = withTiming(aberto ? 180 : 0, {
@@ -52,7 +72,7 @@ export default function DaySelector({ dias, dia, onChange }: Props) {
         accessibilityRole="button"
         accessibilityLabel={`Dia: ${formatado}`}
         accessibilityState={{ expanded: aberto }}
-        onPress={() => setAberto(a => !a)}
+        onPress={() => setAberto(!aberto)}
       >
         <Box
           height={sizes.selectorHeight}
@@ -119,8 +139,9 @@ export default function DaySelector({ dias, dia, onChange }: Props) {
   );
 }
 
-// A lista sobrepõe as aulas (research R5); zIndex/elevation para o Android.
+// A lista sobrepõe as aulas (research R5) e a camada de toque fora da AgendaScreen (009 R4);
+// zIndex/elevation para o Android.
 const styles = StyleSheet.create({
-  top: { zIndex: 1, elevation: 1 },
+  top: { zIndex: 2, elevation: 2 },
   list: { position: 'absolute', left: 0, right: 0, zIndex: 1, elevation: 1 },
 });

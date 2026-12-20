@@ -1,0 +1,90 @@
+# Especificação da Funcionalidade: Melhorias de uso (saída segura, atualizar, tentar novamente)
+
+**Branch**: `feat/sdd-specs`
+
+**Criada em**: 2026-12-20
+
+**Status**: Aprovada (2026-12-20)
+
+**Entrada**: propostas 1, 3, 5, "tocar na aba ativa volta ao topo" e "fechar a lista de dias" do artefato de melhorias
+(https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa), escolhidas pelo responsável do projeto em
+2026-12-20. Sem mudar cores nem layout do Figma; o que o Figma não tem usa componentes nativos.
+
+## Clarifications
+
+### Session 2026-12-20
+
+- Q: Como proteger o SAIR e o voltar do Android? → A: alerta nativo "Sair da conta?" com
+  "Cancelar" e "Sair" no SAIR do cabeçalho e no voltar da seleção após o login. Nas abas, o voltar
+  do Android no BOLETIM vai para a AGENDA; na AGENDA segue o padrão do sistema (fecha o app, sem
+  logout).
+- Q: Se a atualização por puxar falhar? → A: mantém os dados na tela e mostra o alerta nativo
+  "Não foi possível atualizar. Tente novamente."
+- Q: Onde fica o "TENTAR NOVAMENTE"? → A: (1) ErrorBoundary em volta do app, com a tela de erro e
+  o botão, que remonta o app; (2) modo Firebase: falha de rede ao reabrir o app com sessão mostra a
+  mesma tela com o botão, em vez de cair no login.
+
+## Cenários de Usuário e Testes *(obrigatório)*
+
+### História de Usuário 1 - Sair só quando quero (Prioridade: P1)
+
+1. **Dado** que estou nas abas, **Quando** toco em SAIR, **Então** vejo "Sair da conta?"; em
+   "Cancelar" continuo logado; em "Sair" volto ao login (FR-001).
+2. **Dado** a seleção de aluno logo após o login, **Quando** uso o voltar do Android, **Então** vejo
+   o mesmo alerta (FR-002).
+3. **Dado** que estou no BOLETIM, **Quando** uso o voltar do Android, **Então** vou para a AGENDA,
+   sem sair (FR-003).
+4. **Dado** que estou na AGENDA, **Quando** uso o voltar do Android, **Então** o sistema fecha o app
+   e a sessão continua (FR-003).
+
+### História de Usuário 2 - Puxar para atualizar no Firebase (Prioridade: P2)
+
+1. **Dado** o modo Firebase, **Quando** puxo a AGENDA ou o BOLETIM para baixo, **Então** vejo o
+   indicador nativo e os dados são relidos do Firestore (FR-004).
+2. **Dado** que a leitura falha, **Quando** o indicador some, **Então** os dados continuam e vejo
+   "Não foi possível atualizar. Tente novamente." (FR-005).
+3. **Dado** o modo JSON, **Quando** puxo a tela, **Então** não há atualização (FR-004).
+
+### História de Usuário 3 - Tentar novamente (Prioridade: P2)
+
+1. **Dado** um erro inesperado ao desenhar uma tela, **Quando** ele acontece, **Então** vejo "Não
+   foi possível carregar os dados." e "TENTAR NOVAMENTE", que remonta o app (FR-006).
+2. **Dado** o modo Firebase com sessão salva e sem rede, **Quando** abro o app, **Então** vejo a
+   mesma tela; "TENTAR NOVAMENTE" tenta restaurar de novo (FR-007).
+3. **Dado** o JSON do app inválido, **Quando** abro o app, **Então** a mensagem da 007 continua sem
+   botão, porque tentar de novo não muda o arquivo (FR-008).
+
+### História de Usuário 4 - Atalhos de navegação (Prioridade: P3)
+
+1. **Dado** o BOLETIM rolado para baixo, **Quando** toco em BOLETIM no rodapé, **Então** a tela volta
+   ao topo (FR-009).
+2. **Dado** a lista de dias aberta, **Quando** uso o voltar do Android ou toco fora dela, **Então** a
+   lista fecha e o dia não muda (FR-010).
+
+## Requisitos *(obrigatório)*
+
+- **FR-001**: SAIR do cabeçalho DEVE pedir confirmação com alerta nativo: título "Sair da conta?",
+  botões "Cancelar" e "Sair". No Android, voltar ou tocar fora do alerta equivale a "Cancelar".
+- **FR-002**: O voltar do Android na seleção após o login DEVE pedir a mesma confirmação
+  (substitui o logout direto da 005 FR-013).
+- **FR-003**: Nas abas, o voltar do Android no BOLETIM DEVE ir para a AGENDA; na AGENDA DEVE seguir o
+  padrão do sistema. Nunca encerra a sessão.
+- **FR-004**: Só no modo Firebase, AGENDA e BOLETIM DEVEM ter puxar para atualizar (RefreshControl)
+  que relê o documento do responsável no Firestore e atualiza alunos, agenda e boletim.
+- **FR-005**: Se a releitura falhar, os dados DEVEM continuar e o app DEVE mostrar o alerta nativo
+  "Não foi possível atualizar. Tente novamente."
+- **FR-006**: Um ErrorBoundary DEVE envolver o app e mostrar a tela de erro da 007 com o botão
+  "TENTAR NOVAMENTE", que remonta o app.
+- **FR-007**: No modo Firebase, erro ao ler o Firestore na restauração da sessão DEVE mostrar a tela
+  de erro com "TENTAR NOVAMENTE", que refaz a restauração. Sem sessão ou sem documento, vai ao login
+  como hoje.
+- **FR-008**: A tela de JSON inválido (007 FR-006) continua sem botão.
+- **FR-009**: Tocar na aba já ativa DEVE rolar a tela ao topo (ajuste na 002).
+- **FR-010**: Com a lista de dias aberta, o voltar do Android e o toque fora dela DEVEM fechar a lista
+  sem trocar o dia (ajuste na 003).
+
+## Critérios de Sucesso *(obrigatório)*
+
+- **SC-001**: Nenhum caminho do app encerra a sessão sem o toque em "Sair" no alerta.
+- **SC-002**: No Firebase, uma mudança no Firestore aparece na tela após puxar para atualizar.
+- **SC-003**: Nenhum erro de renderização deixa a tela vermelha ou branca em release.

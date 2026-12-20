@@ -9,10 +9,14 @@ jest.mock(
   () => require('react-native-safe-area-context/jest/mock').default,
 );
 
-async function renderTabBar(aba: 'agenda' | 'boletim', onChange = jest.fn()) {
+async function renderTabBar(
+  aba: 'agenda' | 'boletim',
+  onChange = jest.fn(),
+  onReselect = jest.fn(),
+) {
   await render(
     <ThemeProvider theme={theme}>
-      <TabBar aba={aba} onChange={onChange} />
+      <TabBar aba={aba} onChange={onChange} onReselect={onReselect} />
     </ThemeProvider>,
   );
   return onChange;
@@ -37,5 +41,15 @@ describe('TabBar (FR-005, FR-006)', () => {
     const onChange = await renderTabBar('boletim');
     await fireEvent.press(screen.getByTestId('tab-boletim'));
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('tocar a aba ativa chama onReselect para voltar ao topo (009 FR-009)', async () => {
+    const onReselect = jest.fn();
+    const onChange = await renderTabBar('boletim', jest.fn(), onReselect);
+    await fireEvent.press(screen.getByTestId('tab-boletim'));
+    expect(onReselect).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByTestId('tab-agenda'));
+    expect(onReselect).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith('agenda');
   });
 });

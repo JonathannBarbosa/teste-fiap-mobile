@@ -71,6 +71,10 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   (research.md de cada spec, seção "Conferência com o Figma"). Fonte SemiBold adicionada. Splash: "Capa" do Figma (FIAP rosa, sem SCHOOL), confirmada pelo
   responsável em 2026-12-20.
 - Splash da Capa validada no iPhone 17 (006 T008, 2026-12-20).
+- 009-melhorias implementada (2026-12-20): confirmação de SAIR e do voltar da seleção, voltar do
+  BOLETIM vai à AGENDA, puxar para atualizar no Firebase, ErrorBoundary e "TENTAR NOVAMENTE" na
+  restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora.
+  Validada no emulador Android; falta o iPhone 17.
 - Próximo: README com prints, bundle id do iOS (ainda o
   do template), merge na `main` e repositório público (privado hoje; publicar só ao final, com o
   usuário). Propostas de melhoria: artefato https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa.

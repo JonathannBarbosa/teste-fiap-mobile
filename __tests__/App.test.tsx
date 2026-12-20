@@ -3,7 +3,7 @@
  */
 
 import React from 'react';
-import { AccessibilityInfo, BackHandler } from 'react-native';
+import { AccessibilityInfo, Alert, BackHandler } from 'react-native';
 import BootSplash from 'react-native-bootsplash';
 import {
   act,
@@ -54,6 +54,15 @@ function capturarVoltar() {
   };
 }
 
+// Responde ao alerta "Sair da conta?" tocando no botão indicado (009 FR-001, FR-002).
+function responderAlerta(botao: 'Sair' | 'Cancelar') {
+  return jest.spyOn(Alert, 'alert').mockImplementation((_t, _m, botoes) => {
+    botoes?.find(b => b.text === botao)?.onPress?.();
+  });
+}
+
+afterEach(() => jest.restoreAllMocks());
+
 describe('App: sessão persistida (FR-009 da 001)', () => {
   it('sem sessão mostra o login', async () => {
     await render(<App />);
@@ -86,13 +95,30 @@ describe('App: SAIR e aluno lembrado (FR-004, FR-011, FR-012, SC-003)', () => {
     const { unmount } = await render(<App />);
     await screen.findByTestId('header-student-name');
     expect(await storage.getItem(SELECTED_STUDENT_KEY)).not.toBeNull();
+    const alerta = responderAlerta('Sair');
     await fireEvent.press(screen.getByTestId('header-sign-out'));
+    expect(alerta).toHaveBeenCalledWith(
+      'Sair da conta?',
+      undefined,
+      expect.any(Array),
+      { cancelable: true },
+    );
     expect(await screen.findByTestId('login-cpf')).toBeTruthy();
     expect(await storage.getItem(SESSION_KEY)).toBeNull();
     expect(await storage.getItem(SELECTED_STUDENT_KEY)).toBeNull();
     await unmount();
     await render(<App />);
     expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+  });
+
+  it('SAIR com Cancelar mantém a sessão (009 FR-001)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await screen.findByTestId('header-student-name');
+    responderAlerta('Cancelar');
+    await fireEvent.press(screen.getByTestId('header-sign-out'));
+    expect(screen.getByTestId('header-student-name')).toBeTruthy();
+    expect(await storage.getItem(SESSION_KEY)).not.toBeNull();
   });
 
   it('reabre com o aluno lembrado (Joana)', async () => {
@@ -264,14 +290,51 @@ describe('App: seleção do aluno (005)', () => {
     expect(screen.queryByTestId('student-select')).toBeNull();
   });
 
-  it('voltar do Android na seleção após o login encerra a sessão (FR-013)', async () => {
+  it('voltar do Android na seleção após o login pede confirmação e sai (FR-013, 009 FR-002)', async () => {
     const voltar = capturarVoltar();
     await storage.setItem(SESSION_KEY, '{"responsavelId":1}');
     await render(<App />);
     await screen.findByTestId('student-select');
+    const alerta = responderAlerta('Sair');
     await act(async () => voltar());
+    expect(alerta).toHaveBeenCalledTimes(1);
     expect(await screen.findByTestId('login-cpf')).toBeTruthy();
     expect(await storage.getItem(SESSION_KEY)).toBeNull();
+  });
+
+  it('voltar do Android no BOLETIM vai à AGENDA; na AGENDA não sai (009 FR-003)', async () => {
+    const voltar = capturarVoltar();
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('tab-boletim'));
+    await act(async () => voltar());
+    expect(screen.getByTestId('page-title')).toHaveTextContent('AGENDA');
+    const alerta = jest.spyOn(Alert, 'alert');
+    await act(async () => voltar());
+    expect(alerta).not.toHaveBeenCalled();
+    expect(screen.getByTestId('page-title')).toHaveTextContent('AGENDA');
+    expect(await storage.getItem(SESSION_KEY)).not.toBeNull();
+  });
+
+  it('toque fora da lista de dias fecha a lista (009 FR-010)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
+    expect(screen.getByTestId('agenda-day-list')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('agenda-day-backdrop'));
+    await waitFor(() =>
+      expect(screen.queryByTestId('agenda-day-list')).toBeNull(),
+    );
+    expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
+      '16 de março, domingo',
+    );
+  });
+
+  it('sem Firebase não há puxar para atualizar (009 FR-004)', async () => {
+    await gustavoComRafael();
+    await render(<App />);
+    await screen.findByTestId('header-student-name');
+    expect(screen.queryByTestId('shell-refresh')).toBeNull();
   });
 
   it('TROCAR PERFIL destaca o atual; FECHAR mantém aluno e aba (FR-003, FR-006)', async () => {

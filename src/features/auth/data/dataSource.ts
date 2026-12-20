@@ -38,6 +38,10 @@ export async function restaurarFirebase(): Promise<ResponsavelPublico | null> {
   return firebase().restaurar();
 }
 
+export async function recarregarFirebase(): Promise<ResponsavelPublico> {
+  return firebase().recarregar();
+}
+
 export async function sairFirebase(): Promise<void> {
   await firebase().sair();
 }
