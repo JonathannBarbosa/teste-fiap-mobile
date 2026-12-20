@@ -93,9 +93,10 @@
   disciplinas, sem levar o topo do cartão para fora da tela; já visível, não rola (ajuste na 004).
 - **FR-013**: Ao escolher um aluno (após o login ou por TROCAR PERFIL), o leitor de tela DEVE ouvir
   "Mostrando <primeiro nome>" (ajuste na 005).
-- **FR-014**: Com o trimestre aberto (e mais de uma disciplina), o cartão DEVE mostrar à esquerda da
-  seta o texto "VER TODAS" em turquesa, um toque separado do cartão, que abre todas as disciplinas
-  dele; com todas abertas, vira "FECHAR TODAS" e fecha só as deste trimestre (ajuste na 004).
+- **FR-014**: Com o trimestre aberto (e mais de uma disciplina), uma barra logo abaixo do cartão
+  DEVE mostrar à esquerda o texto "VER TODAS" em turquesa, que abre todas as disciplinas dele; com
+  todas abertas, vira "FECHAR TODAS" e fecha só as deste trimestre (ajuste na 004; revisto em
+  2026-12-20: saiu de dentro do cartão para a barra, junto do ordenar).
 - **FR-015**: Fechar o trimestre DEVE recolher também as disciplinas dele; ao reabrir, todas
   aparecem fechadas (ajuste na 004).
 - **FR-016**: Na AGENDA, o leitor de tela DEVE ler um resumo do dia antes das aulas ("6 aulas,
@@ -109,6 +110,11 @@
 - **FR-019**: No modo Firebase, se a sessão terminar fora do app (conta desativada ou senha
   trocada), o app DEVE voltar ao login e apagar a cópia offline e o aluno lembrado (ajuste na
   008).
+- **FR-020**: Na mesma barra, à direita, um ícone de filtro com a ordem atual DEVE abrir o menu
+  nativo do sistema (iOS e Android) com: ordem do boletim (padrão), maior nota, menor nota, mais
+  faltas e nome (A a Z). A ordem vale só para aquele trimestre e só enquanto o app está aberto.
+  Sem nota ou sem faltas informadas vai para o fim; empate mantém a ordem dos dados (ajuste na
+  004).
 
 ## Critérios de Sucesso *(obrigatório)*
 

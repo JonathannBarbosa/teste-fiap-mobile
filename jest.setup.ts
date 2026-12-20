@@ -46,3 +46,13 @@ jest.mock('react-native-keychain', () => {
     ),
   };
 });
+
+// Menu nativo (009 FR-020): no Jest vira um View com as ações e o callback nas props.
+jest.mock('@react-native-menu/menu', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    MenuView: ({ children, ...props }: { children?: unknown }) =>
+      React.createElement(View, props, children),
+  };
+});

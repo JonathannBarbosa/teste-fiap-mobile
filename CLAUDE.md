@@ -79,6 +79,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   fechar o trimestre recolhe as disciplinas (FR-015), resumo do dia na agenda para leitor de tela
   (FR-016), gerenciador de senhas no login (FR-017), lembrar o tipo de login (FR-018) e sessão
   revogada no Firebase (FR-019). T019 (validar FR-016 a FR-019 nos aparelhos) pendente.
+  Barra do trimestre aberto com VER TODAS e ordenar pelo menu nativo (FR-020,
+  `@react-native-menu/menu`), validada no Android e no iPhone 17.
 - 010-dados-offline implementada (2026-12-20): cópia criptografada do responsável
   (react-native-keychain 11.0.0) para reabrir sem internet no Firebase. Coberta por testes; o teste
   sem rede no emulador não roda em debug (o bundle vem do Metro pela rede).

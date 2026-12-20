@@ -101,3 +101,58 @@ describe('TrimesterCard (FR-003, FR-004)', () => {
     expect(onToggle).not.toHaveBeenCalled();
   });
 });
+
+describe('ordenar as disciplinas (009 FR-020)', () => {
+  async function renderOrdenado(ordem?: 'maiorNota', onOrdenar = jest.fn()) {
+    await render(
+      <ThemeProvider theme={theme}>
+        <TrimesterCard
+          trimestre={t1}
+          abertos={['t1']}
+          onToggle={jest.fn()}
+          onSetAbertos={jest.fn()}
+          ordem={ordem}
+          onOrdenar={onOrdenar}
+        />
+      </ThemeProvider>,
+    );
+    return onOrdenar;
+  }
+
+  it('a barra mostra VER TODAS e ORDENAR com o trimestre aberto', async () => {
+    await renderOrdenado();
+    const barra = screen.getByTestId('boletim-toolbar-1');
+    expect(barra).toHaveTextContent('VER TODAS', { exact: false });
+    expect(barra).toHaveTextContent('ORDENAR', { exact: false });
+  });
+
+  it('escolher no menu chama onOrdenar; a ordem atual vem marcada', async () => {
+    const onOrdenar = await renderOrdenado('maiorNota');
+    const menu = screen.getByTestId('boletim-sort-1');
+    const marcadas = menu.props.actions.filter(
+      (a: { state: string }) => a.state === 'on',
+    );
+    expect(marcadas.map((a: { id: string }) => a.id)).toEqual(['maiorNota']);
+    menu.props.onPressAction({ nativeEvent: { event: 'nome' } });
+    expect(onOrdenar).toHaveBeenCalledWith('nome');
+    menu.props.onPressAction({ nativeEvent: { event: 'desconhecida' } });
+    expect(onOrdenar).toHaveBeenCalledTimes(1);
+  });
+
+  it('maior nota: a primeira linha é a disciplina de maior nota', async () => {
+    await renderOrdenado('maiorNota');
+    const maior = t1.disciplinas.reduce(
+      (m, d, i) =>
+        d.nota !== null && (m < 0 || d.nota > (t1.disciplinas[m].nota ?? -1))
+          ? i
+          : m,
+      -1,
+    );
+    const linhas = screen.getAllByTestId(/^boletim-subject-1-\d+$/);
+    expect(linhas[0].props.testID).toBe(`boletim-subject-1-${maior}`);
+    expect(screen.getByTestId('boletim-toolbar-1')).toHaveTextContent(
+      'MAIOR NOTA',
+      { exact: false },
+    );
+  });
+});

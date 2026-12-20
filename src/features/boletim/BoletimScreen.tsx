@@ -4,7 +4,7 @@ import EmptyMessage from '../../components/EmptyMessage';
 import type { AlunoPublico } from '../auth/data/responsaveis';
 import PageTitle from '../shell/PageTitle';
 import { anosDoAluno } from './format';
-import type { BoletimEfetivo } from './format';
+import type { BoletimEfetivo, OrdemDisciplinas } from './format';
 import TrimesterCard from './TrimesterCard';
 import YearSelector from './YearSelector';
 
@@ -17,6 +17,9 @@ type Props = {
   onChangeAno: (ano: string) => void;
   onToggle: (chave: string) => void;
   onSetAbertos: (abertos: string[]) => void;
+  /** Ordem por trimestre, chave `rm-ano-trimestre`; só enquanto o app está aberto (009 FR-020). */
+  ordens?: Record<string, OrdemDisciplinas>;
+  onOrdenar?: (chave: string, ordem: OrdemDisciplinas) => void;
 };
 
 /** Aba BOLETIM: título, seletor de ano e trimestres (004-boletim). */
@@ -27,6 +30,8 @@ export default function BoletimScreen({
   onChangeAno,
   onToggle,
   onSetAbertos,
+  ordens = {},
+  onOrdenar,
 }: Props) {
   const anos = aluno ? anosDoAluno(aluno) : [];
   const atual = estado ? anos.find(b => b.ano === estado.ano) : undefined;
@@ -43,6 +48,10 @@ export default function BoletimScreen({
               abertos={estado.abertos}
               onToggle={onToggle}
               onSetAbertos={onSetAbertos}
+              ordem={ordens[`${aluno.rm}-${atual.ano}-${t.trimestre}`]}
+              onOrdenar={ordem =>
+                onOrdenar?.(`${aluno.rm}-${atual.ano}-${t.trimestre}`, ordem)
+              }
             />
           ))}
         </>

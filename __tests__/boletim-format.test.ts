@@ -7,6 +7,8 @@ import {
   rotuloAno,
   rotuloDisciplina,
   rotuloTrimestre,
+  ordenarDisciplinas,
+  type OrdemDisciplinas,
 } from '../src/features/boletim/format';
 import { joana, rafael } from '../test/fixtures';
 
@@ -102,5 +104,65 @@ describe('rotuloDisciplina (009 FR-011)', () => {
     ['Física', null, null, 'Física, sem nota, faltas não informadas'],
   ])('%s', (nome, nota, faltas, esperado) => {
     expect(rotuloDisciplina(nome, nota, faltas)).toBe(esperado);
+  });
+});
+
+describe('ordenarDisciplinas (009 FR-020)', () => {
+  const lista = [
+    { nome: 'Matemática', nota: 7, faltas: 2 },
+    { nome: 'artes', nota: null, faltas: null },
+    { nome: 'Biologia', nota: 9.5, faltas: 0 },
+    { nome: 'Química', nota: 7, faltas: 5 },
+  ];
+  const nomes = (ordem: OrdemDisciplinas) =>
+    ordenarDisciplinas(lista, ordem).map(x => x.disciplina.nome);
+
+  it('ordem do boletim mantém os dados', () => {
+    expect(nomes('original')).toEqual([
+      'Matemática',
+      'artes',
+      'Biologia',
+      'Química',
+    ]);
+  });
+
+  it('maior nota primeiro; empate na ordem dos dados; sem nota no fim', () => {
+    expect(nomes('maiorNota')).toEqual([
+      'Biologia',
+      'Matemática',
+      'Química',
+      'artes',
+    ]);
+  });
+
+  it('menor nota primeiro; sem nota no fim', () => {
+    expect(nomes('menorNota')).toEqual([
+      'Matemática',
+      'Química',
+      'Biologia',
+      'artes',
+    ]);
+  });
+
+  it('mais faltas primeiro; sem faltas informadas no fim', () => {
+    expect(nomes('maisFaltas')).toEqual([
+      'Química',
+      'Matemática',
+      'Biologia',
+      'artes',
+    ]);
+  });
+
+  it('nome de A a Z, sem diferenciar maiúsculas', () => {
+    expect(nomes('nome')).toEqual([
+      'artes',
+      'Biologia',
+      'Matemática',
+      'Química',
+    ]);
+  });
+
+  it('guarda o índice original de cada disciplina', () => {
+    expect(ordenarDisciplinas(lista, 'maiorNota')[0].indice).toBe(2);
   });
 });

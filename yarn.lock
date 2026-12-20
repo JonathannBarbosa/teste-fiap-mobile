@@ -3436,6 +3436,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-menu/menu@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@react-native-menu/menu@npm:2.4.0"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: aedb875419617f7d6f5fdd634623dc2f4213a1c52f52dc5c741ed3583c1d5ed6c7f17c2b7c74073d6cf6c3337b65bef21f34f8a275aa508bae62f0e7f0400161
+  languageName: node
+  linkType: hard
+
 "@react-native/asset-utils@npm:0.89.1":
   version: 0.89.1
   resolution: "@react-native/asset-utils@npm:0.89.1"
@@ -4110,6 +4120,7 @@ __metadata:
     "@babel/runtime": ^7.25.0
     "@react-native-async-storage/async-storage": 3.2.1
     "@react-native-community/cli": 21.1.2
+    "@react-native-menu/menu": 2.4.0
     "@react-native/babel-preset": 0.89.1
     "@react-native/community-cli-plugin": 0.89.1
     "@react-native/eslint-config": 0.89.1

@@ -104,3 +104,17 @@
 - **Limite**: o SDK só percebe a revogação ao renovar o token (até 1 hora) ou numa leitura do
   Firestore que falhe por isso; não é instantâneo.
 
+## R13 - Ordenar as disciplinas (FR-020)
+
+- **Decisão**: `@react-native-menu/menu` 2.4.0 (MIT): menu de contexto do iOS e menu popup do
+  Android, com a opção atual marcada e `themeVariant="dark"`. Funciona com SPM (traz
+  `Package.swift`) e com a Nova Arquitetura.
+- **Alternativas**: folha de ações do iOS e alerta com lista no Android, sem dependência; recusada
+  pelo responsável por ficar menos natural no Android.
+- **Ícone**: três traços decrescentes, o mesmo desenho do ícone de filtro dos dois sistemas,
+  gerado em PNG 14/28/42 (`filter.png`) e pintado com `tintColor` em `primary`, como as setas.
+- **Estado**: na casca, por `rm-ano-trimestre`, só em memória. As chaves de disciplina aberta
+  continuam pelo índice dos dados, então reordenar não fecha nem troca as abertas.
+- **Barra**: o responsável escolheu uma barra sobre as disciplinas, com VER TODAS e ordenar, em vez
+  de ícones dentro do cartão. O cartão volta a ter só a seta, como no Figma.
+

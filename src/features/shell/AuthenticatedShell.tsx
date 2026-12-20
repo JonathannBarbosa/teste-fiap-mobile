@@ -22,7 +22,7 @@ import { diaEfetivo } from '../agenda/dates';
 import type { DiaEscolhido } from '../agenda/dates';
 import BoletimScreen from '../boletim/BoletimScreen';
 import { boletimEfetivo } from '../boletim/format';
-import type { EstadoBoletim } from '../boletim/format';
+import type { EstadoBoletim, OrdemDisciplinas } from '../boletim/format';
 import { useSelectedStudent } from '../student/SelectedStudentContext';
 import StudentSelectScreen from '../student/StudentSelectScreen';
 import type { AlunoPublico } from '../auth/data/responsaveis';
@@ -50,6 +50,7 @@ export default function AuthenticatedShell({
   // inicial ao trocar de aluno; não persistem (003 research R4, 004 research R4).
   const [escolhido, setEscolhido] = useState<DiaEscolhido>(null);
   const [estadoBoletim, setEstadoBoletim] = useState<EstadoBoletim>(null);
+  const [ordens, setOrdens] = useState<Record<string, OrdemDisciplinas>>({});
   const { state, select } = useSelectedStudent();
   const aluno = state.status === 'ready' ? state.aluno : null;
   const semAlunos = state.status === 'ready' && state.aluno === null;
@@ -227,6 +228,10 @@ export default function AuthenticatedShell({
               aluno={aluno}
               semAlunos={semAlunos}
               estado={boletim}
+              ordens={ordens}
+              onOrdenar={(chave, ordem) =>
+                setOrdens(atual => ({ ...atual, [chave]: ordem }))
+              }
               onChangeAno={ano => {
                 if (aluno) {
                   // Trocar de ano fecha tudo (004 research R4).

@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 30 suítes, 228 testes, todos passando.
+Medição de 2026-12-20: 30 suítes, 237 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 94,41% |
-| Ramificações | 89,96% |
-| Funções | 91,91% |
-| Linhas | 94,49% |
+| Instruções | 94,24% |
+| Ramificações | 89,69% |
+| Funções | 91,26% |
+| Linhas | 94,42% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -142,7 +142,9 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
   mostra "TENTAR NOVAMENTE"; tocar na aba ativa volta ao topo; a lista de dias fecha pelo voltar
   ou por um toque fora; no boletim, o leitor de tela (VoiceOver/TalkBack) lê cada disciplina
   com nota e faltas ("Matemática I, nota 7,5, 2 faltas"); abrir um trimestre rola a tela até
-  mostrar as disciplinas, com "VER TODAS" no cartão para abrir todas de uma vez (fechar o trimestre recolhe todas); a troca de aluno é anunciada ("Mostrando Joana"); na agenda, o leitor de tela lê
+  mostrar as disciplinas, com uma barra sobre elas: "VER TODAS" abre todas de uma vez (fechar o
+  trimestre recolhe todas) e o ícone de filtro abre o menu nativo para ordenar por maior ou menor
+  nota, mais faltas ou nome; a troca de aluno é anunciada ("Mostrando Joana"); na agenda, o leitor de tela lê
   um resumo do dia ("6 aulas, das 07:15 às 12:15") e cada aula de uma vez; o login aceita o
   preenchimento pelo gerenciador de senhas; no Firebase, o login abre no último tipo usado (CPF ou
   e-mail) e uma sessão encerrada fora do app volta ao login.
@@ -172,6 +174,7 @@ Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 | `react-native-safe-area-context` | área segura (botão no rodapé) |
 | `firebase` | Auth e Firestore no modo Firebase (SDK JS, sem módulo nativo) |
 | `react-native-keychain` | cópia criptografada dos dados para abrir sem internet (spec 010) |
+| `@react-native-menu/menu` | menu nativo do iOS e do Android para ordenar as disciplinas (spec 009) |
 | `react-native-dotenv` (dev) | lê a config do Firebase do `.env` |
 | `@testing-library/react-native` (dev) | testes de componente |
 

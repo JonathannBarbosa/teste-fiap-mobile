@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "3.2.1",
+    "@react-native-menu/menu": "2.4.0",
     "@shopify/restyle": "2.4.5",
     "firebase": "13.5.1",
     "react": "19.3.0",

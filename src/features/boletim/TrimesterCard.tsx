@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { MenuView } from '@react-native-menu/menu';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -14,7 +15,12 @@ import Box from '../../components/Box';
 import Text from '../../components/Text';
 import type { Theme } from '../../theme/theme';
 import type { Trimestre } from '../auth/data/responsaveis';
-import { rotuloTrimestre } from './format';
+import {
+  ORDENS,
+  ordenarDisciplinas,
+  rotuloTrimestre,
+  type OrdemDisciplinas,
+} from './format';
 import SubjectRow from './SubjectRow';
 import { useRevelar } from '../shell/revelar';
 
@@ -22,6 +28,7 @@ const FADE_MS = 200;
 const CHEVRON_MS = 200;
 
 const chevron = require('../../assets/images/chevron-down.png');
+const filtro = require('../../assets/images/filter.png');
 
 type Props = {
   trimestre: Trimestre;
@@ -29,6 +36,9 @@ type Props = {
   onToggle: (chave: string) => void;
   /** VER TODAS / FECHAR TODAS: troca a lista de abertos de uma vez (009 FR-014). */
   onSetAbertos: (abertos: string[]) => void;
+  /** Ordem das disciplinas deste trimestre (009 FR-020). */
+  ordem?: OrdemDisciplinas;
+  onOrdenar?: (ordem: OrdemDisciplinas) => void;
 };
 
 /**
@@ -40,6 +50,8 @@ export default function TrimesterCard({
   abertos,
   onToggle,
   onSetAbertos,
+  ordem = 'original',
+  onOrdenar,
 }: Props) {
   const { colors, sizes, spacing } = useTheme<Theme>();
   const chave = `t${trimestre.trimestre}`;
@@ -64,6 +76,12 @@ export default function TrimesterCard({
   const todasAbertas =
     chavesDisciplinas.length > 0 &&
     chavesDisciplinas.every(c => abertos.includes(c));
+  const alvo = {
+    top: spacing.s,
+    bottom: spacing.s,
+    left: spacing.xs,
+    right: spacing.xs,
+  };
   const alternarTodas = () => {
     const outras = abertos.filter(c => !chavesDisciplinas.includes(c));
     onSetAbertos(todasAbertas ? outras : [...outras, ...chavesDisciplinas]);
@@ -139,41 +157,6 @@ export default function TrimesterCard({
             />
           </Box>
         </Pressable>
-        {aberto && chavesDisciplinas.length > 1 ? (
-          // Ação do cabeçalho do trimestre aberto, à esquerda da seta e fora do toque do cartão:
-          // abre ou fecha todas as disciplinas dele (009 FR-014).
-          <Box
-            position="absolute"
-            top={0}
-            right={0}
-            height={sizes.trimesterHeight}
-            justifyContent="center"
-            style={{
-              paddingRight: spacing.cardInset + sizes.chevron + spacing.s,
-            }}
-          >
-            <Pressable
-              testID={`boletim-all-${trimestre.trimestre}`}
-              accessibilityRole="button"
-              accessibilityLabel={
-                todasAbertas
-                  ? `Fechar todas as disciplinas do ${rotulo.toLowerCase()}`
-                  : `Ver todas as disciplinas do ${rotulo.toLowerCase()}`
-              }
-              hitSlop={{
-                top: spacing.s,
-                bottom: spacing.s,
-                left: spacing.xs,
-                right: spacing.xs,
-              }}
-              onPress={alternarTodas}
-            >
-              <Text variant="actionAccent">
-                {todasAbertas ? 'FECHAR TODAS' : 'VER TODAS'}
-              </Text>
-            </Pressable>
-          </Box>
-        ) : null}
         {aberto ? (
           <Animated.View
             entering={FadeIn.duration(FADE_MS).reduceMotion(
@@ -185,19 +168,89 @@ export default function TrimesterCard({
           >
             {/* Figma: 1ª disciplina 16 abaixo do cartão; 34 da última até o próximo cartão. */}
             <Box paddingTop="subjectListTop" marginBottom="subjectListBottom">
-              {trimestre.disciplinas.map((d, i) => {
-                const chaveDisciplina = `${chave}:${i}`;
-                return (
-                  <SubjectRow
-                    key={`${i}-${d.nome}`}
-                    trimestre={trimestre.trimestre}
-                    indice={i}
-                    disciplina={d}
-                    aberta={abertos.includes(chaveDisciplina)}
-                    onToggle={() => onToggle(chaveDisciplina)}
-                  />
-                );
-              })}
+              {chavesDisciplinas.length > 1 ? (
+                // Barra da lista: VER TODAS à esquerda, ordenar à direita (009 FR-014, FR-020).
+                <Box
+                  testID={`boletim-toolbar-${trimestre.trimestre}`}
+                  flexDirection="row"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  paddingLeft="subjectInset"
+                  paddingRight="cardInset"
+                  paddingVertical="xs"
+                >
+                  <Pressable
+                    testID={`boletim-all-${trimestre.trimestre}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      todasAbertas
+                        ? `Fechar todas as disciplinas do ${rotulo.toLowerCase()}`
+                        : `Ver todas as disciplinas do ${rotulo.toLowerCase()}`
+                    }
+                    hitSlop={alvo}
+                    onPress={alternarTodas}
+                  >
+                    <Text variant="actionAccent">
+                      {todasAbertas ? 'FECHAR TODAS' : 'VER TODAS'}
+                    </Text>
+                  </Pressable>
+                  <MenuView
+                    testID={`boletim-sort-${trimestre.trimestre}`}
+                    title="Ordenar disciplinas"
+                    isAnchoredToRight
+                    themeVariant="dark"
+                    hitSlop={alvo}
+                    actions={ORDENS.map(o => ({
+                      id: o.id,
+                      title: o.titulo,
+                      state: o.id === ordem ? 'on' : 'off',
+                    }))}
+                    onPressAction={({ nativeEvent }) => {
+                      const escolhida = ORDENS.find(
+                        o => o.id === nativeEvent.event,
+                      );
+                      if (escolhida) {
+                        onOrdenar?.(escolhida.id);
+                      }
+                    }}
+                  >
+                    <View
+                      accessible
+                      accessibilityRole="button"
+                      accessibilityLabel={`Ordenar disciplinas do ${rotulo.toLowerCase()}`}
+                      accessibilityValue={{
+                        text: ORDENS.find(o => o.id === ordem)?.titulo,
+                      }}
+                      style={styles.ordenar}
+                    >
+                      <Image
+                        source={filtro}
+                        accessible={false}
+                        tintColor={colors.primary}
+                        style={{ width: sizes.chevron, height: sizes.chevron }}
+                      />
+                      <Text variant="actionAccent" marginLeft="xs">
+                        {ORDENS.find(o => o.id === ordem)?.rotulo}
+                      </Text>
+                    </View>
+                  </MenuView>
+                </Box>
+              ) : null}
+              {ordenarDisciplinas(trimestre.disciplinas, ordem).map(
+                ({ disciplina: d, indice: i }) => {
+                  const chaveDisciplina = `${chave}:${i}`;
+                  return (
+                    <SubjectRow
+                      key={`${i}-${d.nome}`}
+                      trimestre={trimestre.trimestre}
+                      indice={i}
+                      disciplina={d}
+                      aberta={abertos.includes(chaveDisciplina)}
+                      onToggle={() => onToggle(chaveDisciplina)}
+                    />
+                  );
+                },
+              )}
             </Box>
           </Animated.View>
         ) : null}
@@ -205,3 +258,7 @@ export default function TrimesterCard({
     </Animated.View>
   );
 }
+
+const styles = StyleSheet.create({
+  ordenar: { flexDirection: 'row', alignItems: 'center' },
+});

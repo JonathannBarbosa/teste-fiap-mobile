@@ -72,3 +72,65 @@ export function boletimEfetivo(
   }
   return { ano: anos[0].ano, abertos: [] };
 }
+
+/** Ordem das disciplinas de um trimestre (009 FR-020). "original" é a ordem dos dados. */
+export type OrdemDisciplinas =
+  | 'original'
+  | 'maiorNota'
+  | 'menorNota'
+  | 'maisFaltas'
+  | 'nome';
+
+export const ORDENS: {
+  id: OrdemDisciplinas;
+  titulo: string;
+  rotulo: string;
+}[] = [
+  { id: 'original', titulo: 'Ordem do boletim', rotulo: 'ORDENAR' },
+  { id: 'maiorNota', titulo: 'Maior nota', rotulo: 'MAIOR NOTA' },
+  { id: 'menorNota', titulo: 'Menor nota', rotulo: 'MENOR NOTA' },
+  { id: 'maisFaltas', titulo: 'Mais faltas', rotulo: 'MAIS FALTAS' },
+  { id: 'nome', titulo: 'Nome (A a Z)', rotulo: 'A A Z' },
+];
+
+/**
+ * Disciplinas na ordem pedida, com o índice original (as chaves de "aberta" usam esse índice).
+ * Sem nota ou sem faltas vai para o fim; empate mantém a ordem dos dados.
+ */
+export function ordenarDisciplinas<
+  T extends { nome: string; nota: number | null; faltas: number | null },
+>(
+  disciplinas: T[],
+  ordem: OrdemDisciplinas,
+): { disciplina: T; indice: number }[] {
+  const itens = disciplinas.map((disciplina, indice) => ({
+    disciplina,
+    indice,
+  }));
+  const nulosNoFim = (
+    a: number | null,
+    b: number | null,
+    desc: boolean,
+  ): number => {
+    if (a === null || b === null) {
+      return a === b ? 0 : a === null ? 1 : -1;
+    }
+    return desc ? b - a : a - b;
+  };
+  const comparar: Record<
+    OrdemDisciplinas,
+    (a: (typeof itens)[number], b: (typeof itens)[number]) => number
+  > = {
+    original: () => 0,
+    maiorNota: (a, b) => nulosNoFim(a.disciplina.nota, b.disciplina.nota, true),
+    menorNota: (a, b) =>
+      nulosNoFim(a.disciplina.nota, b.disciplina.nota, false),
+    maisFaltas: (a, b) =>
+      nulosNoFim(a.disciplina.faltas, b.disciplina.faltas, true),
+    nome: (a, b) =>
+      a.disciplina.nome.localeCompare(b.disciplina.nome, 'pt-BR', {
+        sensitivity: 'base',
+      }),
+  };
+  return itens.sort((a, b) => comparar[ordem](a, b) || a.indice - b.indice);
+}
