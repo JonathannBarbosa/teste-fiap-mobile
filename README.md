@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 30 suítes, 245 testes, todos passando.
+Medição de 2026-12-20: 31 suítes, 248 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 94,31% |
+| Instruções | 94,32% |
 | Ramificações | 89,98% |
-| Funções | 91,4% |
-| Linhas | 94,48% |
+| Funções | 91,22% |
+| Linhas | 94,49% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -56,7 +56,7 @@ O app escolhe a fonte de dados pelo arquivo `.env`:
 - **Sem `.env`** (padrão): dados de `docs/responsaveis.json` e login por CPF. Não precisa
   configurar nada.
 - **Com `.env` preenchido**: Firebase Authentication e Firestore. O login aceita CPF ou e-mail,
-  escolhidos no seletor "CPF | E-MAIL" (acréscimo ao Figma). A sessão fica salva pelo Firebase.
+  escolhidos em duas abas, "CPF" e "E-MAIL", com traço animado (acréscimo ao Figma). A sessão fica salva pelo Firebase.
 
 Segurança no modo Firebase:
 
@@ -122,8 +122,8 @@ A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
 
 ## Telas
 
-Prints do iPhone 17 no modo Firebase. No Android as telas são iguais. O seletor "CPF | E-MAIL"
-do login só aparece no modo Firebase; no modo JSON o login é só por CPF, como no Figma.
+Prints do iPhone 17 no modo Firebase. No Android as telas são iguais. As abas "CPF | E-MAIL"
+do login só aparecem no modo Firebase; no modo JSON o login é só por CPF, como no Figma.
 
 <table>
   <tr>
@@ -224,7 +224,7 @@ a conferência com o Figma, como no Spec Kit:
 [007](specs/007-cenarios-de-erro/plan.md), [008](specs/008-firebase/research.md),
 [009](specs/009-melhorias/research.md), [010](specs/010-dados-offline/research.md).
 
-Acréscimos ao Figma, todos aprovados e registrados na spec: seletor "CPF | E-MAIL" no login
+Acréscimos ao Figma, todos aprovados e registrados na spec: abas "CPF | E-MAIL" no login
 (modo Firebase), barra "VER TODAS" / ordenar no trimestre aberto e "VER PRÓXIMO DIA COM AULAS"
 no dia sem aulas.
 

@@ -83,6 +83,8 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   revogada no Firebase (FR-019). T019 (validar FR-016 a FR-019 nos aparelhos) pendente.
   Barra do trimestre aberto com VER TODAS e ordenar pelo menu nativo (FR-020,
   `@react-native-menu/menu`), validada no Android e no iPhone 17.
+  Abas CPF / E-MAIL com traço animado no login (FR-025, R17); recuperação de senha recusada (o PDF
+  proíbe).
   Atalho no dia sem aulas (FR-021), fonte grande sem cortar (FR-022), seletores como lista de
   escolha (FR-023) e mensagem de muitas tentativas (FR-024). Área de toque 44 nas listas recusada pelo
   responsável: exigiria mudar o espaçamento do Figma (research R16).

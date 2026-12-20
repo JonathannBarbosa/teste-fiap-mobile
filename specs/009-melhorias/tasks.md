@@ -28,4 +28,6 @@
   de acessibilidade "accessibility-large"
 - [X] T023 Testes e implementação: seletores como lista de escolha (FR-023)
 - [X] T024 Testes e implementação: mensagem para muitas tentativas (FR-024)
+- [X] T025 Testes e implementação: abas CPF / E-MAIL com traço animado no login (FR-025); validado
+  no iPhone 17 em 2026-12-20
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`

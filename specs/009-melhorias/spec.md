@@ -129,6 +129,12 @@
 - **FR-024**: No modo Firebase, o bloqueio temporário por excesso de tentativas DEVE mostrar
   "Muitas tentativas. Aguarde alguns minutos e tente novamente." no lugar da mensagem de senha
   errada (ajuste na 008).
+- **FR-025**: No modo Firebase, a escolha entre CPF e e-mail no login DEVE ser feita por duas
+  abas, "CPF" e "E-MAIL", na largura dos campos, com uma linha fina embaixo e um traço turquesa sob
+  a aba ativa. Ao trocar, o traço DEVE deslizar até a aba escolhida, a cor do texto DEVE acompanhar
+  e o campo novo DEVE entrar do lado da aba (CPF pela esquerda, e-mail pela direita), respeitando
+  "reduzir movimento" do sistema. Substitui o texto "CPF | E-MAIL" da 008 (acréscimo ao Figma
+  aprovado pelo responsável em 2026-12-20). O modo JSON continua só com CPF, como no Figma.
 
 ## Critérios de Sucesso *(obrigatório)*
 

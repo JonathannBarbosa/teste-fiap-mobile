@@ -90,6 +90,8 @@ const theme = createTheme({
     logoWidth: 306,
     logoHeight: 49,
     hairline: 1,
+    // Traço da aba ativa do login (009 FR-025).
+    tabIndicator: 2,
     closeIcon: 24,
     actionsBarHeight: 48,
     tabBarHeight: 64,
@@ -140,6 +142,12 @@ const theme = createTheme({
     },
     // Casca autenticada. Alturas de linha = caixas de texto "Auto" do Figma (≈ 1,22 × tamanho),
     // o que reproduz os topos 64, 129, 157 e a altura 177 do cabeçalho.
+    // Abas CPF / E-MAIL do login no modo Firebase (009 FR-025).
+    loginTab: {
+      fontFamily: fonts.medium,
+      fontSize: 16,
+      color: 'textDisabled' as const,
+    },
     action: {
       fontFamily: fonts.regular,
       fontSize: 12,

@@ -5,7 +5,6 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -14,6 +13,8 @@ import { useTheme } from '@shopify/restyle';
 import Animated, {
   FadeIn,
   FadeInDown,
+  FadeInLeft,
+  FadeInRight,
   FadeOut,
   ReduceMotion,
 } from 'react-native-reanimated';
@@ -21,6 +22,7 @@ import Box from '../../../components/Box';
 import PrimaryButton from '../../../components/PrimaryButton';
 import Text from '../../../components/Text';
 import UnderlineField from '../../../components/UnderlineField';
+import LoginTypeTabs from './LoginTypeTabs';
 import type { Theme } from '../../../theme/theme';
 import { entrar, modoDados, type TipoLogin } from '../data/dataSource';
 import { isValidEmail } from '../domain/email';
@@ -41,6 +43,9 @@ const TOO_MANY_MESSAGE =
 const ENTER_MS = 300;
 const ENTER_STAGGER_MS = 60;
 const FEEDBACK_MS = 200;
+
+/** Campo novo entra do lado da aba escolhida (009 FR-025). */
+const TROCA_MS = 250;
 
 const enter = (index: number) =>
   FadeInDown.duration(ENTER_MS)
@@ -186,87 +191,68 @@ export default function LoginScreen() {
 
           <Animated.View entering={enter(1)}>
             {comSeletor ? (
-              <Box
-                flexDirection="row"
-                justifyContent="center"
-                marginTop="m"
-                accessibilityRole="tablist"
-              >
-                {(['cpf', 'email'] as const).map((opcao, i) => (
-                  <React.Fragment key={opcao}>
-                    {i > 0 ? (
-                      <Text
-                        variant="label"
-                        color="textDisabled"
-                        accessible={false}
-                        importantForAccessibility="no"
-                        accessibilityElementsHidden
-                      >
-                        {'  |  '}
-                      </Text>
-                    ) : null}
-                    <Pressable
-                      testID={`login-tipo-${opcao}`}
-                      accessibilityRole="tab"
-                      accessibilityState={{ selected: tipo === opcao }}
-                      disabled={status === 'loading'}
-                      onPress={() => {
-                        tipoEscolhido.current = true;
-                        setTipo(opcao);
-                        setStatus('idle');
-                      }}
-                      hitSlop={12}
-                    >
-                      <Text
-                        variant="label"
-                        color={tipo === opcao ? 'primary' : 'textPrimary'}
-                      >
-                        {opcao === 'cpf' ? 'CPF' : 'E-MAIL'}
-                      </Text>
-                    </Pressable>
-                  </React.Fragment>
-                ))}
+              <Box marginTop="m">
+                <LoginTypeTabs
+                  tipo={tipo}
+                  disabled={status === 'loading'}
+                  onChange={opcao => {
+                    tipoEscolhido.current = true;
+                    setTipo(opcao);
+                    setStatus('idle');
+                  }}
+                />
               </Box>
             ) : null}
-            <Box marginTop={comSeletor ? 'm' : 'logoToField'}>
-              {porEmail ? (
-                <UnderlineField
-                  testID="login-email"
-                  accessibilityLabel="E-mail"
-                  label="E-MAIL"
-                  value={email}
-                  onChangeText={onChangeEmail}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  spellCheck={false}
-                  textContentType="username"
-                  autoComplete="email"
-                  importantForAutofill="yes"
-                  returnKeyType="next"
-                  onSubmitEditing={() => senhaRef.current?.focus()}
-                  submitBehavior="submit"
-                  editable={status !== 'loading'}
-                />
-              ) : (
-                <UnderlineField
-                  testID="login-cpf"
-                  accessibilityLabel="CPF"
-                  label="CPF"
-                  value={formatCpf(cpf)}
-                  onChangeText={onChangeCpf}
-                  keyboardType="number-pad"
-                  returnKeyType="next"
-                  onSubmitEditing={() => senhaRef.current?.focus()}
-                  submitBehavior="submit"
-                  maxLength={CPF_MASKED_LENGTH}
-                  textContentType="username"
-                  autoComplete="username"
-                  importantForAutofill="yes"
-                  editable={status !== 'loading'}
-                />
-              )}
-            </Box>
+            <Animated.View
+              key={tipo}
+              entering={
+                comSeletor
+                  ? (porEmail ? FadeInRight : FadeInLeft)
+                      .duration(TROCA_MS)
+                      .reduceMotion(ReduceMotion.System)
+                  : undefined
+              }
+            >
+              <Box marginTop={comSeletor ? 'l' : 'logoToField'}>
+                {porEmail ? (
+                  <UnderlineField
+                    testID="login-email"
+                    accessibilityLabel="E-mail"
+                    label="E-MAIL"
+                    value={email}
+                    onChangeText={onChangeEmail}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    spellCheck={false}
+                    textContentType="username"
+                    autoComplete="email"
+                    importantForAutofill="yes"
+                    returnKeyType="next"
+                    onSubmitEditing={() => senhaRef.current?.focus()}
+                    submitBehavior="submit"
+                    editable={status !== 'loading'}
+                  />
+                ) : (
+                  <UnderlineField
+                    testID="login-cpf"
+                    accessibilityLabel="CPF"
+                    label="CPF"
+                    value={formatCpf(cpf)}
+                    onChangeText={onChangeCpf}
+                    keyboardType="number-pad"
+                    returnKeyType="next"
+                    onSubmitEditing={() => senhaRef.current?.focus()}
+                    submitBehavior="submit"
+                    maxLength={CPF_MASKED_LENGTH}
+                    textContentType="username"
+                    autoComplete="username"
+                    importantForAutofill="yes"
+                    editable={status !== 'loading'}
+                  />
+                )}
+              </Box>
+            </Animated.View>
           </Animated.View>
 
           <Animated.View entering={enter(2)}>

@@ -139,3 +139,15 @@
   altas, o que muda o espaçamento do Figma.
 - **Decisão do responsável (2026-12-20)**: não aumentar as linhas; o espaçamento do Figma fica.
 
+## R17 - Abas do login e recuperação de senha (2026-12-20)
+
+- **Decisão**: o seletor "CPF | E-MAIL" virou duas abas sublinhadas com traço turquesa animado
+  (`LoginTypeTabs`, Reanimated `withTiming` 250 ms). O campo troca com `FadeInLeft` /
+  `FadeInRight`.
+- **Motivo**: o responsável achou o texto com barra pouco claro; abas sublinhadas seguem o padrão
+  que ele viu no app da FIAP e conversam com os campos sublinhados do Figma.
+- **Alternativas rejeitadas**: campo único "CPF OU E-MAIL" com detecção automática; link "ENTRAR
+  COM E-MAIL" abaixo dos campos.
+- **Recuperação de senha**: não implementada. O documento do teste pede "Sem recuperação de senha
+  nem cadastro" e a 001 (FR-011) proíbe o link; decisão do responsável: não contrariar o PDF.
+
