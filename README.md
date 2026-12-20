@@ -120,6 +120,16 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
 
 A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
 
+## Demonstração
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/gifs/login.gif" width="240" alt="Login"><br><sub>Login: abas CPF / E-MAIL, senha errada,<br>login e escolha do aluno</sub></td>
+    <td align="center"><img src="docs/gifs/agenda.gif" width="240" alt="Agenda"><br><sub>Agenda: próximo dia com aulas<br>e lista de dias</sub></td>
+    <td align="center"><img src="docs/gifs/boletim.gif" width="240" alt="Boletim"><br><sub>Boletim: ano anterior, VER TODAS,<br>ordenar e trocar de aluno</sub></td>
+  </tr>
+</table>
+
 ## Telas
 
 Prints do iPhone 17 no modo Firebase. No Android as telas são iguais. As abas "CPF | E-MAIL"
