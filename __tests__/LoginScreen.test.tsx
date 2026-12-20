@@ -113,9 +113,24 @@ describe('LoginScreen - US1', () => {
     expect(mockedAuthenticate).toHaveBeenCalledTimes(1);
     expect(mockedAuthenticate).toHaveBeenCalledWith('96929456004', '123456');
     expect(submitButton()).toBeDisabled();
+    // Três pontos no botão durante o login (009 FR-028).
+    expect(
+      screen.getByTestId('login-submit-carregando', {
+        includeHiddenElements: true,
+      }),
+    ).toBeTruthy();
 
     await act(async () => auth.resolve({ ok: true, responsavel: gustavo }));
     expect(mockSignIn).toHaveBeenCalledWith(gustavo);
+  });
+
+  it('sem carregamento, o botão não mostra os pontos (009 FR-028)', async () => {
+    await renderLogin();
+    expect(
+      screen.queryByTestId('login-submit-carregando', {
+        includeHiddenElements: true,
+      }),
+    ).toBeNull();
   });
 
   it('"entrar" no teclado da senha faz o login quando habilitado (FR-015)', async () => {

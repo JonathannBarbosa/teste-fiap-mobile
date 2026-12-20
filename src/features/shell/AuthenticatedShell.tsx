@@ -11,6 +11,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useTheme } from '@shopify/restyle';
 import Box from '../../components/Box';
 import type { Theme } from '../../theme/theme';
@@ -36,6 +37,9 @@ import type { Aba } from './TabBar';
  * Casca das telas autenticadas: cabeçalho e conteúdo da aba rolam juntos; o rodapé fica fixo
  * (specs/002-cabecalho-rodape/research.md R11, specs/004-boletim/research.md R5).
  */
+/** Fade do conteúdo ao trocar de aluno (009 FR-027). */
+const TROCA_ALUNO_MS = 250;
+
 export default function AuthenticatedShell({
   responsavel,
 }: {
@@ -211,49 +215,67 @@ export default function AuthenticatedShell({
           onSignOut={sair}
           onTrocarPerfil={abrirTroca}
         />
-        {aba === 'agenda' ? (
-          <AgendaScreen
-            aluno={aluno}
-            semAlunos={semAlunos}
-            dia={dia}
-            onChangeDia={novo => {
-              if (aluno) {
-                setEscolhido({ rm: aluno.rm, dia: novo });
-              }
-            }}
-          />
-        ) : (
-          <RevelarContext.Provider value={revelar}>
-            <BoletimScreen
+        {/* Troca de aluno: o conteúdo volta com fade (009 FR-027). */}
+        <Animated.View
+          key={aluno?.rm ?? 'nenhum'}
+          testID="shell-conteudo-aluno"
+          entering={FadeIn.duration(TROCA_ALUNO_MS).reduceMotion(
+            ReduceMotion.System,
+          )}
+          style={styles.fill}
+        >
+          {aba === 'agenda' ? (
+            <AgendaScreen
               aluno={aluno}
               semAlunos={semAlunos}
-              estado={boletim}
-              ordens={ordens}
-              onOrdenar={(chave, ordem) =>
-                setOrdens(atual => ({ ...atual, [chave]: ordem }))
-              }
-              onChangeAno={ano => {
+              dia={dia}
+              onChangeDia={novo => {
                 if (aluno) {
-                  // Trocar de ano fecha tudo (004 research R4).
-                  setEstadoBoletim({ rm: aluno.rm, ano, abertos: [] });
-                }
-              }}
-              onSetAbertos={abertos => {
-                if (aluno && boletim) {
-                  setEstadoBoletim({ rm: aluno.rm, ano: boletim.ano, abertos });
-                }
-              }}
-              onToggle={chave => {
-                if (aluno && boletim) {
-                  const abertos = boletim.abertos.includes(chave)
-                    ? boletim.abertos.filter(c => c !== chave)
-                    : [...boletim.abertos, chave];
-                  setEstadoBoletim({ rm: aluno.rm, ano: boletim.ano, abertos });
+                  setEscolhido({ rm: aluno.rm, dia: novo });
                 }
               }}
             />
-          </RevelarContext.Provider>
-        )}
+          ) : (
+            <RevelarContext.Provider value={revelar}>
+              <BoletimScreen
+                aluno={aluno}
+                semAlunos={semAlunos}
+                estado={boletim}
+                ordens={ordens}
+                onOrdenar={(chave, ordem) =>
+                  setOrdens(atual => ({ ...atual, [chave]: ordem }))
+                }
+                onChangeAno={ano => {
+                  if (aluno) {
+                    // Trocar de ano fecha tudo (004 research R4).
+                    setEstadoBoletim({ rm: aluno.rm, ano, abertos: [] });
+                  }
+                }}
+                onSetAbertos={abertos => {
+                  if (aluno && boletim) {
+                    setEstadoBoletim({
+                      rm: aluno.rm,
+                      ano: boletim.ano,
+                      abertos,
+                    });
+                  }
+                }}
+                onToggle={chave => {
+                  if (aluno && boletim) {
+                    const abertos = boletim.abertos.includes(chave)
+                      ? boletim.abertos.filter(c => c !== chave)
+                      : [...boletim.abertos, chave];
+                    setEstadoBoletim({
+                      rm: aluno.rm,
+                      ano: boletim.ano,
+                      abertos,
+                    });
+                  }
+                }}
+              />
+            </RevelarContext.Provider>
+          )}
+        </Animated.View>
       </ScrollView>
       <TabBar aba={aba} onChange={setAba} onReselect={voltarAoTopo} />
       <Modal

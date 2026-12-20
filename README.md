@@ -188,12 +188,13 @@ No modo JSON o login é só por CPF, como no Figma.
     nunca encerra a sessão: no BOLETIM vai para a AGENDA. Tocar na aba ativa volta ao topo.
   - **Login**: aceita o preenchimento pelo gerenciador de senhas. No modo Firebase, abas "CPF" e
     "E-MAIL" com traço animado, abrindo no último tipo usado, e mensagem própria quando há
-    tentativas demais.
+    tentativas demais. Durante o login, três pontos pulsam no botão.
   - **Agenda**: a lista de dias fecha pelo voltar ou por um toque fora. Num dia sem aulas,
     "VER PRÓXIMO DIA COM AULAS" leva ao próximo dia com aulas.
   - **Boletim**: abrir um trimestre rola a tela até as disciplinas. Uma barra sobre elas traz
     "VER TODAS" (abre todas de uma vez) e o menu nativo para ordenar por maior ou menor nota,
-    mais faltas ou nome. Fechar o trimestre recolhe as disciplinas.
+    mais faltas ou nome. Fechar o trimestre recolhe as disciplinas, que entram em cascata ao
+    abrir.
   - **Erros e dados**: um erro inesperado mostra "TENTAR NOVAMENTE" em vez de fechar o app. No
     modo Firebase, puxar a tela para baixo relê os dados, a falta de rede ao reabrir também
     oferece "TENTAR NOVAMENTE" e uma sessão encerrada fora do app volta ao login.
@@ -252,7 +253,7 @@ a conferência com o Figma, como no Spec Kit:
 
 Acréscimos ao Figma, todos aprovados e registrados na spec: abas "CPF | E-MAIL" no login
 (modo Firebase), barra "VER TODAS" / ordenar no trimestre aberto e "VER PRÓXIMO DIA COM AULAS"
-no dia sem aulas.
+no dia sem aulas, e os três pontos no botão durante o login.
 
 ## Processo (Spec-Driven Development)
 

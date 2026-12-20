@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { MenuView } from '@react-native-menu/menu';
 import Animated, {
   FadeIn,
+  FadeInDown,
   FadeOut,
   LinearTransition,
   ReduceMotion,
@@ -26,6 +27,9 @@ import { useRevelar } from '../shell/revelar';
 
 const FADE_MS = 200;
 const CHEVRON_MS = 200;
+/** Cascata das disciplinas (009 FR-026). */
+const CASCATA_MS = 200;
+const CASCATA_PASSO_MS = 30;
 
 const chevron = require('../../assets/images/chevron-down.png');
 const filtro = require('../../assets/images/filter.png');
@@ -237,17 +241,25 @@ export default function TrimesterCard({
                 </Box>
               ) : null}
               {ordenarDisciplinas(trimestre.disciplinas, ordem).map(
-                ({ disciplina: d, indice: i }) => {
+                ({ disciplina: d, indice: i }, posicao) => {
                   const chaveDisciplina = `${chave}:${i}`;
+                  // Cascata ao abrir o trimestre (009 FR-026): só na montagem; reordenar
+                  // mantém as chaves e não repete a entrada.
                   return (
-                    <SubjectRow
+                    <Animated.View
                       key={`${i}-${d.nome}`}
-                      trimestre={trimestre.trimestre}
-                      indice={i}
-                      disciplina={d}
-                      aberta={abertos.includes(chaveDisciplina)}
-                      onToggle={() => onToggle(chaveDisciplina)}
-                    />
+                      entering={FadeInDown.duration(CASCATA_MS)
+                        .delay(posicao * CASCATA_PASSO_MS)
+                        .reduceMotion(ReduceMotion.System)}
+                    >
+                      <SubjectRow
+                        trimestre={trimestre.trimestre}
+                        indice={i}
+                        disciplina={d}
+                        aberta={abertos.includes(chaveDisciplina)}
+                        onToggle={() => onToggle(chaveDisciplina)}
+                      />
+                    </Animated.View>
                   );
                 },
               )}

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
@@ -7,6 +7,9 @@ import Animated, {
   ReduceMotion,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 import type { Theme } from '../theme/theme';
@@ -14,12 +17,39 @@ import Box from './Box';
 
 const COLOR_ANIMATION_MS = 200;
 const LOADING_FADE_MS = 150;
+/** Pontos do carregamento (009 FR-028). */
+const DOT_PULSE_MS = 400;
+const DOT_STEP_MS = 150;
+const DOTS = [0, 1, 2];
+
+function Dot({ indice, cor }: { indice: number; cor: string }) {
+  const opacidade = useSharedValue(0.25);
+  useEffect(() => {
+    opacidade.value = withDelay(
+      indice * DOT_STEP_MS,
+      withRepeat(
+        withSequence(
+          withTiming(1, { duration: DOT_PULSE_MS }),
+          withTiming(0.25, { duration: DOT_PULSE_MS }),
+        ),
+        -1,
+        false,
+        undefined,
+        ReduceMotion.System,
+      ),
+    );
+  }, [indice, opacidade]);
+  const estilo = useAnimatedStyle(() => ({ opacity: opacidade.value }));
+  return (
+    <Animated.View style={[styles.dot, { backgroundColor: cor }, estilo]} />
+  );
+}
 
 type Props = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  /** Figma 3:1232: fundo mantido, sem texto (visual final pendente, research R2). */
+  /** Fundo mantido, texto some e três pontos pulsam (009 FR-028). */
   loading?: boolean;
   testID?: string;
 };
@@ -78,6 +108,19 @@ export default function PrimaryButton({
           justifyContent="center"
           alignItems="center"
         >
+          {loading ? (
+            <Box
+              testID={testID ? `${testID}-carregando` : undefined}
+              flexDirection="row"
+              style={styles.dots}
+              importantForAccessibility="no-hide-descendants"
+              accessibilityElementsHidden
+            >
+              {DOTS.map(i => (
+                <Dot key={i} indice={i} cor={theme.colors.textOnPrimary} />
+              ))}
+            </Box>
+          ) : null}
           <Animated.Text
             style={[
               {
@@ -95,3 +138,8 @@ export default function PrimaryButton({
     </Box>
   );
 }
+
+const styles = StyleSheet.create({
+  dots: { position: 'absolute', gap: 8 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+});

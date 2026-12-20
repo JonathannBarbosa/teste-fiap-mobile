@@ -135,6 +135,14 @@
   e o campo novo DEVE entrar do lado da aba (CPF pela esquerda, e-mail pela direita), respeitando
   "reduzir movimento" do sistema. Substitui o texto "CPF | E-MAIL" da 008 (acréscimo ao Figma
   aprovado pelo responsável em 2026-12-20). O modo JSON continua só com CPF, como no Figma.
+- **FR-026**: Ao abrir um trimestre, as disciplinas DEVEM entrar uma após a outra, de cima para
+  baixo (200 ms cada, 30 ms entre linhas). Reordenar ou usar "VER TODAS" NÃO DEVE repetir a
+  entrada. Respeita "reduzir movimento".
+- **FR-027**: Ao trocar de aluno, o conteúdo da agenda ou do boletim DEVE voltar com fade
+  (250 ms), respeitando "reduzir movimento".
+- **FR-028**: Durante o login, o botão "FAZER LOGIN" DEVE mostrar três pontos pulsando no lugar do
+  texto, ocultos ao leitor de tela (o botão já se anuncia ocupado). Acréscimo ao Figma aprovado
+  pelo responsável em 2026-12-20; substitui o botão vazio da 001.
 
 ## Critérios de Sucesso *(obrigatório)*
 

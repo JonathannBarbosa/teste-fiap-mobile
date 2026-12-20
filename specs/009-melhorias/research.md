@@ -151,3 +151,16 @@
 - **Recuperação de senha**: não implementada. O documento do teste pede "Sem recuperação de senha
   nem cadastro" e a 001 (FR-011) proíbe o link; decisão do responsável: não contrariar o PDF.
 
+## R18 - Animações aprovadas na rodada 1 (2026-12-20)
+
+- **Decisão**: das propostas de animação, o responsável aprovou disciplinas em cascata (FR-026),
+  fade na troca de aluno (FR-027) e três pontos no botão durante o login (FR-028). Recusou o
+  salto do ícone da aba, a linha do campo crescendo do centro e o aviso "Atualizado".
+- **Como**: Reanimated na thread de interface, sempre com `ReduceMotion.System`. A cascata usa
+  `FadeInDown` com atraso pela posição; como só roda na montagem, reordenar não a repete. A troca
+  de aluno remonta o conteúdo com `key` no RM e `FadeIn`; o estado de dia e boletim já volta ao
+  início na troca (003 R4, 004 R4).
+- **Pendente**: o esqueleto com brilho ao carregar também foi aprovado, mas não há hoje uma
+  espera visível para ele: os dados chegam junto com o login e, ao reabrir, a splash cobre a
+  leitura. Aguarda decisão do responsável sobre onde mostrá-lo.
+
