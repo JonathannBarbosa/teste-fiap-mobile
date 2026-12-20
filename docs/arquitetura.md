@@ -229,7 +229,7 @@ anunciada; textos crescem com a fonte do sistema sem cortar.
 |---|---|
 | Isolamento de dados | Regra do Firestore: cada conta lê só `responsaveis/{uid}`; o app não grava |
 | Contas | Cadastro público desligado; só o seed cria contas |
-| Senhas | As do JSON (no pacote do app) não abrem as contas do Firebase: o seed usa senhas próprias de `.senhas-firebase.json`, fora do git (008 R9) |
+| Senhas | O seed cria as contas com senhas próprias de `.senhas-firebase.json`, fora do git, para que as do JSON (no pacote do app) não as abram. No projeto `teste-fiap-aluno` o seed novo não foi rodado: as contas seguem com as senhas do JSON, decisão do responsável por serem dados fictícios (008 R9) |
 | Dados no aparelho | Sessão JSON guarda só o id; cópia offline criptografada e apagada no SAIR |
 | Mensagens | Erro de login não revela qual campo está errado nem se a conta existe |
 | Segredos | `.env` fora do git; contém só a configuração pública do Firebase |

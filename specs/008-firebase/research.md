@@ -90,6 +90,10 @@ Versionadas em `firestore.rules`; o README manda colar no console (FR-009).
 - **Efeito**: o modo JSON não muda. Contas criadas antes desta decisão só trocam de senha quando o
   seed roda de novo.
 
+Decisão do responsável (2026-12-20): não rodar o seed novo no projeto `teste-fiap-aluno`. As contas
+seguem com as senhas do JSON, por serem dados fictícios de um teste. Quem montar o próprio projeto
+Firebase com `yarn seed` já recebe senhas próprias.
+
 ## Referências
 
 - https://firebase.google.com/docs/web/setup
