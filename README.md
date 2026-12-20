@@ -28,6 +28,27 @@ yarn lint
 yarn test
 ```
 
+### Cobertura de testes
+
+```sh
+yarn test --coverage
+```
+
+O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
+Medição de 2026-12-19: 26 suítes, 182 testes, todos passando.
+
+| Métrica | Cobertura |
+| --- | --- |
+| Instruções | 95,18% |
+| Ramificações | 89,97% |
+| Funções | 93,47% |
+| Linhas | 95,37% |
+
+Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
+sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
+erro da spec 007. O que fica fora: o SDK do Firebase real (mockado) e o layout nativo, validado
+nos aparelhos.
+
 ## Dados: JSON ou Firebase
 
 O app escolhe a fonte de dados pelo arquivo `.env`:
