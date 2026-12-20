@@ -45,3 +45,7 @@ export async function recarregarFirebase(): Promise<ResponsavelPublico> {
 export async function sairFirebase(): Promise<void> {
   await firebase().sair();
 }
+
+export function observarSaidaFirebase(aoSair: () => void): () => void {
+  return firebase().observarSaida(aoSair);
+}

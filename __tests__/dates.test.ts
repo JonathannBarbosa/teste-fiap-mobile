@@ -1,6 +1,8 @@
 import data from '../docs/responsaveis.json';
 import {
   aulasDoDia,
+  horarioFalado,
+  resumoDoDia,
   diaEfetivo,
   diaInicial,
   formatDia,
@@ -85,5 +87,29 @@ describe('diaEfetivo (FR-008, FR-012)', () => {
   it('sem aluno ou agenda vazia → null', () => {
     expect(diaEfetivo(null, null)).toBeNull();
     expect(diaEfetivo(null, { ...rafael, agenda: [] })).toBeNull();
+  });
+});
+
+describe('resumo do dia para o leitor de tela (009 FR-016)', () => {
+  const aula = (horario: string) => ({ horario, disciplina: 'X' });
+
+  it('conta as aulas e diz o início e o fim', () => {
+    expect(resumoDoDia([aula('07:15 - 08:00'), aula('11:30 - 12:15')])).toBe(
+      '2 aulas, das 07:15 às 12:15',
+    );
+  });
+
+  it('uma aula no singular', () => {
+    expect(resumoDoDia([aula('07:15 - 08:00')])).toBe(
+      '1 aula, das 07:15 às 08:00',
+    );
+  });
+
+  it('horário fora do formato: só a quantidade', () => {
+    expect(resumoDoDia([aula('manhã')])).toBe('1 aula');
+  });
+
+  it('troca o hífen do horário por "às"', () => {
+    expect(horarioFalado('07:15 - 08:00')).toBe('07:15 às 08:00');
   });
 });

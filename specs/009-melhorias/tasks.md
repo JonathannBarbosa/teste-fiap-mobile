@@ -13,4 +13,9 @@
 - [X] T012 Teste e implementação: anunciar a troca de aluno (FR-013, R7)
 - [X] T013 Testes e implementação: VER TODAS / FECHAR TODAS (FR-014, R8)
 - [X] T014 Teste e implementação: fechar o trimestre recolhe as disciplinas (FR-015)
+- [X] T015 Testes e implementação: resumo do dia e leitura das aulas na agenda (FR-016, R9)
+- [X] T016 Teste e implementação: preenchimento por gerenciador de senhas (FR-017, R10)
+- [X] T017 Testes e implementação: lembrar o tipo de login (FR-018, R11)
+- [X] T018 Testes e implementação: sessão revogada no Firebase (FR-019, R12)
+- [ ] T019 Validar FR-016 a FR-019 no emulador Android e no iPhone 17
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`

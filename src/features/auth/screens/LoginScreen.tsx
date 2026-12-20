@@ -25,6 +25,7 @@ import type { Theme } from '../../../theme/theme';
 import { entrar, modoDados, type TipoLogin } from '../data/dataSource';
 import { isValidEmail } from '../domain/email';
 import { formatCpf, onlyDigits } from '../domain/cpf';
+import { readLoginType, saveLoginType } from '../session/loginTypeStorage';
 import { useAuth } from '../state/AuthContext';
 
 const logo = require('../../../assets/images/logo.png');
@@ -53,6 +54,23 @@ export default function LoginScreen() {
   // Com Firebase, o seletor "CPF | E-MAIL" escolhe o tipo (008 FR-001); sem Firebase, só CPF.
   const comSeletor = modoDados() === 'firebase';
   const [tipo, setTipo] = useState<TipoLogin>('cpf');
+  const tipoEscolhido = useRef(false);
+
+  // Abre no último tipo usado, salvo se o responsável já tocou no seletor (009 FR-018).
+  useEffect(() => {
+    if (!comSeletor) {
+      return;
+    }
+    let ativo = true;
+    readLoginType().then(salvo => {
+      if (ativo && salvo && !tipoEscolhido.current) {
+        setTipo(salvo);
+      }
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [comSeletor]);
   const porEmail = comSeletor && tipo === 'email';
   const [cpf, setCpf] = useState('');
   const [email, setEmail] = useState('');
@@ -108,6 +126,9 @@ export default function LoginScreen() {
         : await entrar('cpf', cpf, senha);
       if (result.ok) {
         setSenha('');
+        if (comSeletor) {
+          await saveLoginType(porEmail ? 'email' : 'cpf');
+        }
         await signIn(result.responsavel);
       } else {
         setStatus(result.reason === 'network' ? 'network' : 'error');
@@ -115,7 +136,7 @@ export default function LoginScreen() {
     } finally {
       submitting.current = false;
     }
-  }, [canSubmit, porEmail, email, cpf, senha, signIn]);
+  }, [canSubmit, porEmail, comSeletor, email, cpf, senha, signIn]);
 
   const onSubmit = useCallback(() => {
     submit().catch(() => setStatus('error'));
@@ -176,6 +197,7 @@ export default function LoginScreen() {
                       accessibilityState={{ selected: tipo === opcao }}
                       disabled={status === 'loading'}
                       onPress={() => {
+                        tipoEscolhido.current = true;
                         setTipo(opcao);
                         setStatus('idle');
                       }}
@@ -204,8 +226,9 @@ export default function LoginScreen() {
                   autoCapitalize="none"
                   autoCorrect={false}
                   spellCheck={false}
-                  textContentType="emailAddress"
+                  textContentType="username"
                   autoComplete="email"
+                  importantForAutofill="yes"
                   returnKeyType="next"
                   onSubmitEditing={() => senhaRef.current?.focus()}
                   submitBehavior="submit"
@@ -223,8 +246,9 @@ export default function LoginScreen() {
                   onSubmitEditing={() => senhaRef.current?.focus()}
                   submitBehavior="submit"
                   maxLength={CPF_MASKED_LENGTH}
-                  autoComplete="off"
-                  importantForAutofill="no"
+                  textContentType="username"
+                  autoComplete="username"
+                  importantForAutofill="yes"
                   editable={status !== 'loading'}
                 />
               )}
@@ -248,6 +272,8 @@ export default function LoginScreen() {
                   Platform.OS === 'android' ? 'visible-password' : 'default'
                 }
                 textContentType="password"
+                autoComplete="current-password"
+                importantForAutofill="yes"
                 returnKeyType="go"
                 onSubmitEditing={onSubmit}
                 editable={status !== 'loading'}

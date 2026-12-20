@@ -3,6 +3,7 @@ import {
   getAuth,
   getReactNativePersistence,
   initializeAuth,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
   type Auth,
@@ -142,4 +143,16 @@ export async function recarregar(): Promise<ResponsavelPublico> {
 export async function sair(): Promise<void> {
   await apagarCopia();
   await signOut(iniciar());
+}
+
+/**
+ * Avisa quando a sessão do Firebase termina sem o SAIR do app: conta desativada ou senha trocada
+ * em outro lugar. O SDK percebe isso ao renovar o token (009 FR-019). Devolve o cancelamento.
+ */
+export function observarSaida(aoSair: () => void): () => void {
+  return onAuthStateChanged(iniciar(), user => {
+    if (!user) {
+      aoSair();
+    }
+  });
 }

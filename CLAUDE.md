@@ -76,7 +76,9 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
   restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora,
   leitura completa da disciplina no leitor de tela (FR-011), rolar até o trimestre aberto (FR-012),
   anunciar a troca de aluno (FR-013), VER TODAS / FECHAR TODAS no cartão do trimestre (FR-014),
-  fechar o trimestre recolhe as disciplinas (FR-015).
+  fechar o trimestre recolhe as disciplinas (FR-015), resumo do dia na agenda para leitor de tela
+  (FR-016), gerenciador de senhas no login (FR-017), lembrar o tipo de login (FR-018) e sessão
+  revogada no Firebase (FR-019). T019 (validar FR-016 a FR-019 nos aparelhos) pendente.
 - 010-dados-offline implementada (2026-12-20): cópia criptografada do responsável
   (react-native-keychain 11.0.0) para reabrir sem internet no Firebase. Coberta por testes; o teste
   sem rede no emulador não roda em debug (o bundle vem do Metro pela rede).

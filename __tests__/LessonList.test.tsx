@@ -2,7 +2,7 @@ import React from 'react';
 import { ThemeProvider } from '@shopify/restyle';
 import { render, screen } from '@testing-library/react-native';
 import LessonList from '../src/features/agenda/LessonList';
-import { aulasDoDia } from '../src/features/agenda/dates';
+import { aulasDoDia, resumoDoDia } from '../src/features/agenda/dates';
 import theme from '../src/theme/theme';
 import { rafael } from '../test/fixtures';
 
@@ -32,5 +32,20 @@ describe('LessonList (FR-002, FR-003, FR-009)', () => {
       </ThemeProvider>,
     );
     expect(screen.getByTestId('agenda-lessons').type).toBe('View');
+  });
+
+  it('resumo do dia e cada aula numa leitura só (009 FR-016)', async () => {
+    const aulas = aulasDoDia(rafael.agenda, '2025-03-17');
+    await render(
+      <ThemeProvider theme={theme}>
+        <LessonList aulas={aulas} />
+      </ThemeProvider>,
+    );
+    expect(screen.getByTestId('agenda-summary')).toHaveAccessibleName(
+      resumoDoDia(aulas),
+    );
+    expect(screen.getByTestId('agenda-lesson-0')).toHaveAccessibleName(
+      '07:15 às 08:00, Matemática I',
+    );
   });
 });

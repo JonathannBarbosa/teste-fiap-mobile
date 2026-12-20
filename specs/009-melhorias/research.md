@@ -76,3 +76,31 @@
   A casca recebe a lista inteira (`onSetAbertos`).
 - **Fechar recolhe** (FR-015): o toque no cartão aberto remove a chave do trimestre e as das
   disciplinas dele.
+
+## R9 - Resumo do dia na agenda (FR-016)
+
+- **Decisão**: um `View` acessível de 1×1, absoluto no topo da lista, com o resumo como rótulo;
+  cada aula vira um elemento só, com o hífen do horário trocado por "às".
+- **Por quê**: o React Native não tem texto só para leitor de tela; um elemento sem área é
+  ignorado, e 1×1 não aparece. Agrupar a lista inteira num elemento impediria navegar aula a aula.
+
+## R10 - Gerenciador de senhas (FR-017)
+
+- **Decisão**: CPF com `textContentType="username"` e `autoComplete="username"`; e-mail com
+  `textContentType="username"` e `autoComplete="email"`; senha com `autoComplete="current-password"`;
+  `importantForAutofill="yes"` nos três. Antes, o CPF desligava o preenchimento.
+- **Observação**: o CPF guardado com máscara passa por `onlyDigits`, como na digitação.
+
+## R11 - Lembrar o tipo de login (FR-018)
+
+- **Decisão**: chave `tipoLogin` no AsyncStorage do app, gravada só após login com sucesso.
+  Se o responsável tocar no seletor antes da leitura terminar, a escolha dele vale.
+- **Por quê**: guarda uma preferência, não um dado pessoal; por isso não é apagada no SAIR.
+
+## R12 - Sessão revogada (FR-019)
+
+- **Decisão**: `onAuthStateChanged` do Firebase Auth; usuário nulo com a casca aberta chama
+  `sair()` (apaga a cópia offline) e limpa o aluno lembrado.
+- **Limite**: o SDK só percebe a revogação ao renovar o token (até 1 hora) ou numa leitura do
+  Firestore que falhe por isso; não é instantâneo.
+

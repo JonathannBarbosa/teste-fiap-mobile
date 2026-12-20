@@ -98,6 +98,17 @@
   dele; com todas abertas, vira "FECHAR TODAS" e fecha só as deste trimestre (ajuste na 004).
 - **FR-015**: Fechar o trimestre DEVE recolher também as disciplinas dele; ao reabrir, todas
   aparecem fechadas (ajuste na 004).
+- **FR-016**: Na AGENDA, o leitor de tela DEVE ler um resumo do dia antes das aulas ("6 aulas,
+  das 07:15 às 12:15") e cada aula numa leitura só ("07:15 às 08:00, Matemática I"), sem mudar
+  o visual (ajuste na 003).
+- **FR-017**: Os campos do login DEVEM permitir o preenchimento por gerenciador de senhas no iOS
+  e no Android: CPF e e-mail como usuário, senha como senha atual (ajuste na 001).
+- **FR-018**: No modo Firebase, o login DEVE abrir no último tipo usado com sucesso (CPF ou
+  e-mail). Guarda só o tipo, nunca o CPF ou o e-mail, e continua após o SAIR. Sem valor
+  guardado, abre em CPF, como no Figma (ajuste na 008).
+- **FR-019**: No modo Firebase, se a sessão terminar fora do app (conta desativada ou senha
+  trocada), o app DEVE voltar ao login e apagar a cópia offline e o aluno lembrado (ajuste na
+  008).
 
 ## Critérios de Sucesso *(obrigatório)*
 

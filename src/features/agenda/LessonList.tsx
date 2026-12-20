@@ -1,11 +1,12 @@
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useTheme } from '@shopify/restyle';
 import Box from '../../components/Box';
 import Text from '../../components/Text';
 import type { Theme } from '../../theme/theme';
 import type { Aula } from '../auth/data/responsaveis';
+import { horarioFalado, resumoDoDia } from './dates';
 
 const LESSONS_FADE_MS = 200;
 
@@ -30,11 +31,22 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
           paddingHorizontal: spacing.screenPadding + spacing.s,
         }}
       >
+        {/* Resumo lido antes da lista; sem tamanho visível (009 FR-016). */}
+        <View
+          testID="agenda-summary"
+          accessible
+          accessibilityLabel={resumoDoDia(aulas)}
+          style={styles.resumo}
+        />
         {aulas.map((aula, index) => (
           <Box
             key={`${index}-${aula.horario}`}
             testID={`agenda-lesson-${index}`}
             marginBottom="s"
+            accessible
+            accessibilityLabel={`${horarioFalado(aula.horario)}, ${
+              aula.disciplina
+            }`}
           >
             <Box flexDirection="row" alignItems="center">
               <Box
@@ -60,3 +72,8 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
     </Animated.View>
   );
 }
+
+const styles = StyleSheet.create({
+  // 1×1 no canto: leitores de tela ignoram elementos sem área.
+  resumo: { position: 'absolute', top: 0, left: 0, width: 1, height: 1 },
+});

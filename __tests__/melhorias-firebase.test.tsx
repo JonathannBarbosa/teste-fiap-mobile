@@ -1,11 +1,6 @@
 import React from 'react';
 import { Alert } from 'react-native';
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import App from '../App';
 import { SELECTED_STUDENT_KEY } from '../src/features/student/selectedStudentStorage';
 import { appStorage as storage } from '../src/storage/appStorage';
@@ -23,9 +18,17 @@ const mockRecarregar = jest.fn();
 jest.mock('../src/features/auth/data/firebase', () => ({
   restaurar: () => mockRestaurar(),
   recarregar: () => mockRecarregar(),
-  sair: () => Promise.resolve(),
+  sair: () => mockSair(),
   entrar: jest.fn(),
+  observarSaida: (aoSair: () => void) => {
+    mockAoSair = aoSair;
+    return () => {
+      mockAoSair = undefined;
+    };
+  },
 }));
+const mockSair = jest.fn(() => Promise.resolve());
+let mockAoSair: (() => void) | undefined;
 
 beforeEach(async () => {
   jest.clearAllMocks();
@@ -96,5 +99,29 @@ describe('tentar novamente na restauração (009 FR-007)', () => {
     mockRestaurar.mockResolvedValue(null);
     await render(<App />);
     expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+  });
+});
+
+describe('sessão revogada no Firebase (009 FR-019)', () => {
+  it('fim da sessão fora do app volta ao login e apaga o aluno lembrado', async () => {
+    mockRestaurar.mockResolvedValue(gustavo);
+    await render(<App />);
+    expect(await screen.findByTestId('header-student-name')).toBeTruthy();
+    await act(async () => {
+      mockAoSair?.();
+    });
+    expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+    expect(mockSair).toHaveBeenCalledTimes(1);
+    expect(await storage.getItem(SELECTED_STUDENT_KEY)).toBeNull();
+  });
+
+  it('sem sessão aberta, o aviso não faz nada', async () => {
+    mockRestaurar.mockResolvedValue(null);
+    await render(<App />);
+    expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+    await act(async () => {
+      mockAoSair?.();
+    });
+    expect(mockSair).not.toHaveBeenCalled();
   });
 });

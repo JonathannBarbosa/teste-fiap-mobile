@@ -62,3 +62,16 @@ export function diaEfetivo(
   }
   return diaInicial(aluno.agenda);
 }
+
+/** "07:15 - 08:00" → "07:15 às 08:00", para o leitor de tela não ler o hífen (009 FR-016). */
+export function horarioFalado(horario: string): string {
+  return horario.replace(/\s*-\s*/, ' às ');
+}
+
+/** "6 aulas, das 07:15 às 12:15": resumo do dia para o leitor de tela (009 FR-016). */
+export function resumoDoDia(aulas: Aula[]): string {
+  const quantidade = `${aulas.length} ${aulas.length === 1 ? 'aula' : 'aulas'}`;
+  const inicio = aulas[0]?.horario.split('-')[0]?.trim();
+  const fim = aulas[aulas.length - 1]?.horario.split('-')[1]?.trim();
+  return inicio && fim ? `${quantidade}, das ${inicio} às ${fim}` : quantidade;
+}

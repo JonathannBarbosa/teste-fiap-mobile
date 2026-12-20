@@ -131,3 +131,39 @@ describe('login por e-mail no modo firebase (008 FR-001, FR-004)', () => {
     );
   });
 });
+
+describe('lembrar o tipo de login (009 FR-018)', () => {
+  const { appStorage } = require('../src/storage/appStorage');
+  beforeEach(() => appStorage.clear());
+
+  it('abre no último tipo usado e grava o tipo após entrar', async () => {
+    await appStorage.setItem('tipoLogin', 'email');
+    await renderLogin();
+    expect(await screen.findByTestId('login-email')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('login-tipo-cpf'));
+    mockedEntrar.mockResolvedValue({ ok: true, responsavel: gustavo });
+    await fireEvent.changeText(
+      screen.getByTestId('login-cpf'),
+      '969.294.560-04',
+    );
+    await fireEvent.changeText(screen.getByTestId('login-senha'), '123456');
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('login-submit'));
+    });
+    expect(await appStorage.getItem('tipoLogin')).toBe('cpf');
+  });
+
+  it('valor inválido guardado: abre em CPF', async () => {
+    await appStorage.setItem('tipoLogin', 'outro');
+    await renderLogin();
+    expect(await screen.findByTestId('login-cpf')).toBeTruthy();
+  });
+
+  it('campos avisam o gerenciador de senhas (009 FR-017)', async () => {
+    await renderLogin();
+    expect(screen.getByTestId('login-cpf').props.autoComplete).toBe('username');
+    expect(screen.getByTestId('login-senha').props.autoComplete).toBe(
+      'current-password',
+    );
+  });
+});

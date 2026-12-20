@@ -5,6 +5,7 @@ import React, {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState,
 } from 'react';
 import type { ResponsavelPublico } from '../data/responsaveis';
@@ -16,6 +17,7 @@ import {
 import { clearSelectedStudent } from '../../student/selectedStudentStorage';
 import {
   modoDados,
+  observarSaidaFirebase,
   recarregarFirebase,
   restaurarFirebase,
   sairFirebase,
@@ -98,6 +100,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       active = false;
     };
   }, [tentativa]);
+
+  const statusRef = useRef(state.status);
+  statusRef.current = state.status;
+
+  // Sessão revogada no Firebase: volta ao login e apaga o que ficou do responsável (009 FR-019).
+  useEffect(() => {
+    if (modoDados() !== 'firebase') {
+      return;
+    }
+    return observarSaidaFirebase(() => {
+      if (statusRef.current !== 'signedIn') {
+        return;
+      }
+      Promise.all([sairFirebase(), clearSelectedStudent()])
+        .catch(() => undefined)
+        .then(() => dispatch({ type: 'SIGNED_OUT' }));
+    });
+  }, []);
 
   const retryRestore = useCallback(() => {
     dispatch({ type: 'RETRY_RESTORE' });
