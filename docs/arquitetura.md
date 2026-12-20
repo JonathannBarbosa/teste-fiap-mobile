@@ -29,7 +29,7 @@ anual (notas e faltas), seguindo o layout do Figma e os dados do JSON do teste.
 | 2 | Usabilidade e acessibilidade | Fiel ao Figma; leitor de tela, fonte grande e "reduzir movimento" respeitados. |
 | 3 | Eficiência de desempenho | Animações na UI thread (Reanimated), sem travar a navegação. |
 | 4 | Segurança | Cada responsável vê só os próprios dados; nada sensível em texto puro no aparelho. |
-| 5 | Manutenibilidade | Código por funcionalidade, TypeScript strict, 248 testes e 94% de cobertura de linhas. |
+| 5 | Manutenibilidade | Código por funcionalidade, TypeScript strict, 249 testes e 94% de cobertura de linhas. |
 | 6 | Portabilidade | Mesmo código em iOS e Android, validado nos dois. |
 
 ### 1.3 Partes interessadas (ISO/IEC/IEEE 42010)
@@ -237,7 +237,7 @@ aos apps, proteção contra enumeração de e-mail e App Check.
 | Integração | Fluxos do `App` (login, sessão, troca de aluno, erros), com Firebase simulado | Jest + mocks |
 | Sistema (manual) | Roteiros do `quickstart.md` de cada spec no iPhone 17 e no emulador Android API 37 | simulador e emulador |
 
-Resultado em 20/12/2026: 31 suítes, 248 testes, todos passando; cobertura de 94,32% das
+Resultado em 20/12/2026: 31 suítes, 249 testes, todos passando; cobertura de 94,32% das
 instruções, 89,98% das ramificações, 91,22% das funções e 94,49% das linhas. Fora da cobertura
 automática: o SDK real do Firebase e o layout nativo, validados nos aparelhos.
 

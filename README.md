@@ -35,7 +35,7 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 31 suítes, 248 testes, todos passando.
+Medição de 2026-12-20: 31 suítes, 249 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
