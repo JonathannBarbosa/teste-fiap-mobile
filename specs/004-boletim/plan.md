@@ -51,6 +51,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
+> Situação em 2026-12-20: todas resolvidas. As decisões finais, com os valores e os assets
+> exportados do Figma, estão em [research.md](./research.md), seção "Conferência com o Figma".
+
 - **P1** (R2): exportar do Figma a seta (`down-arrow-svgrepo-com`, SVG). Até lá, seta do PNG sem
   fundo. Mesma pendência P1 da 003.
 - **P2** (R1): confirmar fontes e pesos marcados com * (seletor Regular 16, trimestre Bold 16,

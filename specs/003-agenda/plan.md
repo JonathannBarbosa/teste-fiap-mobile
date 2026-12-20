@@ -52,6 +52,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
+> Situação em 2026-12-20: todas resolvidas. As decisões finais, com os valores e os assets
+> exportados do Figma, estão em [research.md](./research.md), seção "Conferência com o Figma".
+
 - **P1** (R2): exportar do Figma a ilustração "Sem aulas" (PNG @1x/@2x/@3x) e a seta do seletor
   (`down-arrow-svgrepo-com`, SVG) para `docs/figma/`. Até lá, recorte 1:1 do PNG de referência.
 - **P2** (R1): confirmar fontes e pesos marcados com * (seletor e dias Regular 16, horário

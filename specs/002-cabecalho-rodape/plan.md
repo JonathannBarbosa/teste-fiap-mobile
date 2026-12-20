@@ -57,6 +57,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
+> Situação em 2026-12-20: todas resolvidas. As decisões finais, com os valores e os assets
+> exportados do Figma, estão em [research.md](./research.md), seção "Conferência com o Figma".
+
 - **P1** (R2): aprovado em 2026-12-17. Ícones do rodapé como PNG rasterizado do SVG do Figma
   (@1x/@2x/@3x), coloridos por `tintColor`.
 - **P2** (R1, R7): em aberto. O limite do Figma MCP (plano Starter) bloqueou o frame 3:908.

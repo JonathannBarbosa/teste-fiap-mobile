@@ -3,7 +3,7 @@
 **Entrada**: `specs/006-splash-screen/` | **Testes**: obrigatórios (constitution V).
 
 - [X] T001 Instalar `react-native-bootsplash@7.4.1` (yarn) e rodar `npx react-native spm update`
-- [X] T002 Gerar o logo-fonte: `docs/figma/logo-fiap.svg` quando exportado (P1); até lá, recorte do "FIAP" de `docs/figma/login.png` (frame 1, x 54–235, y 100–149) em `src/assets/bootsplash-source/logo-fiap.png`
+- [X] T002 Gerar o logo-fonte: `docs/figma/logo-fiap.svg` quando exportado (P1); até lá, recorte do "FIAP" de `docs/figma/login.png` (frame 1, x 54–235, y 100–149) em `src/assets/bootsplash-source/logo-fiap.png` (removido em 2026-12-20: a splash usa o logo FIAP SCHOOL do login, `src/assets/images/logo.png`)
 - [X] T003 Rodar `yarn react-native-bootsplash generate <logo> --platforms=android,ios --background=000000 --logo-width=182 --assets-output=src/assets/bootsplash` e conferir os arquivos gerados no iOS e no Android
 - [X] T004 iOS: `RNBootSplash.initWithStoryboard("BootSplash", rootView:)` em `ios/FiapSchool/SceneDelegate.swift` (`customize`); `UILaunchStoryboardName` = `BootSplash` (o `LaunchScreen.storyboard` antigo fica no projeto, sem uso)
 - [X] T005 Android: `RNBootSplash.init(this, R.style.BootTheme)` em `MainActivity.kt` (`onCreate`)

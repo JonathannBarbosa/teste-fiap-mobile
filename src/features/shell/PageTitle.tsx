@@ -5,8 +5,8 @@ import Text from '../../components/Text';
 const TITLE_FADE_MS = 200;
 
 /**
- * Título da página ("AGENDA", "BOLETIM"). Estilo provisório até a pendência P2
- * (specs/002-cabecalho-rodape/research.md R11).
+ * Título da página ("AGENDA", "BOLETIM"), com os valores do Figma
+ * (specs/002-cabecalho-rodape/research.md, Conferência com o Figma).
  */
 export default function PageTitle({ children }: { children: string }) {
   return (

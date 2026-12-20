@@ -51,6 +51,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
+> Situação em 2026-12-20: todas resolvidas. As decisões finais, com os valores e os assets
+> exportados do Figma, estão em [research.md](./research.md), seção "Conferência com o Figma".
+
 - **P1** (R2): exportar do Figma o ícone X (SVG). Até lá, X do PNG sem fundo.
 - **P2** (R1): confirmar fontes e raio marcados com * ("FECHAR" Bold 16, título Regular 24,
   nome Medium 16, linha Regular 16, raio 6).

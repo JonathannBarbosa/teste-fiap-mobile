@@ -57,6 +57,9 @@ Pós-design: sem violações. Sem itens em Complexity Tracking.
 
 ## Pendências para aprovação
 
+> Situação em 2026-12-20: todas resolvidas. As decisões finais, com os valores e os assets
+> exportados do Figma, estão em [research.md](./research.md), seção "Conferência com o Figma".
+
 - **D1** (R6): aprovado em 2026-12-17. Tela provisória com "SAIR" provisório (research R6).
 - **P4** (R9b): aprovado. Senha com asteriscos como no Figma.
 - **P2** (R1): aprovado em 2026-12-17. Logo atual (PNG 250×40) por enquanto.
