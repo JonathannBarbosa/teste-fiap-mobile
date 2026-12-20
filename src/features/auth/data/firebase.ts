@@ -18,6 +18,7 @@ import {
 } from '@env';
 import { appStorage } from '../../../storage/appStorage';
 import type { AuthResult } from '../domain/authenticate';
+import { apagarCopia, guardarCopia, lerCopia } from './cacheSeguro';
 import { carregarRemoto, type ResponsavelPublico } from './responsaveis';
 
 const COLECAO = 'responsaveis';
@@ -51,7 +52,16 @@ function iniciar(): Auth {
 
 async function lerResponsavel(uid: string): Promise<ResponsavelPublico | null> {
   const snap = await getDoc(doc(getFirestore(getApp()), COLECAO, uid));
-  return snap.exists() ? carregarRemoto(snap.data()) : null;
+  if (!snap.exists()) {
+    return null;
+  }
+  const dados = snap.data();
+  const responsavel = carregarRemoto(dados);
+  if (responsavel) {
+    // Cada leitura válida renova a cópia para abrir sem internet (010 FR-001).
+    await guardarCopia(uid, dados);
+  }
+  return responsavel;
 }
 
 const ERROS_DE_CREDENCIAL = new Set([
@@ -92,17 +102,28 @@ export async function entrar(
 }
 
 /**
- * Sessão salva pelo Firebase Auth; sem sessão ou sem documento válido, null (FR-005). Erro ao
- * ler o Firestore (rede) sobe para a tela de "TENTAR NOVAMENTE" (009 FR-007).
+ * Sessão salva pelo Firebase Auth; sem sessão ou sem documento válido, null (FR-005). Sem rede,
+ * usa a cópia da mesma conta (010 FR-002); sem cópia, o erro sobe para a tela de "TENTAR
+ * NOVAMENTE" (009 FR-007).
  */
 export async function restaurar(): Promise<ResponsavelPublico | null> {
   const a = iniciar();
   await a.authStateReady();
   const user = a.currentUser;
   if (!user) {
+    // O Keychain do iOS sobrevive à desinstalação; a sessão não (010 FR-004).
+    await apagarCopia();
     return null;
   }
-  return lerResponsavel(user.uid);
+  try {
+    return await lerResponsavel(user.uid);
+  } catch (erro) {
+    const copia = await lerCopia(user.uid);
+    if (copia) {
+      return copia;
+    }
+    throw erro;
+  }
 }
 
 /** Relê o documento do usuário atual para o puxar para atualizar (009 FR-004, FR-005). */
@@ -119,5 +140,6 @@ export async function recarregar(): Promise<ResponsavelPublico> {
 }
 
 export async function sair(): Promise<void> {
+  await apagarCopia();
   await signOut(iniciar());
 }

@@ -22,3 +22,27 @@ jest.mock('react-native-bootsplash', () => ({
   isVisible: jest.fn(),
   useHideAnimation: jest.fn(),
 }));
+
+// Keychain/Keystore em memória (specs/010-dados-offline research R1).
+jest.mock('react-native-keychain', () => {
+  const itens = new Map<string, { username: string; password: string }>();
+  return {
+    ACCESSIBLE: {
+      WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'AccessibleWhenUnlockedThisDeviceOnly',
+    },
+    STORAGE_TYPE: { AES_GCM_NO_AUTH: 'KeystoreAESGCM_NoAuth' },
+    setGenericPassword: jest.fn(
+      async (username: string, password: string, o?: { service?: string }) => {
+        itens.set(o?.service ?? '', { username, password });
+        return { service: o?.service ?? '', storage: 'keychain' };
+      },
+    ),
+    getGenericPassword: jest.fn(async (o?: { service?: string }) => {
+      const item = itens.get(o?.service ?? '');
+      return item ? { ...item, service: o?.service ?? '' } : false;
+    }),
+    resetGenericPassword: jest.fn(async (o?: { service?: string }) =>
+      itens.delete(o?.service ?? ''),
+    ),
+  };
+});

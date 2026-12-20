@@ -1,3 +1,4 @@
+import * as Keychain from 'react-native-keychain';
 import { gustavo } from '../test/fixtures';
 
 const mockSignIn = jest.fn();
@@ -49,7 +50,8 @@ const snap = (data: unknown) => ({
   data: () => data,
 });
 
-beforeEach(() => {
+beforeEach(async () => {
+  await Keychain.resetGenericPassword({ service: 'fiap-school.responsavel' });
   jest.clearAllMocks();
   mockAuth.currentUser = null;
 });
@@ -162,5 +164,84 @@ describe('recarregar (009 FR-004, FR-005)', () => {
     await expect(recarregar()).rejects.toThrow();
     mockGetDoc.mockRejectedValue(new Error('offline'));
     await expect(recarregar()).rejects.toThrow('offline');
+  });
+});
+
+describe('últimos dados sem internet (010)', () => {
+  it('leitura com sucesso guarda a cópia criptografada da conta (FR-001)', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValue(snap(documento));
+    await restaurar();
+    expect(Keychain.setGenericPassword).toHaveBeenCalledWith(
+      'u1',
+      JSON.stringify(documento),
+      expect.objectContaining({
+        service: 'fiap-school.responsavel',
+        accessible: 'AccessibleWhenUnlockedThisDeviceOnly',
+        storage: 'KeystoreAESGCM_NoAuth',
+      }),
+    );
+  });
+
+  it('sem rede, reabre com a cópia da mesma conta (FR-002)', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValueOnce(snap(documento));
+    await restaurar();
+    mockGetDoc.mockRejectedValueOnce(new Error('offline'));
+    expect(await restaurar()).toEqual(
+      expect.objectContaining({ id: gustavo.id, primeiroNome: 'Gustavo' }),
+    );
+  });
+
+  it('cópia de outra conta não vale: o erro sobe (FR-003)', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValueOnce(snap(documento));
+    await restaurar();
+    mockAuth.currentUser = { uid: 'u2' };
+    mockGetDoc.mockRejectedValueOnce(new Error('offline'));
+    await expect(restaurar()).rejects.toThrow('offline');
+  });
+
+  it('cópia fora do formato não vale (FR-002)', async () => {
+    await Keychain.setGenericPassword('u1', '{"id":"x"}', {
+      service: 'fiap-school.responsavel',
+    });
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockRejectedValueOnce(new Error('offline'));
+    await expect(restaurar()).rejects.toThrow('offline');
+  });
+
+  it('SAIR e reabrir sem sessão apagam a cópia (FR-004)', async () => {
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValueOnce(snap(documento));
+    await restaurar();
+    await sair();
+    expect(
+      await Keychain.getGenericPassword({ service: 'fiap-school.responsavel' }),
+    ).toBe(false);
+    await Keychain.setGenericPassword('u1', '{}', {
+      service: 'fiap-school.responsavel',
+    });
+    mockAuth.currentUser = null;
+    await restaurar();
+    expect(
+      await Keychain.getGenericPassword({ service: 'fiap-school.responsavel' }),
+    ).toBe(false);
+  });
+
+  it('falha do Keychain não impede o uso (FR-006)', async () => {
+    (Keychain.setGenericPassword as jest.Mock).mockRejectedValueOnce(
+      new Error('keychain'),
+    );
+    mockAuth.currentUser = { uid: 'u1' };
+    mockGetDoc.mockResolvedValue(snap(documento));
+    expect(await restaurar()).toEqual(
+      expect.objectContaining({ id: gustavo.id }),
+    );
+    (Keychain.getGenericPassword as jest.Mock).mockRejectedValueOnce(
+      new Error('keychain'),
+    );
+    mockGetDoc.mockRejectedValueOnce(new Error('offline'));
+    await expect(restaurar()).rejects.toThrow('offline');
   });
 });

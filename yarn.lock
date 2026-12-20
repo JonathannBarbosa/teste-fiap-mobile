@@ -4128,6 +4128,7 @@ __metadata:
     react-native: 0.89.1
     react-native-bootsplash: 7.4.1
     react-native-dotenv: 3.4.11
+    react-native-keychain: 11.0.0
     react-native-reanimated: 4.8.1
     react-native-safe-area-context: ^5.5.2
     react-native-worklets: ~0.14.2
@@ -8978,6 +8979,16 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: dc82d54e0bf8f89208a538bb0d14e4891af6efae27ed5b7b21be683a72c38c5219ab9be1ea9bd40aa1c905d481174e649d0b71aeceaa9946e6c707f251568282
+  languageName: node
+  linkType: hard
+
+"react-native-keychain@npm:11.0.0":
+  version: 11.0.0
+  resolution: "react-native-keychain@npm:11.0.0"
+  peerDependencies:
+    react: ">=19.1.1"
+    react-native: ">=0.82.0"
+  checksum: d4a614e19061871eb3406eaf0d6551425a281c0386644187e9e626d0e7cb4ace3c242883809a1fd8fba6fdf27cb3b0655578c5c1c0b5b28998a5dcb329a747d4
   languageName: node
   linkType: hard
 
