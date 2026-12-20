@@ -2,36 +2,6 @@
 
 App React Native para responsáveis acompanharem aulas e boletim dos alunos.
 
-## Funcionalidades Adicionais
-
-Todos os requisitos do teste foram atendidos, validados em iOS e Android e conferidos com o
-Figma. Além deles:
-
-- **Bônus**: navegação entre anos anteriores no boletim.
-- **Extras**:
-  - splash screen e ícone do app;
-  - testes unitários;
-  - cenários de erro tratados (sem alunos, sem dados, arquivo inválido), com "TENTAR NOVAMENTE";
-  - Firebase (Authentication e Firestore), com login por CPF ou e-mail em abas animadas, regras
-    de segurança e script de carga dos dados;
-  - dados offline criptografados no aparelho (Keychain no iOS, Keystore no Android).
-- **Login e sessão**: preenchimento pelo gerenciador de senhas, lembrança do último tipo de
-  login, mensagem própria para excesso de tentativas, volta ao login quando a sessão é encerrada
-  fora do app e confirmação ao sair (o voltar do Android nunca desconecta).
-- **Agenda**: atalho para o próximo dia com aulas; a lista de dias fecha pelo voltar ou por um
-  toque fora.
-- **Boletim**: rolagem até o trimestre aberto, "VER TODAS" / "FECHAR TODAS", ordenação por nota,
-  faltas ou nome em menu nativo e puxar para atualizar (modo Firebase).
-- **Acessibilidade**: no leitor de tela, cada disciplina é lida com nota e faltas, a agenda tem um
-  resumo do dia, a troca de aluno é anunciada e os seletores são lidos como lista de escolha; a
-  fonte grande do sistema não corta texto.
-- **Interface**: animações em todas as telas, respeitando a opção "reduzir movimento"; tocar na
-  aba ativa volta ao topo.
-- **Documentação e processo**: Spec-Driven Development (GitHub Spec Kit) com IA em 10 specs,
-  [documentação técnica](docs/arquitetura.pdf) no formato arc42 com referências às normas ISO/IEC,
-  [`AGENTS.md`](AGENTS.md) para qualquer ferramenta de IA e auditoria de segurança registrada.
-
-Os detalhes de cada item estão em [Telas](#telas) e nas specs em `specs/`.
 
 ## Requisitos
 
@@ -150,6 +120,38 @@ Prints do iPhone 17 no modo Firebase. No Android as telas são iguais.
 - **Informações faltando**: responsável sem alunos, aluno sem agenda ou boletim e dados fora do
   formato mostram uma mensagem em vez de tela vazia ou erro (cobertos por testes; o JSON do teste
   não tem esses casos).
+
+  ## Funcionalidades Adicionais
+
+Todos os requisitos do teste foram atendidos, validados em iOS e Android e conferidos com o
+Figma. Além deles:
+
+- **Bônus**: navegação entre anos anteriores no boletim.
+- **Extras**:
+  - splash screen e ícone do app;
+  - testes unitários;
+  - cenários de erro tratados (sem alunos, sem dados, arquivo inválido), com "TENTAR NOVAMENTE";
+  - Firebase (Authentication e Firestore), com login por CPF ou e-mail em abas animadas, regras
+    de segurança e script de carga dos dados;
+  - dados offline criptografados no aparelho (Keychain no iOS, Keystore no Android).
+- **Login e sessão**: preenchimento pelo gerenciador de senhas, lembrança do último tipo de
+  login, mensagem própria para excesso de tentativas, volta ao login quando a sessão é encerrada
+  fora do app e confirmação ao sair (o voltar do Android nunca desconecta).
+- **Agenda**: atalho para o próximo dia com aulas; a lista de dias fecha pelo voltar ou por um
+  toque fora.
+- **Boletim**: rolagem até o trimestre aberto, "VER TODAS" / "FECHAR TODAS", ordenação por nota,
+  faltas ou nome em menu nativo e puxar para atualizar (modo Firebase).
+- **Acessibilidade**: no leitor de tela, cada disciplina é lida com nota e faltas, a agenda tem um
+  resumo do dia, a troca de aluno é anunciada e os seletores são lidos como lista de escolha; a
+  fonte grande do sistema não corta texto.
+- **Interface**: animações em todas as telas, respeitando a opção "reduzir movimento"; tocar na
+  aba ativa volta ao topo.
+- **Documentação e processo**: Spec-Driven Development (GitHub Spec Kit) com IA em 10 specs,
+  [documentação técnica](docs/arquitetura.pdf) no formato arc42 com referências às normas ISO/IEC,
+  [`AGENTS.md`](AGENTS.md) para qualquer ferramenta de IA e auditoria de segurança registrada.
+
+Os detalhes de cada item estão em [Telas](#telas) e nas specs em `specs/`.
+
 
 Os extras estão resumidos em [Funcionalidades Adicionais](#funcionalidades-adicionais) e
 detalhados nas specs 009 (melhorias de uso) e 010 (dados sem internet).
