@@ -233,6 +233,11 @@ export default function AuthenticatedShell({
                   setEstadoBoletim({ rm: aluno.rm, ano, abertos: [] });
                 }
               }}
+              onSetAbertos={abertos => {
+                if (aluno && boletim) {
+                  setEstadoBoletim({ rm: aluno.rm, ano: boletim.ano, abertos });
+                }
+              }}
               onToggle={chave => {
                 if (aluno && boletim) {
                   const abertos = boletim.abertos.includes(chave)

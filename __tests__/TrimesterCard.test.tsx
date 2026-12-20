@@ -7,10 +7,19 @@ import { rafael } from '../test/fixtures';
 
 const t1 = rafael.boletim[0].trimestres[0];
 
-async function renderCard(abertos: string[], onToggle = jest.fn()) {
+async function renderCard(
+  abertos: string[],
+  onToggle = jest.fn(),
+  onSetAbertos = jest.fn(),
+) {
   await render(
     <ThemeProvider theme={theme}>
-      <TrimesterCard trimestre={t1} abertos={abertos} onToggle={onToggle} />
+      <TrimesterCard
+        trimestre={t1}
+        abertos={abertos}
+        onToggle={onToggle}
+        onSetAbertos={onSetAbertos}
+      />
     </ThemeProvider>,
   );
   return onToggle;
@@ -48,5 +57,47 @@ describe('TrimesterCard (FR-003, FR-004)', () => {
     const onToggle = await renderCard(['t1']);
     await fireEvent.press(screen.getByTestId('boletim-subject-1-0'));
     expect(onToggle).toHaveBeenCalledWith('t1:0');
+  });
+
+  it('VER TODAS abre todas as disciplinas do trimestre e mantém as outras chaves (009 FR-014)', async () => {
+    const onSetAbertos = jest.fn();
+    await renderCard(['t1', 't2', 't2:0'], jest.fn(), onSetAbertos);
+    const botao = screen.getByTestId('boletim-all-1');
+    expect(botao).toHaveTextContent('VER TODAS');
+    await fireEvent.press(botao);
+    expect(onSetAbertos).toHaveBeenCalledWith([
+      't1',
+      't2',
+      't2:0',
+      ...t1.disciplinas.map((_, i) => `t1:${i}`),
+    ]);
+  });
+
+  it('com todas abertas vira FECHAR TODAS e fecha só as deste trimestre', async () => {
+    const onSetAbertos = jest.fn();
+    const todas = t1.disciplinas.map((_, i) => `t1:${i}`);
+    await renderCard(['t1', ...todas, 't2'], jest.fn(), onSetAbertos);
+    const botao = screen.getByTestId('boletim-all-1');
+    expect(botao).toHaveTextContent('FECHAR TODAS');
+    await fireEvent.press(botao);
+    expect(onSetAbertos).toHaveBeenCalledWith(['t1', 't2']);
+  });
+
+  it('fechado não mostra VER TODAS', async () => {
+    await renderCard([]);
+    expect(screen.queryByTestId('boletim-all-1')).toBeNull();
+  });
+
+  it('fechar o trimestre recolhe as disciplinas dele e mantém as dos outros (009 FR-015)', async () => {
+    const onToggle = jest.fn();
+    const onSetAbertos = jest.fn();
+    await renderCard(
+      ['t1', 't1:0', 't1:2', 't2', 't2:1'],
+      onToggle,
+      onSetAbertos,
+    );
+    await fireEvent.press(screen.getByTestId('boletim-trimester-1'));
+    expect(onSetAbertos).toHaveBeenCalledWith(['t2', 't2:1']);
+    expect(onToggle).not.toHaveBeenCalled();
   });
 });

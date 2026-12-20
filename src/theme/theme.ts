@@ -146,6 +146,13 @@ const theme = createTheme({
       lineHeight: 15,
       color: 'textPrimary' as const,
     },
+    // VER TODAS / FECHAR TODAS no cartão do trimestre aberto: estilo das ações, em turquesa (009 FR-014).
+    actionAccent: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 15,
+      color: 'primary' as const,
+    },
     greeting: {
       fontFamily: fonts.regular,
       fontSize: 24,

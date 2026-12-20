@@ -11,4 +11,6 @@
 - [X] T010 Testes e implementação: leitura completa da disciplina (FR-011, R5)
 - [X] T011 Testes e implementação: rolar até o trimestre aberto (FR-012, R6)
 - [X] T012 Teste e implementação: anunciar a troca de aluno (FR-013, R7)
+- [X] T013 Testes e implementação: VER TODAS / FECHAR TODAS (FR-014, R8)
+- [X] T014 Teste e implementação: fechar o trimestre recolhe as disciplinas (FR-015)
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`

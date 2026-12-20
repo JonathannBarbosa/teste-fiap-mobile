@@ -17,6 +17,7 @@ function Cartao({ inicial }: { inicial: string[] }) {
       onToggle={c =>
         setAbertos(a => (a.includes(c) ? a.filter(x => x !== c) : [...a, c]))
       }
+      onSetAbertos={setAbertos}
     />
   );
 }

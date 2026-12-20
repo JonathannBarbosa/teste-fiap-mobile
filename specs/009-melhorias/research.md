@@ -65,3 +65,14 @@
 
 - **Decisão**: `AccessibilityInfo.announceForAccessibility("Mostrando Joana")` depois do `select`, na
   seleção após o login e no TROCAR PERFIL.
+
+## R8. VER TODAS / FECHAR TODAS
+
+- **Decisão**: substitui o toque longo proposto no artefato, que ninguém descobre. A primeira versão,
+  numa linha entre o cartão e a lista, foi recusada pelo responsável. Final: ação no próprio
+  cabeçalho do trimestre, à esquerda da seta, como ação da seção. Variante `actionAccent` (Montserrat
+  Regular 12 das ações do cabeçalho, em `primary`). Fica num `Box` absoluto irmão do `Pressable` do
+  cartão (não aninhado), para o leitor de tela e o toque serem separados; `hitSlop` leva a área a 44+.
+  A casca recebe a lista inteira (`onSetAbertos`).
+- **Fechar recolhe** (FR-015): o toque no cartão aberto remove a chave do trimestre e as das
+  disciplinas dele.

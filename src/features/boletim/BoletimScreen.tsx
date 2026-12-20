@@ -16,6 +16,7 @@ type Props = {
   estado: BoletimEfetivo | null;
   onChangeAno: (ano: string) => void;
   onToggle: (chave: string) => void;
+  onSetAbertos: (abertos: string[]) => void;
 };
 
 /** Aba BOLETIM: título, seletor de ano e trimestres (004-boletim). */
@@ -25,6 +26,7 @@ export default function BoletimScreen({
   estado,
   onChangeAno,
   onToggle,
+  onSetAbertos,
 }: Props) {
   const anos = aluno ? anosDoAluno(aluno) : [];
   const atual = estado ? anos.find(b => b.ano === estado.ano) : undefined;
@@ -40,6 +42,7 @@ export default function BoletimScreen({
               trimestre={t}
               abertos={estado.abertos}
               onToggle={onToggle}
+              onSetAbertos={onSetAbertos}
             />
           ))}
         </>
