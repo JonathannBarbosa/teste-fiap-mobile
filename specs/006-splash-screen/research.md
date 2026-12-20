@@ -54,3 +54,4 @@
 Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
 
 - A "Capa" é um logo FIAP vetorial em #ED145B sobre fundo preto. Exportado em `docs/figma/logo-fiap-capa.svg` e usado no `react-native-bootsplash generate` (largura 182 mantida).
+- Decisão do responsável (2026-12-20): manter a "Capa" do Figma (FIAP rosa, sem "SCHOOL"); não usar o logo FIAP SCHOOL do login na splash.
