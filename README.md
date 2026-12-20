@@ -67,14 +67,6 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 33 suítes, 283 testes, todos passando.
-
-| Métrica | Cobertura |
-| --- | --- |
-| Instruções | 96,30% |
-| Ramificações | 92,07% |
-| Funções | 92,13% |
-| Linhas | 96,53% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
