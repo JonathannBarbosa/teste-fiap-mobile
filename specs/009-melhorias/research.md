@@ -160,9 +160,9 @@
   `FadeInDown` com atraso pela posição; como só roda na montagem, reordenar não a repete. A troca
   de aluno remonta o conteúdo com `key` no RM e `FadeIn`; o estado de dia e boletim já volta ao
   início na troca (003 R4, 004 R4).
-- **Pendente**: o esqueleto com brilho ao carregar também foi aprovado, mas não há hoje uma
-  espera visível para ele: os dados chegam junto com o login e, ao reabrir, a splash cobre a
-  leitura. Aguarda decisão do responsável sobre onde mostrá-lo.
+- **Não implementado**: o esqueleto com brilho ao carregar foi aprovado, mas não há uma espera
+  visível para ele: os dados chegam junto com o login e, ao reabrir, a splash cobre a leitura.
+  O responsável decidiu não implementá-lo (2026-12-20).
 
 ## R19 - Animações aprovadas na rodada 2 (2026-12-20)
 

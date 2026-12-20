@@ -158,6 +158,10 @@ com "SAIR" (002).
   O valor nunca aparece em texto visível nem em log (constitution VI).
 - **Alternativas**: `secureTextEntry` nativo (rejeitada: diverge do Figma).
 
+Decisão do responsável (2026-12-20): manter os asteriscos do Figma, sem `secureTextEntry`. O risco
+(serviços de acessibilidade e automação leem o valor digitado) fica registrado na seção 11 de
+`docs/arquitetura.md`.
+
 ## R10. Animações (FR-012)
 
 - **Decisão** (Reanimated 4, todas ≤ 400 ms; todo `withTiming` e toda animação de layout com

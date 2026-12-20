@@ -311,7 +311,7 @@ principais:
 | Token de sessão do Firebase no AsyncStorage | Entra no backup do iOS | Padrão do SDK; avaliar persistência criptografada |
 | App Check não configurado | Outros clientes podem usar a chave de API | Ativar App Check antes de produção |
 | Abrir sem internet não testado no iOS | Validado no Android e por testes | Testar num build release |
-| Campo de senha sem `secureTextEntry` (asteriscos desenhados por cima, 001 R9b) | Serviços de acessibilidade e automação leem o valor digitado | Usar `secureTextEntry` com o visual do Figma, se o design permitir |
+| Campo de senha sem `secureTextEntry` (asteriscos desenhados por cima, 001 R9b) | Serviços de acessibilidade e automação leem o valor digitado | Aceito pelo responsável para manter os asteriscos do Figma (001 R9b, 2026-12-20) |
 | Área de toque das listas menor que 44 | Mais difícil para algumas pessoas | Exige mudar o espaçamento do Figma (decisão do design) |
 
 ## 12. Glossário
