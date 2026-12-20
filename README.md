@@ -216,10 +216,17 @@ Fonte Montserrat Regular, Medium, SemiBold e Bold (SIL OFL) em `src/assets/fonts
 
 ## Decisões
 
-Cada feature registra decisões (Decisão / Motivo / Alternativas) no seu `research.md` e as
-pendências abertas no `plan.md`, como no Spec Kit:
-[001-login](specs/001-login/research.md), [002-cabecalho-rodape](specs/002-cabecalho-rodape/research.md),
-[003-agenda](specs/003-agenda/research.md).
+Cada feature registra decisões (Decisão / Motivo / Alternativas) no seu `research.md`, inclusive
+a conferência com o Figma, como no Spec Kit:
+[001](specs/001-login/research.md), [002](specs/002-cabecalho-rodape/research.md),
+[003](specs/003-agenda/research.md), [004](specs/004-boletim/research.md),
+[005](specs/005-selecionar-aluno/research.md), [006](specs/006-splash-screen/research.md),
+[007](specs/007-cenarios-de-erro/plan.md), [008](specs/008-firebase/research.md),
+[009](specs/009-melhorias/research.md), [010](specs/010-dados-offline/research.md).
+
+Acréscimos ao Figma, todos aprovados e registrados na spec: seletor "CPF | E-MAIL" no login
+(modo Firebase), barra "VER TODAS" / ordenar no trimestre aberto e "VER PRÓXIMO DIA COM AULAS"
+no dia sem aulas.
 
 ## Processo (Spec-Driven Development)
 
@@ -230,10 +237,13 @@ feature passa por `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` 
 
 | Feature | Status |
 |---|---|
-| 001-login | implementada, validada em iOS e Android |
-| 002-cabecalho-rodape | implementada, validada em iOS e Android (comparação final com o Figma pendente) |
-| 003-agenda | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
-| 004-boletim | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
-| 006-splash-screen | implementada, validada no iOS (Android e logo exportado do Figma pendentes) |
+| 001-login | implementada, validada em iOS e Android, conferida com o Figma |
+| 002-cabecalho-rodape | implementada, validada em iOS e Android, conferida com o Figma |
+| 003-agenda | implementada, validada em iOS e Android, conferida com o Figma |
+| 004-boletim | implementada, validada em iOS e Android, conferida com o Figma |
+| 005-selecionar-aluno | implementada, validada em iOS e Android, conferida com o Figma |
+| 006-splash-screen | implementada, validada em iOS e Android |
 | 007-cenarios-de-erro | implementada, coberta por testes |
-| 005-selecionar-aluno | implementada, validada no iOS (Android e comparação final com o Figma pendentes) |
+| 008-firebase | implementada, validada em iOS e Android |
+| 009-melhorias | implementada, validada em iOS e Android (gerenciador de senhas e sessão revogada só por testes) |
+| 010-dados-offline | implementada, validada no Android e coberta por testes |
