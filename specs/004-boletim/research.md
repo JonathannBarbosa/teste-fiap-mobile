@@ -137,3 +137,13 @@ frame. Valores marcados com * são estimados e ficam provisórios (R8).
 - Reanimated, layout transitions: https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/layout-transitions
 - Reanimated, `ReduceMotion`: https://docs.swmansion.com/react-native-reanimated/docs/guides/accessibility
 - `Pressable` e acessibilidade: https://reactnative.dev/docs/accessibility
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- Rótulo "1º TRIMESTRE" usa o indicador ordinal (U+00BA), não o sinal de grau.
+- Raio dos cartões 8 (era 6); lista de ano a 7 do seletor e texto a 18 da borda.
+- Disciplina e nota/faltas em Montserrat Medium 12 (eram Regular); disciplina a 12 da borda (era 14); valor a 12 do rótulo, com "Faltas: " como no Figma; "Nota:" 10 abaixo do nome.
+- Lista aberta: 1ª disciplina 16 abaixo do cartão e 34 da última até o próximo cartão.
+- Seta: o mesmo SVG 14 × 14 da agenda.

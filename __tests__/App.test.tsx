@@ -169,7 +169,7 @@ describe('App: boletim (004-boletim FR-004, FR-008, FR-010, FR-013)', () => {
       'Nota:9,5',
     );
     expect(screen.getByTestId('boletim-absences-1-0')).toHaveTextContent(
-      'Faltas:0',
+      'Faltas: 0',
     );
     await fireEvent.press(screen.getByTestId('boletim-trimester-2'));
     await fireEvent.press(screen.getByTestId('boletim-subject-2-0'));

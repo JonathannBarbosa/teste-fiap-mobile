@@ -17,10 +17,10 @@ async function renderCard(abertos: string[], onToggle = jest.fn()) {
 }
 
 describe('TrimesterCard (FR-003, FR-004)', () => {
-  it('fechado mostra "1° TRIMESTRE" sem disciplinas', async () => {
+  it('fechado mostra "1º TRIMESTRE" sem disciplinas', async () => {
     await renderCard([]);
     const card = screen.getByTestId('boletim-trimester-1');
-    expect(card).toHaveTextContent('1\u00B0 TRIMESTRE');
+    expect(card).toHaveTextContent('1\u00BA TRIMESTRE');
     expect(card).toBeCollapsed();
     expect(screen.queryByTestId('boletim-subject-1-0')).toBeNull();
   });

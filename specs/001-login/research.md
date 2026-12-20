@@ -176,3 +176,11 @@ com "SAIR" (002).
   `@testing-library/react-native` para `LoginScreen` (estados do botão, erro, teclado submit,
   bloqueio de toque duplo, restauração de sessão). Reanimated com o setup de teste oficial.
 - **Justificativa**: constitution V.
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- Os 5 frames batem com o app: posições, fontes (Montserrat Regular 20/32, Medium 20 e 16), cores e linhas.
+- O logo do Figma é um PNG de 250 × 40 ampliado para 306 × 49; o `logo.png` do app é o mesmo arquivo (SHA-256 igual). O leve borrado vem do próprio design.
+- R2 decidida: o carregamento segue o Figma (botão sem texto e sem indicador), por instrução do responsável de seguir o design à risca.

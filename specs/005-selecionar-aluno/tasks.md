@@ -62,7 +62,7 @@ Valores provisórios só os de P1 e P2; P3 decidida. Tamanhos do tema por `useTh
 - [X] T015 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; tudo passa
 - [X] T016 Validar no iPhone 17 os passos 1–7, 10 e 11 do `quickstart.md`
 - [X] T017 Validar no Android os passos 8 e 9 do `quickstart.md` (validado pelo responsável no emulador Android API 37 em 2026-12-19)
-- [ ] T018 Comparar com `docs/figma/mudanca-aluno.png` (P1 X, P2 fontes)
+- [X] T018 Comparar com `docs/figma/mudanca-aluno.png` (P1 X, P2 fontes) (feito em 2026-12-19 com os nós do Figma; ver research.md, "Conferência com o Figma")
 - [X] T019 Atualizar `README.md` (tela de seleção) e `CLAUDE.md` (estado atual)
 
 ## Dependências

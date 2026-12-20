@@ -95,3 +95,10 @@ estimados (P2).
 - Modal: https://reactnative.dev/docs/modal
 - BackHandler: https://reactnative.dev/docs/backhandler
 - Reanimated, animações de layout: https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/entering-exiting-animations
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- X exportado em SVG (`docs/figma/icons/close.svg`), frame 24 × 24 a 16 do topo e da direita; FECHAR a 8 do X.
+- Título a 209 do topo e cartões 64 abaixo dele; nome Medium 16 a 16 do topo do cartão e a linha do aluno 18 abaixo; raio 8.

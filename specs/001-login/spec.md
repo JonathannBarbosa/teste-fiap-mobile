@@ -16,8 +16,8 @@
 
 - Q: Por quanto tempo o estado "carregando" deve aparecer, já que os dados são locais? → A: atraso
   simulado de cerca de 1 segundo, aplicado só na camada de dados.
-- Q: No estado "carregando", o botão mostra um indicador ou fica vazio? → A: pendente; decisão
-  adiada pelo responsável do projeto.
+- Q: No estado "carregando", o botão mostra um indicador ou fica vazio? → A: fica vazio, como no
+  Figma (decidido em 2026-12-19: seguir o design à risca).
 - Q: Com o teclado aberto, o botão "FAZER LOGIN" sobe acima dele? → A: sim; e no teclado,
   "próximo" no CPF leva à senha e "entrar" na senha faz o login quando o botão está habilitado.
 - Q: Como avançar do CPF para a senha, se o teclado numérico do iOS não tem "próximo"? → A: o
@@ -121,8 +121,8 @@ aulas.
 - **FR-005**: QUANDO o responsável tocar em "FAZER LOGIN", o sistema DEVE exibir o estado de
   carregamento no botão e ignorar novos toques até a conclusão. A verificação das credenciais
   DEVE levar cerca de 1 segundo (atraso simulado na camada de dados), para que o estado de
-  carregamento seja visível. O visual do carregamento no botão (indicador ou botão vazio, como
-  no Figma) está pendente de decisão.
+  carregamento seja visível. No carregamento o botão fica sem texto e sem indicador, como no
+  Figma.
 - **FR-006**: QUANDO as credenciais forem inválidas, o sistema DEVE exibir exatamente
   "Usuário ou senha inválida. Pode tentar novamente?", sem indicar qual campo está incorreto.
 - **FR-007**: QUANDO as credenciais forem válidas, o sistema DEVE abrir a tela de aulas; se o

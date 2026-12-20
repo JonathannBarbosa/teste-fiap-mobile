@@ -140,7 +140,7 @@ em AGENDA volta.
 - [X] T028 Rodar `yarn tsc --noEmit`, `yarn lint` e `yarn jest`; corrigir o que falhar
 - [X] T029 Executar o roteiro de [quickstart.md](./quickstart.md) no simulador iPhone 17, com o usuário validando, incluindo a medição de SC-004 (passo 11)
 - [X] T030 Executar o mesmo roteiro no emulador Android (inclui inset inferior do rodapé com edge-to-edge)
-- [ ] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da research R11 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título
+- [X] T031 Comparar cabeçalho, título e rodapé com `docs/figma/aulas.png` e `docs/figma/boletim.png`; obrigatório antes do merge: conferir os valores provisórios da research R11 e, se P2 for resolvido, aplicar ícone de "SAIR" e estilo do título (feito em 2026-12-19 com os nós do Figma; ver research.md, "Conferência com o Figma")
 - [X] T032 [P] Atualizar `README.md` (telas autenticadas, troca de aba, aluno lembrado) e a seção "Estado atual" do `CLAUDE.md`
 
 ---

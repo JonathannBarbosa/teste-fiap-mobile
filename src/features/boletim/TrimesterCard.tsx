@@ -30,7 +30,7 @@ type Props = {
 
 /**
  * Cartão do trimestre e, aberto, as disciplinas (FR-003, FR-004; research R1, R6). 16 entre
- * cartões fechados e 24 depois de uma lista aberta (P3).
+ * cartões fechados e 34 depois da última disciplina de uma lista aberta (Figma).
  */
 export default function TrimesterCard({ trimestre, abertos, onToggle }: Props) {
   const { colors, sizes } = useTheme<Theme>();
@@ -80,7 +80,7 @@ export default function TrimesterCard({ trimestre, abertos, onToggle }: Props) {
               accessible={false}
               tintColor={colors.primary}
               style={[
-                { width: sizes.chevronWidth, height: sizes.chevronHeight },
+                { width: sizes.chevron, height: sizes.chevron },
                 chevronStyle,
               ]}
             />
@@ -95,8 +95,8 @@ export default function TrimesterCard({ trimestre, abertos, onToggle }: Props) {
               ReduceMotion.System,
             )}
           >
-            {/* 24 até o próximo cartão = 8 aqui + 16 do marginTop dele (P3). */}
-            <Box paddingTop="subjectListTop" marginBottom="xs">
+            {/* Figma: 1ª disciplina 16 abaixo do cartão; 34 da última até o próximo cartão. */}
+            <Box paddingTop="subjectListTop" marginBottom="subjectListBottom">
               {trimestre.disciplinas.map((d, i) => {
                 const chaveDisciplina = `${chave}:${i}`;
                 return (

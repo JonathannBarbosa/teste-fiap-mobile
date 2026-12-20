@@ -71,7 +71,7 @@ export default function YearSelector({ anos, ano, onChange }: Props) {
             accessible={false}
             tintColor={colors.primary}
             style={[
-              { width: sizes.chevronWidth, height: sizes.chevronHeight },
+              { width: sizes.chevron, height: sizes.chevron },
               chevronStyle,
             ]}
           />

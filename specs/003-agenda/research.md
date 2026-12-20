@@ -125,3 +125,12 @@ código usa o recuo da primeira linha.
 - `Pressable` e acessibilidade: https://reactnative.dev/docs/accessibility
 - `Image` `tintColor`: https://reactnative.dev/docs/image#tintcolor
 - Hermes e `Intl`: https://reactnative.dev/docs/hermes
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- Seta do seletor: SVG exportado (`docs/figma/icons/chevron-down.svg`), frame 14 × 14; PNGs 1x/2x/3x gerados dele.
+- Lista de dias a 7 do seletor (era 8); marcador da aula com borda #CCCCCC (era branca) e 10 até o texto (era 11).
+- Pendentes: a disciplina da aula é Montserrat SemiBold 16 no Figma (o projeto só tem Regular, Medium e Bold); a ilustração "Sem aulas" é 328 × 208 a 20 do seletor e 20 do texto, e o app ainda usa o recorte de 324 × 194 (precisa do arquivo original do Figma).
+- O Figma tem pequenos desalinhamentos de 2 a 6 px entre itens repetidos (lista de dias em x 26, aulas em x 43 e 46); o app mantém o alinhamento do primeiro item.

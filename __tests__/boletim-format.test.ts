@@ -46,8 +46,8 @@ describe('formatNota e formatFaltas (FR-006, FR-007)', () => {
 });
 
 describe('rótulos', () => {
-  it('trimestre com sinal de grau, como no Figma', () => {
-    expect(rotuloTrimestre(1)).toBe('1\u00B0 TRIMESTRE');
+  it('trimestre com indicador ordinal, como no Figma', () => {
+    expect(rotuloTrimestre(1)).toBe('1\u00BA TRIMESTRE');
   });
 
   it('ano no formato "<turma> - <ano>"', () => {

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -76,7 +76,7 @@ export default function SubjectRow({
             accessible={false}
             tintColor={colors.primary}
             style={[
-              { width: sizes.chevronWidth, height: sizes.chevronHeight },
+              { width: sizes.chevron, height: sizes.chevron },
               chevronStyle,
             ]}
           />
@@ -87,7 +87,12 @@ export default function SubjectRow({
           entering={FadeIn.duration(FADE_MS).reduceMotion(ReduceMotion.System)}
           exiting={FadeOut.duration(FADE_MS).reduceMotion(ReduceMotion.System)}
         >
-          <Box paddingLeft="subjectInset" paddingBottom="gradeBottom">
+          {/* Figma: "Nota:" fica 10 abaixo do nome (a linha de 37 deixa 11), daí o -1. */}
+          <Box
+            paddingLeft="subjectInset"
+            paddingBottom="gradeBottom"
+            style={styles.grades}
+          >
             <Box flexDirection="row" testID={`boletim-grade-${id}`}>
               <Text variant="grade">Nota:</Text>
               <Text variant="grade" marginLeft="gradeValueGap">
@@ -99,7 +104,7 @@ export default function SubjectRow({
               marginTop="gradeLineGap"
               testID={`boletim-absences-${id}`}
             >
-              <Text variant="grade">Faltas:</Text>
+              <Text variant="grade">{'Faltas: '}</Text>
               <Text variant="grade" marginLeft="gradeValueGap">
                 {formatFaltas(disciplina.faltas)}
               </Text>
@@ -110,3 +115,7 @@ export default function SubjectRow({
     </Box>
   );
 }
+
+const styles = StyleSheet.create({
+  grades: { marginTop: -1 },
+});

@@ -138,3 +138,10 @@ frame 3:908 (ícone de "SAIR") e o estilo do título (P2).
 - Imagens por densidade (@2x/@3x): https://reactnative.dev/docs/images#static-image-resources
 - Safe area: https://appandflow.github.io/react-native-safe-area-context/
 - AsyncStorage v3: https://react-native-async-storage.github.io/async-storage/
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- Cabeçalho, título e rodapé batem: "Olá," Regular 24 + nome Bold 24, aluno Medium 16, linha Regular 16, TROCAR PERFIL Regular 12, título Montserrat Bold 20 (P2 do título resolvida), rótulos do rodapé Bold 10.
+- O Figma não tem "SAIR" no cabeçalho; o botão vem do requisito de logout e segue o estilo de TROCAR PERFIL (sem ícone).

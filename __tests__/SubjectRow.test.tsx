@@ -38,7 +38,7 @@ describe('SubjectRow (FR-005 a FR-007)', () => {
       'Nota:9,5',
     );
     expect(screen.getByTestId('boletim-absences-1-0')).toHaveTextContent(
-      'Faltas:0',
+      'Faltas: 0',
     );
   });
 
@@ -46,7 +46,7 @@ describe('SubjectRow (FR-005 a FR-007)', () => {
     await renderRow({ nome: 'Arte', nota: null, faltas: null }, true);
     expect(screen.getByTestId('boletim-grade-1-0')).toHaveTextContent('Nota:-');
     expect(screen.getByTestId('boletim-absences-1-0')).toHaveTextContent(
-      'Faltas:-',
+      'Faltas: -',
     );
   });
 });

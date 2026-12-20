@@ -11,4 +11,4 @@
 - [X] T007 `App.tsx`: chamar `BootSplash.hide({ fade })` na primeira saída de `restoring` (research R4)
 - [ ] T008 `yarn tsc --noEmit`, `yarn lint`, `yarn jest`; build iOS e validar quickstart 1, 3, 4, 5
 - [X] T009 Build Android e validar quickstart 2 (validado pelo responsável no emulador Android API 37 em 2026-12-19)
-- [ ] T010 Comparar com o frame "Capa" (P1, P2); atualizar `README.md` e `CLAUDE.md`
+- [X] T010 Comparar com o frame "Capa" (P1, P2); atualizar `README.md` e `CLAUDE.md` (feito em 2026-12-19 com os nós do Figma; ver research.md, "Conferência com o Figma")

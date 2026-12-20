@@ -12,6 +12,7 @@ const palette = {
   gray525: '#525252',
   gray262: '#262626',
   gray4D: '#4D4D4D',
+  grayCC: '#CCCCCC',
 };
 
 const fonts = {
@@ -31,6 +32,8 @@ const theme = createTheme({
     tabBarBackground: palette.gray262,
     surface: palette.gray262,
     card: palette.gray4D,
+    // Borda do marcador da aula (Figma "Aulas - Lista de aulas", Rectangle 4).
+    lessonMarker: palette.grayCC,
   },
   spacing: {
     none: 0,
@@ -48,32 +51,36 @@ const theme = createTheme({
     logoTop: 100,
     // Agenda (specs/003-agenda/research.md R1).
     screenPadding: 24,
-    dayListGap: 8,
-    markerGap: 11,
+    // Lista aberta a 7 do seletor (Figma: seletor termina em 342/326, lista em 349/333).
+    dayListGap: 7,
+    markerGap: 10,
     emptyIllustrationTop: 30,
     emptyTextTop: 24,
     // Boletim (specs/004-boletim/research.md R1; P3 aprovada).
     cardInset: 12,
-    // Seleção de aluno (specs/005-selecionar-aluno/research.md R1).
-    closeIconGap: 13,
-    closeInset: 20,
-    closeTop: 19,
-    selectTitleTop: 208,
-    titleToCards: 65,
+    // Seleção de aluno: valores do nó do Figma "Mudança de aluno" (frame 24 do X, FECHAR a 8).
+    closeIconGap: 8,
+    closeInset: 16,
+    closeTop: 16,
+    selectTitleTop: 209,
+    titleToCards: 64,
     cardTextInset: 16,
-    yearListInset: 19,
-    subjectInset: 14,
+    cardInfoGap: 18,
+    // Boletim: valores dos nós do Figma "Boletim - Detalhes das notas e faltas".
+    yearListInset: 18,
+    subjectInset: 12,
     contentBottom: 32,
-    subjectListTop: 6,
+    subjectListTop: 5,
+    subjectListBottom: 7,
     gradeLineGap: 4,
     gradeBottom: 9,
-    gradeValueGap: 14,
+    gradeValueGap: 12,
   },
   borderRadii: {
     none: 0,
     s: 8,
-    // Estimado no PNG (specs/004-boletim/research.md R8).
-    card: 6,
+    // Cartões de trimestre e de aluno: r=8 no Figma.
+    card: 8,
   },
   sizes: {
     fieldHeight: 96,
@@ -81,7 +88,7 @@ const theme = createTheme({
     logoWidth: 306,
     logoHeight: 49,
     hairline: 1,
-    closeIcon: 18,
+    closeIcon: 24,
     actionsBarHeight: 48,
     tabBarHeight: 64,
     tabIcon: 24,
@@ -92,8 +99,8 @@ const theme = createTheme({
     selectorHeight: 45,
     dayRowHeight: 36,
     lessonMarker: 6,
-    chevronWidth: 14,
-    chevronHeight: 8,
+    // Frame 14 × 14 da seta no Figma (down-arrow-svgrepo-com 1).
+    chevron: 14,
     emptyIllustrationWidth: 324,
     emptyIllustrationHeight: 194,
     trimesterHeight: 90,
@@ -164,7 +171,7 @@ const theme = createTheme({
       color: 'textPrimary' as const,
       textAlign: 'center' as const,
     },
-    // Provisório até P2 (specs/002-cabecalho-rodape/research.md R11): lido do PNG de referência.
+    // Montserrat Bold 20, conferido nos nós do Figma (AGENDA e BOLETIM).
     pageTitle: {
       fontFamily: fonts.bold,
       fontSize: 20,
@@ -172,8 +179,8 @@ const theme = createTheme({
       color: 'primary' as const,
       textAlign: 'center' as const,
     },
-    // Agenda: fontes e pesos estimados pela altura dos glifos no PNG, provisórios até P2
-    // (specs/003-agenda/research.md R8).
+    // Agenda: fontes conferidas nos nós do Figma "Aulas". A disciplina da aula é SemiBold no
+    // Figma; fica Medium até o arquivo Montserrat-SemiBold entrar no projeto.
     selector: {
       fontFamily: fonts.regular,
       fontSize: 16,
@@ -199,13 +206,19 @@ const theme = createTheme({
       color: 'textPrimary' as const,
       textAlign: 'center' as const,
     },
-    // Boletim: fontes e pesos estimados no PNG, provisórios até P2
-    // (specs/004-boletim/research.md R8).
+    // Boletim e seleção de aluno: fontes conferidas nos nós do Figma.
     closeLabel: {
       fontFamily: fonts.bold,
       fontSize: 16,
       lineHeight: 20,
       color: 'primary' as const,
+    },
+    // Nome no cartão de aluno: Montserrat Medium 16 (Figma "Mudança de aluno").
+    cardName: {
+      fontFamily: fonts.medium,
+      fontSize: 16,
+      lineHeight: 20,
+      color: 'textPrimary' as const,
     },
     selectTitle: {
       fontFamily: fonts.regular,
@@ -221,13 +234,13 @@ const theme = createTheme({
       color: 'primary' as const,
     },
     subjectName: {
-      fontFamily: fonts.regular,
+      fontFamily: fonts.medium,
       fontSize: 12,
       lineHeight: 15,
       color: 'textPrimary' as const,
     },
     grade: {
-      fontFamily: fonts.regular,
+      fontFamily: fonts.medium,
       fontSize: 12,
       lineHeight: 15,
       color: 'textPrimary' as const,

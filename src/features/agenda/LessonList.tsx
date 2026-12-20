@@ -42,7 +42,7 @@ export default function LessonList({ aulas }: { aulas: Aula[] }) {
                 height={sizes.lessonMarker}
                 borderRadius="s"
                 borderWidth={1}
-                borderColor="textPrimary"
+                borderColor="lessonMarker"
               />
               <Text variant="lessonTime" marginLeft="markerGap">
                 {aula.horario}

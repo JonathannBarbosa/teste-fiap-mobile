@@ -85,15 +85,16 @@ export default function StudentSelectScreen({
                   <Box
                     marginTop={i === 0 ? 'none' : 's'}
                     height={sizes.trimesterHeight}
-                    justifyContent="center"
+                    paddingTop="s"
                     paddingHorizontal="cardTextInset"
                     backgroundColor="card"
                     borderRadius="card"
                     borderWidth={selecionado ? sizes.hairline : 0}
                     borderColor="primary"
                   >
-                    <Text variant="lessonSubject">{nomeCompleto(aluno)}</Text>
-                    <Box marginTop="s">
+                    {/* Figma: nome 16 abaixo do topo, linha do aluno 18 abaixo do nome. */}
+                    <Text variant="cardName">{nomeCompleto(aluno)}</Text>
+                    <Box marginTop="cardInfoGap">
                       <Text variant="selector">{linhaAluno(aluno)}</Text>
                     </Box>
                   </Box>

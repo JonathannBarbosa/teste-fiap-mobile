@@ -48,3 +48,9 @@
 ## Referências
 
 - https://github.com/zoontek/react-native-bootsplash (README da versão 7.4.1)
+
+## Conferência com o Figma (2026-12-19)
+
+Valores lidos dos nós do arquivo do Figma (Plugin API no navegador; o MCP do Figma estava sem cota).
+
+- A "Capa" é um logo FIAP vetorial em #ED145B sobre fundo preto. Exportado em `docs/figma/logo-fiap-capa.svg` e usado no `react-native-bootsplash generate` (largura 182 mantida).

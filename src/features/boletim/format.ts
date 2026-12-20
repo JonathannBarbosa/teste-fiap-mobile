@@ -21,9 +21,9 @@ export function formatFaltas(faltas: number | null): string {
   return faltas === null ? '-' : String(faltas);
 }
 
-/** "1° TRIMESTRE": sinal de grau, como no PNG do Figma (research R3). */
+/** "1º TRIMESTRE": indicador ordinal (U+00BA), como no texto do nó do Figma. */
 export function rotuloTrimestre(numero: number): string {
-  return `${numero}\u00B0 TRIMESTRE`;
+  return `${numero}\u00BA TRIMESTRE`;
 }
 
 export function rotuloAno(boletim: BoletimAnual): string {
