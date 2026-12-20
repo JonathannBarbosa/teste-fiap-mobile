@@ -92,6 +92,6 @@ Comparação das opções: artefato "Dados do FIAP School".
 
 ## Premissas
 
-- E-mails do seed (a aprovar): `gustavo@example.com` (senha 123456) e `adelaide@example.com`
-  (senha 987654). `example.com` é reservado para exemplos (RFC 2606).
+- E-mails do seed (a aprovar): `gustavo@example.com` e `adelaide@example.com`. A senha das contas
+  do Firebase não é a do JSON: vem de `.senhas-firebase.json`, fora do git (research R9). `example.com` é reservado para exemplos (RFC 2606).
 - SDK JavaScript do Firebase (sem módulo nativo), compatível com o SPM do iOS.

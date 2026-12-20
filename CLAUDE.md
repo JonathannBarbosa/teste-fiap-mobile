@@ -63,7 +63,9 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - 008-firebase implementada (2026-12-19): com `.env` usa Firebase Auth (e-mail/senha) e
   Firestore (`responsaveis/{uid}`), sem `.env` volta ao JSON com CPF. Projeto `teste-fiap-aluno`,
   seed `yarn seed` (gustavo@example.com / adelaide@example.com). Login por e-mail validado no
-  iPhone 17. Pendente: seção de cobertura de testes no README.
+  iPhone 17. Auditoria de segurança (2026-12-20, research R9 da 008): as contas do Firebase usam
+  senhas próprias de `.senhas-firebase.json` (fora do git), não as do JSON que vai no app; o seed
+  precisa rodar de novo para trocar as senhas das contas existentes.
 - Android validado em 2026-12-19 (emulador API 37, igual ao iOS): 003 T021, 004 T024, 005 T017,
   006 T009. README com seção de cobertura (182 testes, 95% de linhas).
 - Comparação com o Figma feita em 2026-12-19 lendo os nós pelo Plugin API no Chrome (o MCP do

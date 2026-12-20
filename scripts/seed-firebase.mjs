@@ -5,10 +5,15 @@
 // ~/.config/configstore/firebase-tools.json. Fica só na máquina local, nunca no app nem no git.
 // Usa as APIs REST do Firebase com fetch, sem dependências.
 //
-// Para cada responsável: cria ou atualiza duas contas no Auth com a senha do JSON (o e-mail dele
-// e o e-mail interno do CPF) e grava o mesmo documento, sem CPF e sem senha, em
-// responsaveis/{uid} de cada conta. No fim, desliga o cadastro público de contas.
-import { readFileSync } from 'node:fs';
+// Para cada responsável: cria ou atualiza duas contas no Auth (o e-mail dele e o e-mail interno do
+// CPF) e grava o mesmo documento, sem CPF e sem senha, em responsaveis/{uid} de cada conta. No fim,
+// desliga o cadastro público de contas.
+//
+// Senhas: as do JSON vão dentro do app (modo JSON), então as contas do Firebase usam senhas
+// próprias, lidas de .senhas-firebase.json (fora do git). Quem não tem senha no arquivo ganha uma
+// aleatória, gravada nele só para o dono do arquivo (specs/008-firebase R9).
+import { randomBytes } from 'node:crypto';
+import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -107,7 +112,7 @@ function valor(v) {
 }
 const campos = obj => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, valor(v)]));
 
-// E-mails de teste do seed (spec 008); a senha é a do JSON do teste.
+// E-mails de teste do seed (spec 008); a senha vem de .senhas-firebase.json (R9).
 const EMAILS = {
   96929456004: 'gustavo@example.com',
   50879567007: 'adelaide@example.com',
@@ -118,9 +123,28 @@ const responsaveis = JSON.parse(
   readFileSync(new URL('../docs/responsaveis.json', import.meta.url), 'utf8'),
 );
 
-for (const { cpf, senha, ...dados } of responsaveis) {
+// Senha do Firebase por CPF, nunca a do JSON (R9).
+const ARQUIVO_SENHAS = new URL('../.senhas-firebase.json', import.meta.url);
+const senhas = existsSync(ARQUIVO_SENHAS)
+  ? JSON.parse(readFileSync(ARQUIVO_SENHAS, 'utf8'))
+  : {};
+let senhasNovas = false;
+for (const { cpf, senha } of responsaveis) {
+  const atual = senhas[cpf];
+  if (typeof atual !== 'string' || atual.length < 12 || atual === senha) {
+    senhas[cpf] = randomBytes(12).toString('base64url');
+    senhasNovas = true;
+  }
+}
+if (senhasNovas) {
+  writeFileSync(ARQUIVO_SENHAS, `${JSON.stringify(senhas, null, 2)}\n`, { mode: 0o600 });
+  console.log('Senhas novas do Firebase gravadas em .senhas-firebase.json (fora do git).');
+}
+chmodSync(ARQUIVO_SENHAS, 0o600);
+
+for (const { cpf, senha: _senhaDoJson, ...dados } of responsaveis) {
   for (const email of [EMAILS[cpf], emailDoCpf(cpf)].filter(Boolean)) {
-    const uid = await contaComSenha(email, senha);
+    const uid = await contaComSenha(email, senhas[cpf]);
     await chamar(`${FIRESTORE}/responsaveis/${uid}`, 'PATCH', { fields: campos(dados) });
     console.log(`${email}: ok`);
   }

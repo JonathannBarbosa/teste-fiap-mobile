@@ -66,7 +66,8 @@ Segurança no modo Firebase:
 - Cada conta só lê o próprio documento, e o app nunca grava (`firestore.rules`).
 - O cadastro público de contas fica desligado; só o seed cria contas, com o login de
   administrador do Firebase CLI, que fica só na sua máquina.
-- As senhas dos dados de teste (`123456`, `987654`) são fracas e servem só para teste.
+- As contas do Firebase não usam as senhas do JSON, que vão dentro do app no modo JSON. O seed
+  gera uma senha aleatória por responsável e a guarda em `.senhas-firebase.json`, fora do git.
 
 ### Configurar o Firebase
 
@@ -88,7 +89,9 @@ Segurança no modo Firebase:
    ```
 7. Envie os dados do JSON para o Firebase. O seed usa o login do passo 6, cria as contas (e-mail
    e CPF de cada responsável), grava um documento por conta em `responsaveis/{uid}`, sem CPF e sem
-   senha, e desliga o cadastro público de contas. Pode rodar de novo quando quiser:
+   senha, e desliga o cadastro público de contas. Na primeira vez, gera as senhas das contas em
+   `.senhas-firebase.json` (só o seu usuário lê o arquivo). Pode rodar de novo quando quiser; as
+   senhas do arquivo são mantidas:
    ```sh
    yarn seed
    ```
@@ -110,10 +113,12 @@ Modo JSON (sem `.env`), dados de `docs/responsaveis.json`:
 
 Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
 
-| Responsável | CPF | E-mail | Senha |
-|---|---|---|---|
-| Gustavo | `969.294.560-04` | `gustavo@example.com` | `123456` |
-| Adelaide | `508.795.670-07` | `adelaide@example.com` | `987654` |
+| Responsável | CPF | E-mail |
+|---|---|---|
+| Gustavo | `969.294.560-04` | `gustavo@example.com` |
+| Adelaide | `508.795.670-07` | `adelaide@example.com` |
+
+A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
 
 ## Telas
 

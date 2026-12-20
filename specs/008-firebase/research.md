@@ -55,7 +55,7 @@ Versionadas em `firestore.rules`; o README manda colar no console (FR-009).
 ## R6. Seed
 
 - **Decisão**: `scripts/seed-firebase.mjs` (Node, mesmo SDK JS, lê `.env`): para cada responsável
-  do JSON, cria a conta com o e-mail da tabela da spec e a senha do JSON (ou entra, se já existe)
+  do JSON, cria a conta com o e-mail da tabela da spec e a senha de `.senhas-firebase.json` (R9; ou entra, se já existe)
   e grava o próprio documento. `yarn seed` no `package.json`.
 - **Motivo**: FR-006 sem chave de conta de serviço (nenhum segredo de administrador); as regras
   de R5 permitem que cada um grave o próprio documento.
@@ -74,6 +74,21 @@ Versionadas em `firestore.rules`; o README manda colar no console (FR-009).
 
 - **Proposta**: sem `FIREBASE_PROJECT_ID`, o app usa o JSON e o login por CPF, como hoje.
 - **Motivo**: quem roda o app sem configurar o Firebase ainda consegue usá-lo.
+
+## R9. Senhas das contas do Firebase (auditoria de segurança, 2026-12-20)
+
+- **Problema**: `responsaveis.ts` importa `docs/responsaveis.json` sem condição, então CPF e senha
+  de cada responsável entram no pacote do app também no modo Firebase. Com o seed usando as mesmas
+  senhas, quem extraísse o pacote entraria em qualquer conta, e as regras do Firestore, que isolam
+  cada conta, deixariam de proteger.
+- **Decisão**: o seed usa senhas próprias por CPF, lidas de `.senhas-firebase.json` (no
+  `.gitignore`, permissão 600). Se faltar a senha de um responsável, ou se ela for curta ou igual à
+  do JSON, o seed gera uma aleatória (12 bytes, base64url) e grava no arquivo. Nada é impresso.
+- **Alternativas rejeitadas**: tirar o JSON do pacote no modo Firebase exigiria um passo de build
+  só para isso (o Metro inclui todo `import` e `require` estático); manter as senhas do JSON
+  mantém a falha.
+- **Efeito**: o modo JSON não muda. Contas criadas antes desta decisão só trocam de senha quando o
+  seed roda de novo.
 
 ## Referências
 

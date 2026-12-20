@@ -76,3 +76,4 @@ yarn-error.log
 
 # Firebase: config local, nunca no git (specs/008-firebase)
 .env
+.senhas-firebase.json
