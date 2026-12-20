@@ -228,6 +228,13 @@ Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 
 Fonte Montserrat Regular, Medium, SemiBold e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
 
+## Documentação técnica
+
+[docs/arquitetura.md](docs/arquitetura.md): arquitetura no modelo arc42, com rastreabilidade
+dos requisitos (ISO/IEC/IEEE 29148), metas e cenários de qualidade (ISO/IEC 25010), visões e
+decisões (ISO/IEC/IEEE 42010), estratégia de testes (ISO/IEC/IEEE 29119) e processo SDD
+(ISO/IEC/IEEE 12207).
+
 ## Decisões
 
 Cada feature registra decisões (Decisão / Motivo / Alternativas) no seu `research.md`, inclusive
