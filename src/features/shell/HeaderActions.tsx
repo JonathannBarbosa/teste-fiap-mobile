@@ -58,7 +58,6 @@ export default function HeaderActions({
           </Pressable>
         ) : null}
         <Box marginLeft={mostrarTrocarPerfil ? 'actionGap' : 'none'}>
-          {/* Ícone 10 × 10 do Figma entra quando a pendência P2 for resolvida (specs/002-cabecalho-rodape/research.md R11). */}
           <Pressable
             testID="header-sign-out"
             accessibilityRole="button"
