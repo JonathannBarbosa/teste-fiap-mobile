@@ -45,3 +45,4 @@
   voltar com a lista aberta, toque fora da lista, puxar para atualizar (indicador turquesa sobre
   `surface`), voltar no BOLETIM vai à AGENDA. Voltar ao topo coberto por teste (o boletim fechado
   cabe na tela).
+- Validado também pelo responsável do projeto em 2026-12-20.
