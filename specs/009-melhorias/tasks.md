@@ -17,7 +17,10 @@
 - [X] T016 Teste e implementação: preenchimento por gerenciador de senhas (FR-017, R10)
 - [X] T017 Testes e implementação: lembrar o tipo de login (FR-018, R11)
 - [X] T018 Testes e implementação: sessão revogada no Firebase (FR-019, R12)
-- [ ] T019 Validar FR-016 a FR-019 no emulador Android e no iPhone 17
+- [ ] T019 Validar FR-016 a FR-019 no iPhone 17 (2026-12-20): FR-016 validado (rótulos lidos pela
+  árvore de acessibilidade: resumo antes das aulas); FR-018 validado (e-mail e CPF lembrados após
+  SAIR e ao reabrir); SAIR confirmado pelo responsável. Pendentes: FR-017 (ícone de chave; o
+  simulador usa o teclado do Mac) e FR-019 (exige desativar o usuário no Firebase e esperar até 1 hora)
 - [X] T020 Testes e implementação: barra do trimestre com VER TODAS e ordenar pelo menu nativo
   (FR-014 revisto, FR-020, R13); validado no emulador Android e no iPhone 17 (2026-12-20)
 - [X] T008 `tsc`, `lint`, `jest`; validar no emulador Android e pelo responsável (2026-12-20); `README.md` e `CLAUDE.md`
