@@ -41,7 +41,6 @@ com fade quando a sessão termina de ser lida.
 ## Estrutura
 
 ```text
-src/assets/bootsplash/                 # gerado (logo em todas as densidades)
 ios/FiapSchool/BootSplash.storyboard   # gerado
 ios/FiapSchool/SceneDelegate.swift     # initWithStoryboard
 ios/FiapSchool/Info.plist              # UILaunchStoryboardName

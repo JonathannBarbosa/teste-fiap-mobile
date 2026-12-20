@@ -22,8 +22,9 @@
 ## R3. Geração dos assets
 
 - **Decisão**: `yarn react-native-bootsplash generate <logo> --platforms=android,ios
-  --background=000000 --logo-width=182 --assets-output=src/assets/bootsplash`. Gera o
-  `BootSplash.storyboard` e as imagens do iOS, o tema `BootTheme` e as imagens do Android. Sem
+  --background=000000 --logo-width=182`. Gera o `BootSplash.storyboard` e as imagens do iOS, o
+  tema `BootTheme` e as imagens do Android. Sem `--assets-output`: essas imagens servem a uma
+  animação de saída em JS que o app não usa (pasta removida em 2026-12-20). Sem
   chave de licença (só logo, sem marca nem modo escuro).
 - **Integração nativa**: `RNBootSplash.initWithStoryboard("BootSplash", rootView:)` no
   `customize` do `SceneDelegate.swift` (RN ≥ 0.88); `RNBootSplash.init(this, R.style.BootTheme)`
