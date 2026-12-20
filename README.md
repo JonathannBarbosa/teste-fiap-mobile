@@ -12,6 +12,7 @@ App React Native para responsáveis acompanharem aulas e boletim dos alunos.
 
 ```sh
 yarn install
+npx react-native spm update  # só na primeira vez: gera os pacotes nativos do iOS (SPM)
 yarn start                 # Metro
 yarn ios                   # outro terminal; ou: yarn ios --simulator "iPhone 17"
 yarn android
