@@ -52,14 +52,18 @@ anual (notas e faltas), seguindo o layout do Figma e os dados do JSON do teste.
 | Boletim com ano, turma, trimestres, notas e faltas | [004](../specs/004-boletim/spec.md) | `TrimesterCard`, `SubjectRow`, `boletim-format` |
 | Bônus: anos anteriores | [004](../specs/004-boletim/spec.md) (história 3) | `YearSelector` |
 | Escolha do aluno (fora do rodapé, oculta com um aluno) | [005](../specs/005-selecionar-aluno/spec.md) | `StudentSelectScreen`, `selectedStudent` |
-| Animações em todas as telas | 001 a 006 (requisito de cada spec) | `TrimesterReveal`, `revelar` |
-| Desenvolvido com IA e SDD | `.specify/`, `.claude/skills`, `specs/` | — |
+| Animações em todas as telas | 001 a 006 (requisito de cada spec) e [009](../specs/009-melhorias/spec.md) (FR-026 a FR-031) | `TrimesterReveal`, `TrimesterCard`, `revelar` |
+| Desenvolvido com IA e SDD | `.specify/`, `.claude/skills`, `CLAUDE.md`, `specs/` | — |
+| Tecnologias: React Native CLI, TypeScript, Restyle, yarn | seção 2 (restrições) | `tsc`, `lint` |
 | Extra: splash screen | [006](../specs/006-splash-screen/spec.md) | `App` |
 | Extra: cenários de erro | [007](../specs/007-cenarios-de-erro/spec.md) | `missing-data`, `data-error` |
 | Extra: Firebase com login por e-mail | [008](../specs/008-firebase/spec.md) | `firebase`, `dataSource`, `LoginScreenEmail` |
-| Extra: testes unitários | todas | 31 suítes |
+| Extra: testes unitários | todas | 31 suítes, 250 testes |
+| Entrega: README com instalação e dependências, fotos e vídeos | `README.md` | — |
+| Entrega: funcionar em iOS e Android | quickstart de cada spec | validado no iPhone 17 e no emulador Android API 37 |
+| Entrega: repositório público e link por e-mail | — | feito pelo responsável na entrega |
 
-Além do PDF: melhorias de uso e acessibilidade ([009](../specs/009-melhorias/spec.md), 25
+Além do PDF: melhorias de uso e acessibilidade ([009](../specs/009-melhorias/spec.md), 32
 requisitos) e dados sem internet ([010](../specs/010-dados-offline/spec.md)).
 
 ## 2. Restrições
