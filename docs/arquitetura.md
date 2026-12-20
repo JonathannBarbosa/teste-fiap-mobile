@@ -61,7 +61,7 @@ anual (notas e faltas), seguindo o layout do Figma e os dados do JSON do teste.
 | Extra: testes unitários | todas | 31 suítes, 250 testes |
 | Entrega: README com instalação e dependências, fotos e vídeos | `README.md` | — |
 | Entrega: funcionar em iOS e Android | quickstart de cada spec | validado no iPhone 17 e no emulador Android API 37 |
-| Entrega: repositório público e link por e-mail | — | pendente em 20/12/2026 (repositório privado); feito pelo responsável |
+| Entrega: repositório público e link por e-mail | — | repositório público desde 20/12/2026; e-mail com o link e este PDF enviado pelo responsável |
 
 Além do PDF: melhorias de uso e acessibilidade ([009](../specs/009-melhorias/spec.md), 32
 requisitos) e dados sem internet ([010](../specs/010-dados-offline/spec.md)).
