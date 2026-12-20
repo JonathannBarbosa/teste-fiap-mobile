@@ -122,6 +122,32 @@ A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
 
 ## Telas
 
+Prints do iPhone 17 no modo Firebase. No Android as telas são iguais. O seletor "CPF | E-MAIL"
+do login só aparece no modo Firebase; no modo JSON o login é só por CPF, como no Figma.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-splash.png" width="240" alt="Splash screen"><br><sub>Splash screen</sub></td>
+    <td align="center"><img src="docs/screenshots/02-login.png" width="240" alt="Login"><br><sub>Login</sub></td>
+    <td align="center"><img src="docs/screenshots/03-erro.png" width="240" alt="Login com erro"><br><sub>Login com erro</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/04-selecao.png" width="240" alt="Escolha do aluno após o login"><br><sub>Escolha do aluno após o login</sub></td>
+    <td align="center"><img src="docs/screenshots/05-agenda.png" width="240" alt="Agenda"><br><sub>Agenda</sub></td>
+    <td align="center"><img src="docs/screenshots/06-dias.png" width="240" alt="Lista de dias"><br><sub>Lista de dias</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/07-semaulas.png" width="240" alt="Dia sem aulas"><br><sub>Dia sem aulas</sub></td>
+    <td align="center"><img src="docs/screenshots/08-boletim.png" width="240" alt="Boletim"><br><sub>Boletim</sub></td>
+    <td align="center"><img src="docs/screenshots/09-notas.png" width="240" alt="Notas e faltas (VER TODAS)"><br><sub>Notas e faltas (VER TODAS)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/10-ordenar.png" width="240" alt="Ordenar disciplinas (menu nativo)"><br><sub>Ordenar disciplinas (menu nativo)</sub></td>
+    <td align="center"><img src="docs/screenshots/11-perfil.png" width="240" alt="Trocar perfil"><br><sub>Trocar perfil</sub></td>
+    <td align="center"><img src="docs/screenshots/12-sair.png" width="240" alt="Confirmação de SAIR"><br><sub>Confirmação de SAIR</sub></td>
+  </tr>
+</table>
+
 - **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável).
 - **Casca autenticada**: cabeçalho com saudação e aluno selecionado, "TROCAR PERFIL" (para quem
   tem mais de um aluno), "SAIR" e rodapé AGENDA / BOLETIM.
