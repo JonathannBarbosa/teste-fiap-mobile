@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AccessibilityInfo,
   Alert,
   BackHandler,
   Modal,
   RefreshControl,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   ScrollView,
   StyleSheet,
 } from 'react-native';
@@ -24,6 +27,7 @@ import { useSelectedStudent } from '../student/SelectedStudentContext';
 import StudentSelectScreen from '../student/StudentSelectScreen';
 import type { AlunoPublico } from '../auth/data/responsaveis';
 import { confirmarSaida } from './confirmarSaida';
+import { deslocamento, RevelarContext, type Medivel } from './revelar';
 import Header from './Header';
 import TabBar from './TabBar';
 import type { Aba } from './TabBar';
@@ -72,12 +76,22 @@ export default function AuthenticatedShell({
     setTrocaVisivel(false);
     fecharTimer.current = setTimeout(() => setTrocaAberta(false), FECHAR_MS);
   }, []);
-  const escolherNaTroca = useCallback(
+  // Leitor de tela ouve de quem são os dados agora (009 FR-013).
+  const escolher = useCallback(
     async (novo: AlunoPublico) => {
       await select(novo);
+      AccessibilityInfo.announceForAccessibility(
+        `Mostrando ${novo.primeiroNome}`,
+      );
+    },
+    [select],
+  );
+  const escolherNaTroca = useCallback(
+    async (novo: AlunoPublico) => {
+      await escolher(novo);
       fecharTroca();
     },
-    [select, fecharTroca],
+    [escolher, fecharTroca],
   );
 
   const sair = useCallback(() => confirmarSaida(() => signOut()), [signOut]);
@@ -107,6 +121,33 @@ export default function AuthenticatedShell({
     [],
   );
 
+  // Trimestre aberto: rola só o necessário para mostrar as disciplinas (009 FR-012).
+  const offsetRef = useRef(0);
+  const aoRolar = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    offsetRef.current = e.nativeEvent.contentOffset.y;
+  }, []);
+  const revelar = useCallback(
+    (view: Medivel) => {
+      const scroll = scrollRef.current;
+      if (!scroll) {
+        return;
+      }
+      view.measureInWindow((_bx, by, _bw, bh) => {
+        scroll.measureInWindow((_sx, sy, _sw, sh) => {
+          const delta = deslocamento(
+            { y: by, altura: bh },
+            { y: sy, altura: sh },
+            spacing.s,
+          );
+          if (delta > 0) {
+            scroll.scrollTo({ y: offsetRef.current + delta, animated: true });
+          }
+        });
+      });
+    },
+    [spacing.s],
+  );
+
   // Puxar para atualizar só no Firebase; falha mantém os dados (009 FR-004, FR-005).
   const [atualizando, setAtualizando] = useState(false);
   const atualizar = useCallback(async () => {
@@ -128,7 +169,7 @@ export default function AuthenticatedShell({
         alunos={responsavel.alunos}
         selecionadoRm={null}
         onEscolher={novo => {
-          select(novo);
+          escolher(novo);
         }}
       />
     );
@@ -144,6 +185,8 @@ export default function AuthenticatedShell({
         key={aba}
         ref={scrollRef}
         testID="shell-scroll"
+        onScroll={aoRolar}
+        scrollEventThrottle={16}
         refreshControl={
           modoDados() === 'firebase' ? (
             <RefreshControl
@@ -179,25 +222,27 @@ export default function AuthenticatedShell({
             }}
           />
         ) : (
-          <BoletimScreen
-            aluno={aluno}
-            semAlunos={semAlunos}
-            estado={boletim}
-            onChangeAno={ano => {
-              if (aluno) {
-                // Trocar de ano fecha tudo (004 research R4).
-                setEstadoBoletim({ rm: aluno.rm, ano, abertos: [] });
-              }
-            }}
-            onToggle={chave => {
-              if (aluno && boletim) {
-                const abertos = boletim.abertos.includes(chave)
-                  ? boletim.abertos.filter(c => c !== chave)
-                  : [...boletim.abertos, chave];
-                setEstadoBoletim({ rm: aluno.rm, ano: boletim.ano, abertos });
-              }
-            }}
-          />
+          <RevelarContext.Provider value={revelar}>
+            <BoletimScreen
+              aluno={aluno}
+              semAlunos={semAlunos}
+              estado={boletim}
+              onChangeAno={ano => {
+                if (aluno) {
+                  // Trocar de ano fecha tudo (004 research R4).
+                  setEstadoBoletim({ rm: aluno.rm, ano, abertos: [] });
+                }
+              }}
+              onToggle={chave => {
+                if (aluno && boletim) {
+                  const abertos = boletim.abertos.includes(chave)
+                    ? boletim.abertos.filter(c => c !== chave)
+                    : [...boletim.abertos, chave];
+                  setEstadoBoletim({ rm: aluno.rm, ano: boletim.ano, abertos });
+                }
+              }}
+            />
+          </RevelarContext.Provider>
         )}
       </ScrollView>
       <TabBar aba={aba} onChange={setAba} onReselect={voltarAoTopo} />

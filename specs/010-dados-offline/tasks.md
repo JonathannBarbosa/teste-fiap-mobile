@@ -3,4 +3,4 @@
 - [X] T001 Dependência `react-native-keychain` 11.0.0 e mock no `jest.setup.ts`
 - [X] T002 Testes de `cacheSeguro` e do fluxo em `firebase.test.ts` (FR-001 a FR-004, FR-006)
 - [X] T003 `src/features/auth/data/cacheSeguro.ts` e `firebase.ts` (R1, R2)
-- [ ] T004 `tsc`, `lint`, `jest`; build Android e iOS; validar sem internet no emulador; `README.md` e `CLAUDE.md`
+- [ ] T004 `tsc`, `lint`, `jest` (feito); build Android (feito); build iOS e validar sem internet (pendente: o debug carrega o bundle do Metro pela rede); `README.md` e `CLAUDE.md` (feito)

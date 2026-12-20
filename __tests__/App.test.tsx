@@ -378,6 +378,7 @@ describe('App: seleção do aluno (005)', () => {
   });
 
   it('escolher Joana troca o cabeçalho, mantém a aba e reinicia dia e ano (FR-004, FR-005, SC-002, SC-003)', async () => {
+    const anunciar = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
     await gustavoComRafael();
     await render(<App />);
     await fireEvent.press(await screen.findByTestId('agenda-day-selector'));
@@ -397,6 +398,8 @@ describe('App: seleção do aluno (005)', () => {
     expect(screen.getByTestId('agenda-day-selector')).toHaveTextContent(
       '16 de março, domingo',
     );
+    // O leitor de tela ouve a troca (009 FR-013).
+    expect(anunciar).toHaveBeenCalledWith('Mostrando Joana');
   });
 });
 

@@ -53,3 +53,15 @@
   original (não em maiúsculas, que alguns leitores soletram). `accessibilityHint` diz o que o toque
   faz. A área de nota e faltas aberta fica oculta para o leitor (`accessibilityElementsHidden` e
   `importantForAccessibility="no-hide-descendants"`), porque o rótulo já a contém.
+
+## R6. Rolar até o trimestre aberto
+
+- **Decisão**: a casca passa `revelar(view)` por contexto (`shell/revelar.ts`). O cartão, ao abrir
+  por toque, espera a animação (200 ms + 50), mede a si mesmo com `measureInWindow` e a casca rola
+  `deslocamento(...)`: o necessário para o fim caber, limitado pelo topo do cartão menos 16.
+- **Validação**: emulador Android, 3º trimestre do 2EM 2025 (12 disciplinas): rola e mostra todas.
+
+## R7. Anunciar a troca de aluno
+
+- **Decisão**: `AccessibilityInfo.announceForAccessibility("Mostrando Joana")` depois do `select`, na
+  seleção após o login e no TROCAR PERFIL.

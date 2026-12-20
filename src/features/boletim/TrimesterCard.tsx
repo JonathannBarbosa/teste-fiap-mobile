@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Pressable } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Pressable, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -16,6 +16,7 @@ import type { Theme } from '../../theme/theme';
 import type { Trimestre } from '../auth/data/responsaveis';
 import { rotuloTrimestre } from './format';
 import SubjectRow from './SubjectRow';
+import { useRevelar } from '../shell/revelar';
 
 const FADE_MS = 200;
 const CHEVRON_MS = 200;
@@ -51,19 +52,45 @@ export default function TrimesterCard({ trimestre, abertos, onToggle }: Props) {
 
   const rotulo = rotuloTrimestre(trimestre.trimestre);
 
+  // Ao abrir, depois da animação, pede à casca para mostrar as disciplinas (009 FR-012). Só na
+  // abertura por toque: reabrir a aba com o trimestre já aberto não rola.
+  const revelar = useRevelar();
+  const cartaoRef = useRef<React.ComponentRef<typeof View>>(null);
+  const abriuAgora = useRef(false);
+  useEffect(() => {
+    if (!aberto || !abriuAgora.current) {
+      return;
+    }
+    abriuAgora.current = false;
+    const timer = setTimeout(() => {
+      if (cartaoRef.current) {
+        revelar(cartaoRef.current);
+      }
+    }, FADE_MS + 50);
+    return () => clearTimeout(timer);
+  }, [aberto, revelar]);
+
   return (
     <Animated.View
       layout={LinearTransition.duration(FADE_MS).reduceMotion(
         ReduceMotion.System,
       )}
     >
-      <Box marginTop="s" marginHorizontal="s">
+      <Box
+        ref={cartaoRef}
+        collapsable={false}
+        marginTop="s"
+        marginHorizontal="s"
+      >
         <Pressable
           testID={`boletim-trimester-${trimestre.trimestre}`}
           accessibilityRole="button"
           accessibilityLabel={rotulo}
           accessibilityState={{ expanded: aberto }}
-          onPress={() => onToggle(chave)}
+          onPress={() => {
+            abriuAgora.current = !aberto;
+            onToggle(chave);
+          }}
         >
           <Box
             height={sizes.trimesterHeight}

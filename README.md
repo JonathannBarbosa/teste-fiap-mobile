@@ -35,14 +35,14 @@ yarn test --coverage
 ```
 
 O relatório sai no terminal e em `coverage/lcov-report/index.html` (pasta ignorada pelo git).
-Medição de 2026-12-20: 28 suítes, 202 testes, todos passando.
+Medição de 2026-12-20: 30 suítes, 214 testes, todos passando.
 
 | Métrica | Cobertura |
 | --- | --- |
-| Instruções | 95,77% |
-| Ramificações | 90,92% |
-| Funções | 94,52% |
-| Linhas | 95,94% |
+| Instruções | 94,84% |
+| Ramificações | 90,23% |
+| Funções | 92,55% |
+| Linhas | 94,95% |
 
 Os testes cobrem domínio (CPF, e-mail, autenticação), fontes de dados (JSON e Firebase),
 sessão, aluno selecionado, telas (login, agenda, boletim, seleção de aluno) e os cenários de
@@ -141,7 +141,11 @@ Modo Firebase (contas criadas pelo `yarn seed`), por CPF ou por e-mail:
   baixo relê os dados do Firestore; um erro inesperado ou a falta de rede ao reabrir no Firebase
   mostra "TENTAR NOVAMENTE"; tocar na aba ativa volta ao topo; a lista de dias fecha pelo voltar
   ou por um toque fora; no boletim, o leitor de tela (VoiceOver/TalkBack) lê cada disciplina
-  com nota e faltas ("Matemática I, nota 7,5, 2 faltas").
+  com nota e faltas ("Matemática I, nota 7,5, 2 faltas"); abrir um trimestre rola a tela até
+  mostrar as disciplinas; a troca de aluno é anunciada ("Mostrando Joana").
+- **Últimos dados sem internet** (spec 010, modo Firebase): cada leitura do Firestore guarda uma
+  cópia criptografada (Keychain no iOS, AES-GCM com chave no Keystore no Android, via
+  `react-native-keychain`); sem rede, o app reabre com ela. SAIR apaga a cópia.
 
 ## Android 17 (API 37) em modo de desenvolvimento
 
@@ -164,10 +168,11 @@ Para builds mais rápidos no emulador: `yarn android --active-arch-only`.
 | `@react-native-async-storage/async-storage` | sessão persistida (só o id do responsável) |
 | `react-native-safe-area-context` | área segura (botão no rodapé) |
 | `firebase` | Auth e Firestore no modo Firebase (SDK JS, sem módulo nativo) |
+| `react-native-keychain` | cópia criptografada dos dados para abrir sem internet (spec 010) |
 | `react-native-dotenv` (dev) | lê a config do Firebase do `.env` |
 | `@testing-library/react-native` (dev) | testes de componente |
 
-Fonte Montserrat Regular, Medium e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
+Fonte Montserrat Regular, Medium, SemiBold e Bold (SIL OFL) em `src/assets/fonts`, linkada com `npx react-native-asset`.
 
 ## Decisões
 

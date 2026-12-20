@@ -6,7 +6,7 @@
 
 **Status**: Aprovada (2026-12-20)
 
-**Entrada**: propostas 1, 3, 5, "tocar na aba ativa volta ao topo" e "fechar a lista de dias" e "leitura completa da disciplina" do artefato de melhorias
+**Entrada**: propostas 1, 3, 5, "tocar na aba ativa volta ao topo" e "fechar a lista de dias" "leitura completa da disciplina", "rolar até o conteúdo aberto" e "anunciar a troca de aluno" do artefato de melhorias
 (https://claude.ai/artifact/VamepBkT7Mf9WRxCAxxFKa), escolhidas pelo responsável do projeto em
 2026-12-20. Sem mudar cores nem layout do Figma; o que o Figma não tem usa componentes nativos.
 
@@ -89,6 +89,10 @@
   7,5, 2 faltas" ("sem nota" e "faltas não informadas" sem valor; "1 falta" no singular), aberta ou
   fechada, com o hint "Mostra nota e faltas" ou "Fecha nota e faltas"; nota e faltas abertas não são
   lidas de novo (ajuste na 004).
+- **FR-012**: Ao abrir um trimestre por toque, a tela DEVE rolar só o necessário para mostrar as
+  disciplinas, sem levar o topo do cartão para fora da tela; já visível, não rola (ajuste na 004).
+- **FR-013**: Ao escolher um aluno (após o login ou por TROCAR PERFIL), o leitor de tela DEVE ouvir
+  "Mostrando <primeiro nome>" (ajuste na 005).
 
 ## Critérios de Sucesso *(obrigatório)*
 

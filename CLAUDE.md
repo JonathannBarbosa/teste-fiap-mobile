@@ -74,7 +74,11 @@ Desenvolvimento em branch própria; commits só locais até a entrega.
 - 009-melhorias implementada (2026-12-20): confirmação de SAIR e do voltar da seleção, voltar do
   BOLETIM vai à AGENDA, puxar para atualizar no Firebase, ErrorBoundary e "TENTAR NOVAMENTE" na
   restauração do Firebase, aba ativa volta ao topo, lista de dias fecha por voltar e toque fora,
-  leitura completa da disciplina no leitor de tela (FR-011).
+  leitura completa da disciplina no leitor de tela (FR-011), rolar até o trimestre aberto (FR-012),
+  anunciar a troca de aluno (FR-013).
+- 010-dados-offline implementada (2026-12-20): cópia criptografada do responsável
+  (react-native-keychain 11.0.0) para reabrir sem internet no Firebase. Coberta por testes; o teste
+  sem rede no emulador não roda em debug (o bundle vem do Metro pela rede).
   Validada no emulador Android e pelo responsável (2026-12-20).
 - Próximo: README com prints, bundle id do iOS (ainda o
   do template), merge na `main` e repositório público (privado hoje; publicar só ao final, com o
