@@ -126,7 +126,7 @@ A senha de cada um está em `.senhas-firebase.json`, criado pelo `yarn seed`.
   <tr>
     <td align="center"><img src="docs/gifs/login.gif" width="240" alt="Login"><br><sub>Login: abas CPF / E-MAIL, senha errada,<br>login e escolha do aluno</sub></td>
     <td align="center"><img src="docs/gifs/agenda.gif" width="240" alt="Agenda"><br><sub>Agenda: próximo dia com aulas<br>e lista de dias</sub></td>
-    <td align="center"><img src="docs/gifs/boletim.gif" width="240" alt="Boletim"><br><sub>Boletim: ano anterior, VER TODAS,<br>ordenar e trocar de aluno</sub></td>
+    <td align="center"><img src="docs/gifs/boletim.gif" width="240" alt="Boletim"><br><sub>Boletim: ano anterior, VER TODAS, ordenar<br>e rolar até o trimestre aberto</sub></td>
   </tr>
 </table>
 
@@ -162,7 +162,9 @@ No modo JSON o login é só por CPF, como no Figma.
   </tr>
 </table>
 
-- **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável).
+- **Login**: CPF com máscara, senha e sessão mantida no aparelho (só o id do responsável). No
+  modo Firebase, abas "CPF" e "E-MAIL" com traço animado. Sem recuperação de senha nem cadastro,
+  como pede o teste.
 - **Casca autenticada**: cabeçalho com saudação e aluno selecionado, "TROCAR PERFIL" (para quem
   tem mais de um aluno), "SAIR" e rodapé AGENDA / BOLETIM.
   O último aluno selecionado é lembrado ao reabrir o app; "SAIR" apaga sessão e aluno lembrado.
